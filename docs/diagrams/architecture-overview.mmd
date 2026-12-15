@@ -1,0 +1,154 @@
+graph TD
+  package__ankhorage_structure["Ankhorage Structure"]
+  entrypoint_src_index_ts["src/index.ts"]
+  package__ankhorage_structure --> entrypoint_src_index_ts
+  module_src_compiler_ts["src/compiler.ts"]
+  package__ankhorage_structure -.-> module_src_compiler_ts
+  module_src_constants_limits_ts["src/constants/limits.ts"]
+  package__ankhorage_structure -.-> module_src_constants_limits_ts
+  module_src_features_compiler_compileStructure_test_ts["src/features/compiler/compileStructure.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_compileStructure_test_ts
+  module_src_features_compiler_compileStructure_test_ts --> module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_ts["src/features/compiler/compileStructure.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_ts --> module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
+  module_src_features_compiler_compileStructure_ts --> module_src_features_compiler_utils_resolveStructureType_ts
+  module_src_features_compiler_compileStructure_ts --> module_src_features_compiler_utils_typescriptRuntime_ts
+  module_src_features_compiler_compileStructure_ts --> module_src_features_descriptor_isStructureDescriptorDocument_ts
+  module_src_features_compiler_compileStructure_ts --> module_src_types_compiler_ts
+  module_src_features_compiler_typescriptRuntime_test_ts["src/features/compiler/typescriptRuntime.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_typescriptRuntime_test_ts
+  module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts["src/features/compiler/utils/resolveSemanticStructureWrapper.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
+  module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts --> module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts --> module_src_features_compiler_utils_typescriptRuntime_ts
+  module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts --> module_src_types_compiler_ts
+  module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts --> module_src_types_descriptor_ts
+  module_src_features_compiler_utils_resolveStructureSymbolPackage_ts["src/features/compiler/utils/resolveStructureSymbolPackage.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureSymbolPackage_ts --> module_src_types_compiler_ts
+  module_src_features_compiler_utils_resolveStructureType_ts["src/features/compiler/utils/resolveStructureType.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_utils_resolveStructureType_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_typescriptRuntime_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_types_compiler_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_types_descriptor_ts
+  module_src_features_compiler_utils_typescriptRuntime_ts["src/features/compiler/utils/typescriptRuntime.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_utils_typescriptRuntime_ts
+  module_src_features_descriptor_isSerializableSet_ts["src/features/descriptor/isSerializableSet.ts"]
+  package__ankhorage_structure -.-> module_src_features_descriptor_isSerializableSet_ts
+  module_src_features_descriptor_isSerializableSet_ts --> module_src_types_collections_ts
+  module_src_features_descriptor_isStructureDescriptor_ts["src/features/descriptor/isStructureDescriptor.ts"]
+  package__ankhorage_structure -.-> module_src_features_descriptor_isStructureDescriptor_ts
+  module_src_features_descriptor_isStructureDescriptor_ts --> module_src_types_descriptor_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_test_ts["src/features/descriptor/isStructureDescriptorDocument.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_descriptor_isStructureDescriptorDocument_test_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_test_ts --> module_src_features_descriptor_isSerializableSet_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_test_ts --> module_src_features_descriptor_isStructureDescriptor_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_test_ts --> module_src_features_descriptor_isStructureDescriptorDocument_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_ts["src/features/descriptor/isStructureDescriptorDocument.ts"]
+  package__ankhorage_structure -.-> module_src_features_descriptor_isStructureDescriptorDocument_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_ts --> module_src_features_descriptor_isStructureDescriptor_ts
+  module_src_features_descriptor_isStructureDescriptorDocument_ts --> module_src_types_descriptor_ts
+  module_src_features_resolution_createStructureReferenceResolver_ts["src/features/resolution/createStructureReferenceResolver.ts"]
+  package__ankhorage_structure -.-> module_src_features_resolution_createStructureReferenceResolver_ts
+  module_src_features_resolution_createStructureReferenceResolver_ts --> module_src_types_descriptor_ts
+  module_src_features_resolution_createStructureReferenceResolver_ts --> module_src_types_value_ts
+  module_src_features_resolution_resolveStructure_test_ts["src/features/resolution/resolveStructure.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_resolution_resolveStructure_test_ts
+  module_src_features_resolution_resolveStructure_test_ts --> module_src_features_resolution_createStructureReferenceResolver_ts
+  module_src_features_resolution_resolveStructure_test_ts --> module_src_features_resolution_resolveStructure_ts
+  module_src_features_resolution_resolveStructure_test_ts --> module_src_types_descriptor_ts
+  module_src_features_resolution_resolveStructure_ts["src/features/resolution/resolveStructure.ts"]
+  package__ankhorage_structure -.-> module_src_features_resolution_resolveStructure_ts
+  module_src_features_resolution_resolveStructure_ts --> module_src_features_descriptor_isStructureDescriptorDocument_ts
+  module_src_features_resolution_resolveStructure_ts --> module_src_features_resolution_createStructureReferenceResolver_ts
+  module_src_features_resolution_resolveStructure_ts --> module_src_types_descriptor_ts
+  module_src_features_resolution_resolveStructure_ts --> module_src_types_value_ts
+  module_src_features_resolution_resolveStructure_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_applyMutation_test_ts["src/features/value/applyMutation.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_applyMutation_test_ts
+  module_src_features_value_applyMutation_test_ts --> module_src_features_value_applyMutation_ts
+  module_src_features_value_applyMutation_test_ts --> module_src_types_descriptor_ts
+  module_src_features_value_applyMutation_test_ts --> module_src_types_value_ts
+  module_src_features_value_applyMutation_ts["src/features/value/applyMutation.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_applyMutation_ts
+  module_src_features_value_applyMutation_ts --> module_src_constants_limits_ts
+  module_src_features_value_applyMutation_ts --> module_src_features_value_utils_resolveCollectionKey_ts
+  module_src_features_value_applyMutation_ts --> module_src_features_value_utils_resolveDiscriminatedUnion_ts
+  module_src_features_value_applyMutation_ts --> module_src_features_value_validateValue_ts
+  module_src_features_value_applyMutation_ts --> module_src_types_descriptor_ts
+  module_src_features_value_applyMutation_ts --> module_src_types_value_ts
+  module_src_features_value_applyMutation_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_createInitialRegistryEntry_ts["src/features/value/createInitialRegistryEntry.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_createInitialRegistryEntry_ts
+  module_src_features_value_createInitialRegistryEntry_ts --> module_src_features_value_createInitialValue_ts
+  module_src_features_value_createInitialRegistryEntry_ts --> module_src_features_value_utils_resolveCollectionKey_ts
+  module_src_features_value_createInitialRegistryEntry_ts --> module_src_features_value_validateValue_ts
+  module_src_features_value_createInitialRegistryEntry_ts --> module_src_types_descriptor_ts
+  module_src_features_value_createInitialRegistryEntry_ts --> module_src_types_value_ts
+  module_src_features_value_createInitialRegistryEntry_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_createInitialValue_test_ts["src/features/value/createInitialValue.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_createInitialValue_test_ts
+  module_src_features_value_createInitialValue_test_ts --> module_src_features_value_createInitialRegistryEntry_ts
+  module_src_features_value_createInitialValue_test_ts --> module_src_features_value_createInitialValue_ts
+  module_src_features_value_createInitialValue_test_ts --> module_src_features_value_createUnionVariantValue_ts
+  module_src_features_value_createInitialValue_test_ts --> module_src_types_descriptor_ts
+  module_src_features_value_createInitialValue_ts["src/features/value/createInitialValue.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_createInitialValue_ts
+  module_src_features_value_createInitialValue_ts --> module_src_constants_limits_ts
+  module_src_features_value_createInitialValue_ts --> module_src_features_value_utils_resolveDiscriminatedUnion_ts
+  module_src_features_value_createInitialValue_ts --> module_src_features_value_validateValue_ts
+  module_src_features_value_createInitialValue_ts --> module_src_types_descriptor_ts
+  module_src_features_value_createInitialValue_ts --> module_src_types_value_ts
+  module_src_features_value_createInitialValue_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_createUnionVariantValue_ts["src/features/value/createUnionVariantValue.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_createUnionVariantValue_ts
+  module_src_features_value_createUnionVariantValue_ts --> module_src_features_value_createInitialValue_ts
+  module_src_features_value_createUnionVariantValue_ts --> module_src_features_value_utils_resolveDiscriminatedUnion_ts
+  module_src_features_value_createUnionVariantValue_ts --> module_src_features_value_validateValue_ts
+  module_src_features_value_createUnionVariantValue_ts --> module_src_types_descriptor_ts
+  module_src_features_value_createUnionVariantValue_ts --> module_src_types_value_ts
+  module_src_features_value_createUnionVariantValue_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_utils_resolveCollectionKey_ts["src/features/value/utils/resolveCollectionKey.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_utils_resolveCollectionKey_ts
+  module_src_features_value_utils_resolveCollectionKey_ts --> module_src_constants_limits_ts
+  module_src_features_value_utils_resolveCollectionKey_ts --> module_src_types_descriptor_ts
+  module_src_features_value_utils_resolveCollectionKey_ts --> module_src_types_value_ts
+  module_src_features_value_utils_resolveCollectionKey_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_utils_resolveDiscriminatedUnion_ts["src/features/value/utils/resolveDiscriminatedUnion.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_utils_resolveDiscriminatedUnion_ts
+  module_src_features_value_utils_resolveDiscriminatedUnion_ts --> module_src_types_descriptor_ts
+  module_src_features_value_utils_resolveDiscriminatedUnion_ts --> module_src_types_value_ts
+  module_src_features_value_utils_resolveDiscriminatedUnion_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_validateValue_test_ts["src/features/value/validateValue.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_validateValue_test_ts
+  module_src_features_value_validateValue_test_ts --> module_src_features_value_validateValue_ts
+  module_src_features_value_validateValue_test_ts --> module_src_types_descriptor_ts
+  module_src_features_value_validateValue_ts["src/features/value/validateValue.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_validateValue_ts
+  module_src_features_value_validateValue_ts --> module_src_constants_limits_ts
+  module_src_features_value_validateValue_ts --> module_src_features_value_utils_resolveCollectionKey_ts
+  module_src_features_value_validateValue_ts --> module_src_features_value_utils_resolveDiscriminatedUnion_ts
+  module_src_features_value_validateValue_ts --> module_src_types_descriptor_ts
+  module_src_features_value_validateValue_ts --> module_src_types_value_ts
+  module_src_features_value_validateValue_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_index_ts["src/index.ts"]
+  module_src_portability_test_ts["src/portability.test.ts"]
+  package__ankhorage_structure -.-> module_src_portability_test_ts
+  module_src_types_collections_ts["src/types/collections.ts"]
+  package__ankhorage_structure -.-> module_src_types_collections_ts
+  module_src_types_compiler_ts["src/types/compiler.ts"]
+  package__ankhorage_structure -.-> module_src_types_compiler_ts
+  module_src_types_compiler_ts --> module_src_types_descriptor_ts
+  module_src_types_descriptor_ts["src/types/descriptor.ts"]
+  package__ankhorage_structure -.-> module_src_types_descriptor_ts
+  module_src_types_descriptor_ts --> module_src_types_collections_ts
+  module_src_types_value_ts["src/types/value.ts"]
+  package__ankhorage_structure -.-> module_src_types_value_ts
+  module_src_types_value_ts --> module_src_types_descriptor_ts
+  module_src_utils_dereferenceStructure_ts["src/utils/dereferenceStructure.ts"]
+  package__ankhorage_structure -.-> module_src_utils_dereferenceStructure_ts
+  module_src_utils_dereferenceStructure_ts --> module_src_types_descriptor_ts
+  module_src_utils_dereferenceStructure_ts --> module_src_types_value_ts

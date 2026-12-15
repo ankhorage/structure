@@ -1,1 +1,11 @@
 # Changelog
+
+## 0.2.0
+
+### Minor Changes
+
+- 141e195: Add the standalone structure core (descriptor types and validation, reference resolution, value validation, initial values and immutable mutations) and the build-time `@ankhorage/structure/compiler` entrypoint.
+
+### Patch Changes
+
+- c8b684c: Load the optional `typescript` peer lazily so the `@ankhorage/structure/compiler` entrypoint can be imported from a packed install without it.

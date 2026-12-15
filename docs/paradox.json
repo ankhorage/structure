@@ -1,0 +1,5803 @@
+{
+  "packageName": "Ankhorage Structure",
+  "packageId": "@ankhorage/structure",
+  "description": "Framework-independent structure descriptors, validation, initial values, immutable mutations and a build-time TypeScript compiler.",
+  "purpose": "Framework-independent structure descriptors, validation, initial values, immutable mutations and a build-time TypeScript compiler.",
+  "productDocumentation": null,
+  "collaborators": true,
+  "donation": {
+    "account": "ankhorage"
+  },
+  "badges": [
+    {
+      "id": "license",
+      "label": "license",
+      "value": "MIT",
+      "color": "2563eb"
+    },
+    {
+      "id": "npm",
+      "label": "npm",
+      "value": "v0.2.0",
+      "color": "cb3837"
+    },
+    {
+      "id": "runtime",
+      "label": "runtime",
+      "value": "bun",
+      "color": "f59e0b"
+    },
+    {
+      "id": "typescript",
+      "label": "typescript",
+      "value": "strict",
+      "color": "2563eb"
+    },
+    {
+      "id": "eslint",
+      "label": "eslint",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "prettier",
+      "label": "prettier",
+      "value": "configured",
+      "color": "2563eb"
+    },
+    {
+      "id": "build",
+      "label": "build",
+      "value": "checked",
+      "color": "0a7f3f"
+    },
+    {
+      "id": "tests",
+      "label": "tests",
+      "value": "configured",
+      "color": "6f42c1"
+    },
+    {
+      "id": "docs",
+      "label": "paradox",
+      "value": "canonical",
+      "color": "0a7f3f"
+    }
+  ],
+  "usage": {
+    "packageName": "@ankhorage/structure",
+    "command": null
+  },
+  "usageEntries": [],
+  "exampleCount": 13,
+  "findings": [],
+  "config": null,
+  "entrypoints": [
+    "src/index.ts"
+  ],
+  "modules": [
+    {
+      "path": "src/compiler.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "compileStructure",
+        "StructureCompilerArtifact",
+        "StructureCompilerOptions",
+        "StructureCompilerRoot"
+      ]
+    },
+    {
+      "path": "src/constants/limits.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "MAX_STRUCTURE_DEPTH",
+        "UNSAFE_STRUCTURE_KEYS"
+      ]
+    },
+    {
+      "path": "src/features/compiler/compileStructure.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/compiler/compileStructure.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/compiler/compileStructure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "src/features/compiler/utils/resolveStructureType.ts",
+        "src/features/compiler/utils/typescriptRuntime.ts",
+        "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "src/types/compiler.ts"
+      ],
+      "exports": [
+        "compileStructure"
+      ]
+    },
+    {
+      "path": "src/features/compiler/typescriptRuntime.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "src/features/compiler/utils/typescriptRuntime.ts",
+        "src/types/compiler.ts",
+        "src/types/descriptor.ts"
+      ],
+      "exports": [
+        "resolveSemanticStructureWrapper"
+      ]
+    },
+    {
+      "path": "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/compiler.ts"
+      ],
+      "exports": [
+        "resolveStructureSymbolPackage"
+      ]
+    },
+    {
+      "path": "src/features/compiler/utils/resolveStructureType.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "src/features/compiler/utils/typescriptRuntime.ts",
+        "src/types/compiler.ts",
+        "src/types/descriptor.ts"
+      ],
+      "exports": [
+        "resolveStructureType"
+      ]
+    },
+    {
+      "path": "src/features/compiler/utils/typescriptRuntime.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "tsRuntime"
+      ]
+    },
+    {
+      "path": "src/features/descriptor/isSerializableSet.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/collections.ts"
+      ],
+      "exports": [
+        "isSerializableSet"
+      ]
+    },
+    {
+      "path": "src/features/descriptor/isStructureDescriptor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/descriptor.ts"
+      ],
+      "exports": [
+        "isStructureDescriptor"
+      ]
+    },
+    {
+      "path": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/descriptor/isSerializableSet.ts",
+        "src/features/descriptor/isStructureDescriptor.ts",
+        "src/features/descriptor/isStructureDescriptorDocument.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/descriptor/isStructureDescriptorDocument.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/descriptor/isStructureDescriptor.ts",
+        "src/types/descriptor.ts"
+      ],
+      "exports": [
+        "isStructureDescriptorDocument"
+      ]
+    },
+    {
+      "path": "src/features/resolution/createStructureReferenceResolver.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/descriptor.ts",
+        "src/types/value.ts"
+      ],
+      "exports": [
+        "createStructureReferenceResolver"
+      ]
+    },
+    {
+      "path": "src/features/resolution/resolveStructure.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/resolution/createStructureReferenceResolver.ts",
+        "src/features/resolution/resolveStructure.ts",
+        "src/types/descriptor.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/resolution/resolveStructure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "src/features/resolution/createStructureReferenceResolver.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "resolveStructure"
+      ]
+    },
+    {
+      "path": "src/features/value/applyMutation.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/value/applyMutation.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/value/applyMutation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/limits.ts",
+        "src/features/value/utils/resolveCollectionKey.ts",
+        "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "src/features/value/validateValue.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "applyMutation"
+      ]
+    },
+    {
+      "path": "src/features/value/createInitialRegistryEntry.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/value/createInitialValue.ts",
+        "src/features/value/utils/resolveCollectionKey.ts",
+        "src/features/value/validateValue.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "createInitialRegistryEntry"
+      ]
+    },
+    {
+      "path": "src/features/value/createInitialValue.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/value/createInitialRegistryEntry.ts",
+        "src/features/value/createInitialValue.ts",
+        "src/features/value/createUnionVariantValue.ts",
+        "src/types/descriptor.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/value/createInitialValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/limits.ts",
+        "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "src/features/value/validateValue.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "createInitialValue"
+      ]
+    },
+    {
+      "path": "src/features/value/createUnionVariantValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/value/createInitialValue.ts",
+        "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "src/features/value/validateValue.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "createUnionVariantValue"
+      ]
+    },
+    {
+      "path": "src/features/value/utils/resolveCollectionKey.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/limits.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "CollectionKeyResolution",
+        "resolveCollectionKey"
+      ]
+    },
+    {
+      "path": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "DiscriminatedUnionResolution",
+        "resolveDiscriminatedUnion"
+      ]
+    },
+    {
+      "path": "src/features/value/validateValue.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/value/validateValue.ts",
+        "src/types/descriptor.ts"
+      ],
+      "exports": []
+    },
+    {
+      "path": "src/features/value/validateValue.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/constants/limits.ts",
+        "src/features/value/utils/resolveCollectionKey.ts",
+        "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts",
+        "src/utils/dereferenceStructure.ts"
+      ],
+      "exports": [
+        "validateValue"
+      ]
+    },
+    {
+      "path": "src/index.ts",
+      "isEntrypoint": true,
+      "dependencies": [],
+      "exports": [
+        "applyMutation",
+        "createInitialRegistryEntry",
+        "createInitialValue",
+        "createStructureReferenceResolver",
+        "createUnionVariantValue",
+        "EntityRegistry",
+        "isSerializableSet",
+        "isStructureDescriptor",
+        "isStructureDescriptorDocument",
+        "resolveStructure",
+        "SerializableSet",
+        "StructureDescriptor",
+        "StructureDescriptorDefinition",
+        "StructureDescriptorDocument",
+        "StructureDescriptorId",
+        "StructureDescriptorRegistry",
+        "StructureDiagnostic",
+        "StructureDiagnosticCode",
+        "StructureEntityRegistryDescriptor",
+        "StructureEnumDescriptor",
+        "StructureLiteralValue",
+        "StructureMutation",
+        "StructureObjectDescriptor",
+        "StructureObjectField",
+        "StructureOperationOptions",
+        "StructureOrderedListDescriptor",
+        "StructureReferenceDescriptor",
+        "StructureReferenceResolver",
+        "StructureResolution",
+        "StructureScalarDescriptor",
+        "StructureScalarType",
+        "StructureSetDescriptor",
+        "StructureUnionDescriptor",
+        "StructureValidationResult",
+        "StructureValue",
+        "StructureValueMapDescriptor",
+        "StructureValueResult",
+        "validateValue",
+        "ValueMap"
+      ]
+    },
+    {
+      "path": "src/portability.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": []
+    },
+    {
+      "path": "src/types/collections.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "EntityRegistry",
+        "SerializableSet",
+        "ValueMap"
+      ]
+    },
+    {
+      "path": "src/types/compiler.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/descriptor.ts"
+      ],
+      "exports": [
+        "StructureCompilerArtifact",
+        "StructureCompilerContext",
+        "StructureCompilerOptions",
+        "StructureCompilerRoot"
+      ]
+    },
+    {
+      "path": "src/types/descriptor.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/collections.ts"
+      ],
+      "exports": [
+        "StructureDescriptor",
+        "StructureDescriptorDefinition",
+        "StructureDescriptorDocument",
+        "StructureDescriptorId",
+        "StructureDescriptorRegistry",
+        "StructureEntityRegistryDescriptor",
+        "StructureEnumDescriptor",
+        "StructureLiteralValue",
+        "StructureObjectDescriptor",
+        "StructureObjectField",
+        "StructureOrderedListDescriptor",
+        "StructureReferenceDescriptor",
+        "StructureScalarDescriptor",
+        "StructureScalarType",
+        "StructureSetDescriptor",
+        "StructureUnionDescriptor",
+        "StructureValueMapDescriptor"
+      ]
+    },
+    {
+      "path": "src/types/value.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/descriptor.ts"
+      ],
+      "exports": [
+        "StructureDiagnostic",
+        "StructureDiagnosticCode",
+        "StructureMutation",
+        "StructureOperationOptions",
+        "StructureReferenceResolver",
+        "StructureResolution",
+        "StructureValidationResult",
+        "StructureValue",
+        "StructureValueResult"
+      ]
+    },
+    {
+      "path": "src/utils/dereferenceStructure.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/descriptor.ts",
+        "src/types/value.ts"
+      ],
+      "exports": [
+        "DereferenceResult",
+        "dereferenceStructure"
+      ]
+    }
+  ],
+  "exports": [
+    {
+      "name": "applyMutation",
+      "title": null,
+      "description": "Apply one path-safe mutation immutably, then require the whole result to be valid for the structure.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/value/applyMutation.ts",
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor",
+        "StructureMutation",
+        "StructureOperationOptions",
+        "StructureValue",
+        "StructureValueResult"
+      ],
+      "signatures": [
+        {
+          "label": "(structure: StructureDescriptor, current: StructureValue | undefined, mutation: StructureMutation, options?: StructureOperationOptions) => StructureValueResult",
+          "parameters": [
+            {
+              "name": "current",
+              "type": "StructureValue | undefined",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "mutation",
+              "type": "StructureMutation",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "StructureOperationOptions",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "structure",
+              "type": "StructureDescriptor",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StructureValueResult",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createInitialRegistryEntry",
+      "title": null,
+      "description": "Create a new registry entity whose declared identity field is materialized from its stable record key.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/value/createInitialRegistryEntry.ts",
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialRegistryEntry.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor",
+        "StructureOperationOptions",
+        "StructureValueResult"
+      ],
+      "signatures": [
+        {
+          "label": "(registry: StructureDescriptor, key: string, options?: StructureOperationOptions) => StructureValueResult",
+          "parameters": [
+            {
+              "name": "key",
+              "type": "string",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "StructureOperationOptions",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "registry",
+              "type": "StructureDescriptor",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StructureValueResult",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createInitialValue",
+      "title": null,
+      "description": "Create the deterministic minimal valid value: required fields only, empty collections, first enum/union member. Never succeeds with a value that the structure itself rejects.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/value/createInitialValue.ts",
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor",
+        "StructureOperationOptions",
+        "StructureValueResult"
+      ],
+      "signatures": [
+        {
+          "label": "(structure: StructureDescriptor, options?: StructureOperationOptions) => StructureValueResult",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "StructureOperationOptions",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "structure",
+              "type": "StructureDescriptor",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StructureValueResult",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createStructureReferenceResolver",
+      "title": null,
+      "description": "Create a resolver for one document's own descriptors; foreign package references go to the optional external resolver.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/resolution/createStructureReferenceResolver.ts",
+      "sourceLocation": {
+        "filePath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptorDocument",
+        "StructureReferenceResolver"
+      ],
+      "signatures": [
+        {
+          "label": "(document: StructureDescriptorDocument, external?: StructureReferenceResolver | undefined) => StructureReferenceResolver",
+          "parameters": [
+            {
+              "name": "document",
+              "type": "StructureDescriptorDocument",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "external",
+              "type": "StructureReferenceResolver | undefined",
+              "required": false,
+              "description": null
+            }
+          ],
+          "returnType": "StructureReferenceResolver",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "createUnionVariantValue",
+      "title": null,
+      "description": "Switch a discriminated union to another variant, carrying over only fields with identical structure.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/value/createUnionVariantValue.ts",
+      "sourceLocation": {
+        "filePath": "src/features/value/createUnionVariantValue.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor",
+        "StructureLiteralValue",
+        "StructureOperationOptions",
+        "StructureValue",
+        "StructureValueResult"
+      ],
+      "signatures": [
+        {
+          "label": "(union: StructureDescriptor, variant: StructureLiteralValue, current: StructureValue | undefined, options?: StructureOperationOptions) => StructureValueResult",
+          "parameters": [
+            {
+              "name": "current",
+              "type": "StructureValue | undefined",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "options",
+              "type": "StructureOperationOptions",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "union",
+              "type": "StructureDescriptor",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "variant",
+              "type": "StructureLiteralValue",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StructureValueResult",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "EntityRegistry",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/collections.ts",
+      "sourceLocation": {
+        "filePath": "src/types/collections.ts",
+        "line": 2,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "isSerializableSet",
+      "title": null,
+      "description": "Validate the canonical JSON-safe representation for unordered string membership.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/descriptor/isSerializableSet.ts",
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isSerializableSet.ts",
+        "line": 6,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(value: unknown) => boolean",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "unknown",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "boolean",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "isStructureDescriptor",
+      "title": null,
+      "description": "Validate one standalone structural descriptor without resolving external/local references.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/descriptor/isStructureDescriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 11,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(value: unknown) => boolean",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "unknown",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "boolean",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "isStructureDescriptorDocument",
+      "title": null,
+      "description": "Validate a complete package structural-descriptor document and all resolvable references.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [
+        {
+          "label": "(value: unknown) => boolean",
+          "parameters": [
+            {
+              "name": "value",
+              "type": "unknown",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "boolean",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "resolveStructure",
+      "title": null,
+      "description": "Resolve a named document root to its canonical descriptor, following root aliases and foreign references.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/resolution/resolveStructure.ts",
+      "sourceLocation": {
+        "filePath": "src/features/resolution/resolveStructure.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptorDocument",
+        "StructureReferenceResolver",
+        "StructureResolution"
+      ],
+      "signatures": [
+        {
+          "label": "(document: StructureDescriptorDocument, root: string, external?: StructureReferenceResolver | undefined) => StructureResolution",
+          "parameters": [
+            {
+              "name": "document",
+              "type": "StructureDescriptorDocument",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "external",
+              "type": "StructureReferenceResolver | undefined",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "root",
+              "type": "string",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StructureResolution",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "SerializableSet",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/collections.ts",
+      "sourceLocation": {
+        "filePath": "src/types/collections.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 64,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDescriptorDefinition",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 75,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "descriptor",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDescriptorDocument",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 86,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptorRegistry"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "descriptors",
+          "kind": "property",
+          "type": "StructureDescriptorRegistry",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageName",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageVersion",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "protocolVersion",
+          "kind": "property",
+          "type": "1",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "roots",
+          "kind": "property",
+          "type": "Readonly<Record<string, string>>",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDescriptorId",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 3,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDescriptorRegistry",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 80,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDiagnostic",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 20,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDiagnosticCode"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "code",
+          "kind": "property",
+          "type": "StructureDiagnosticCode",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "message",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "path",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureDiagnosticCode",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 12,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureEntityRegistryDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 29,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "identityField",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "key",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"entity-registry\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureEnumDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 14,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureLiteralValue"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"enum\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "values",
+          "kind": "property",
+          "type": "readonly StructureLiteralValue[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureLiteralValue",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 7,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureMutation",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 48,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureObjectDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 24,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureObjectField"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "fields",
+          "kind": "property",
+          "type": "Readonly<Record<string, StructureObjectField>>",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"object\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureObjectField",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 19,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "optional",
+          "kind": "property",
+          "type": "boolean | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureOperationOptions",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 32,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureReferenceResolver"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "resolveReference",
+          "kind": "property",
+          "type": "StructureReferenceResolver | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureOrderedListDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 47,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "item",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"ordered-list\"",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureReferenceDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 58,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "id",
+          "kind": "property",
+          "type": "string",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"ref\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "packageName",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureReferenceResolver",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureResolution",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 44,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureScalarDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureScalarType"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"scalar\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "StructureScalarType",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureScalarType",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 5,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureSetDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 42,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"set\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "member",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureUnionDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 52,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "discriminator",
+          "kind": "property",
+          "type": "string | undefined",
+          "required": false,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"union\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "variants",
+          "kind": "property",
+          "type": "readonly StructureDescriptor[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureValidationResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 36,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureValue",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 4,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureValueMapDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 36,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor"
+      ],
+      "signatures": [],
+      "members": [
+        {
+          "name": "key",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"value-map\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "value",
+          "kind": "property",
+          "type": "StructureDescriptor",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureValueResult",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/value.ts",
+      "sourceLocation": {
+        "filePath": "src/types/value.ts",
+        "line": 40,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "validateValue",
+      "title": null,
+      "description": "Validate a runtime value against a structure and report every violation with its value path.",
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "function",
+      "modulePath": "src/features/value/validateValue.ts",
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 28,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [
+        "StructureDescriptor",
+        "StructureOperationOptions",
+        "StructureValidationResult"
+      ],
+      "signatures": [
+        {
+          "label": "(structure: StructureDescriptor, value: unknown, options?: StructureOperationOptions) => StructureValidationResult",
+          "parameters": [
+            {
+              "name": "options",
+              "type": "StructureOperationOptions",
+              "required": false,
+              "description": null
+            },
+            {
+              "name": "structure",
+              "type": "StructureDescriptor",
+              "required": true,
+              "description": null
+            },
+            {
+              "name": "value",
+              "type": "unknown",
+              "required": true,
+              "description": null
+            }
+          ],
+          "returnType": "StructureValidationResult",
+          "returnDescription": null
+        }
+      ],
+      "members": [],
+      "structuredRows": []
+    },
+    {
+      "name": "ValueMap",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "unknown",
+      "modulePath": "src/types/collections.ts",
+      "sourceLocation": {
+        "filePath": "src/types/collections.ts",
+        "line": 9,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [],
+      "structuredRows": []
+    }
+  ],
+  "components": [],
+  "sourceFunctions": [
+    {
+      "name": "optionsFor",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.test.ts",
+        "line": 110,
+        "column": 1
+      }
+    },
+    {
+      "name": "createProject",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.test.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "compileStructure",
+      "description": "Compile explicit public TypeScript type roots into one deterministic descriptor document and fingerprint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 18,
+        "column": 1
+      }
+    },
+    {
+      "name": "createCompiler",
+      "description": "Build a TypeScript program containing the target project plus every explicit structure root source.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 57,
+        "column": 1
+      }
+    },
+    {
+      "name": "assertProgramDiagnostics",
+      "description": "Fail closed when target compilation contains an error diagnostic.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRoots",
+      "description": "Resolve every opted-in export to a stable local descriptor definition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 102,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveRoot",
+      "description": "Resolve one configured public export and materialize its root definition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "materializeRootDefinition",
+      "description": "Materialize a configured root inline while nested named types remain references.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 146,
+        "column": 1
+      }
+    },
+    {
+      "name": "formatDiagnostic",
+      "description": "Render one compiler diagnostic without leaking absolute source paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.ts",
+        "line": 177,
+        "column": 1
+      }
+    },
+    {
+      "name": "listSources",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/typescriptRuntime.test.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveSemanticStructureWrapper",
+      "description": "Resolve canonical Structure collection wrappers, from a checked type or a declared type node, before generic object expansion.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWrapperNodeMatch",
+      "description": "Follow declared type-reference aliases until a canonical Structure wrapper symbol is reached.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWrapperMatch",
+      "description": "Follow source alias declarations until the exact canonical Structure wrapper is reached.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveWrapperFromReferenceNode",
+      "description": "Resolve one source-level type reference against the canonical owner API identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 94,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCanonicalWrapperName",
+      "description": "Resolve an exact canonical wrapper through package ownership or its public structure import.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 112,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStructureImportName",
+      "description": "Recognize a named type imported from the exact Structure package entrypoint.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 127,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveAliasedSymbol",
+      "description": "Resolve TypeScript import/re-export alias chains to their final declaration symbol.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 144,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDirectWrapper",
+      "description": "Match a direct instantiation of one canonical collection wrapper.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 160,
+        "column": 1
+      }
+    },
+    {
+      "name": "buildWrapperDescriptor",
+      "description": "Convert one canonical wrapper instantiation to its portable descriptor kind.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 172,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveIdentityField",
+      "description": "Resolve an EntityRegistry identity-field marker from a string literal type argument.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "line": 207,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStructureSymbolPackage",
+      "description": "Resolve the owning npm package for a TypeScript symbol without exposing source paths in artifacts.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "line": 8,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNodeModulePackage",
+      "description": "Resolve npm package ownership before classifying source paths as local project files.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStructureType",
+      "description": "Resolve one TypeScript type into the canonical structural descriptor graph.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNamedType",
+      "description": "Resolve a named local type by reference or preserve an external owner reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 31,
+        "column": 1
+      }
+    },
+    {
+      "name": "ensureStructureDefinition",
+      "description": "Materialize one local named descriptor exactly once while supporting recursive references.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 45,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveTypeBody",
+      "description": "Resolve primitives, literals, arrays, unions, and fixed object shapes.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 65,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolvePrimitive",
+      "description": "Resolve JSON-safe scalar primitives.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOpenStringIntersection",
+      "description": "Recognize TypeScript's autocomplete-friendly `string & {}` pattern as scalar string semantics.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 93,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEmptyObjectType",
+      "description": "Accept only structurally empty object members when recognizing an open-string intersection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveLiteral",
+      "description": "Resolve one scalar literal while leaving non-literal types untouched.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 121,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveUnion",
+      "description": "Resolve finite literal unions or a deterministic general union descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 132,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDefinedLiteral",
+      "description": "Narrow an optional scalar literal after union projection.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 161,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveArrayItem",
+      "description": "Resolve a homogeneous Array/ReadonlyArray element type while rejecting tuples.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 168,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveObject",
+      "description": "Resolve a fixed object shape and reject unmarked records or executable objects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 183,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveObjectField",
+      "description": "Resolve one object property including optionality while rejecting methods.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 201,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasDeclaredTypeNode",
+      "description": "Narrow property declarations that carry a source-level type node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 236,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveUnionDiscriminator",
+      "description": "Resolve a stable discriminator shared by every object-like union variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 246,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDiscriminatorValue",
+      "description": "Resolve one string/number literal discriminator value from an object variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 266,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveNamedSymbol",
+      "description": "Return the meaningful alias/interface symbol for reference identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 282,
+        "column": 1
+      }
+    },
+    {
+      "name": "stableSymbolName",
+      "description": "Require one stable source-level symbol name independent of declaration file paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 291,
+        "column": 1
+      }
+    },
+    {
+      "name": "sortLiterals",
+      "description": "Sort finite scalar values deterministically without changing scalar identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 298,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupportedType",
+      "description": "Create one actionable unsupported-type error without exposing source paths.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 305,
+        "column": 1
+      }
+    },
+    {
+      "name": "loadTypeScript",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/typescriptRuntime.ts",
+        "line": 10,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSerializableSet",
+      "description": "Validate the canonical JSON-safe representation for unordered string membership.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isSerializableSet.ts",
+        "line": 6,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStructureDescriptor",
+      "description": "Validate one standalone structural descriptor without resolving external/local references.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDescriptor",
+      "description": "Validate one descriptor recursively while rejecting cyclic inline object graphs.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 16,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateDescriptorKind",
+      "description": "Dispatch descriptor validation by its explicit structural kind.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 25,
+        "column": 1
+      }
+    },
+    {
+      "name": "isScalarDescriptor",
+      "description": "Validate a scalar descriptor and its closed primitive vocabulary.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEnumDescriptor",
+      "description": "Validate a non-empty finite scalar literal set without duplicate members.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 60,
+        "column": 1
+      }
+    },
+    {
+      "name": "isObjectDescriptor",
+      "description": "Validate a fixed-field object descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 68,
+        "column": 1
+      }
+    },
+    {
+      "name": "isObjectField",
+      "description": "Validate one object field and its optionality marker.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "isEntityRegistryDescriptor",
+      "description": "Validate a stable keyed entity collection descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "isValueMapDescriptor",
+      "description": "Validate a keyed property/configuration map descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSetDescriptor",
+      "description": "Validate an unordered string-membership descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 109,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOrderedListDescriptor",
+      "description": "Validate a semantically ordered list descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 114,
+        "column": 1
+      }
+    },
+    {
+      "name": "isUnionDescriptor",
+      "description": "Validate a union descriptor with at least two valid variants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "isReferenceDescriptor",
+      "description": "Validate a local or package-qualified descriptor reference.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStringKeyDescriptor",
+      "description": "Validate a descriptor that can represent a JSON object key or set member string.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 139,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStructureLiteralValue",
+      "description": "Validate one serializable scalar literal used by finite enum descriptors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 147,
+        "column": 1
+      }
+    },
+    {
+      "name": "structureLiteralIdentity",
+      "description": "Produce an unambiguous identity for one scalar enum member.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 157,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStructureDescriptorDocument",
+      "description": "Validate a complete package structural-descriptor document and all resolvable references.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 15,
+        "column": 1
+      }
+    },
+    {
+      "name": "isRootMap",
+      "description": "Validate the root-name to local-descriptor-ID map.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDescriptorRegistry",
+      "description": "Validate descriptor definitions and enforce record-key to definition-ID identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDefinition",
+      "description": "Validate one descriptor definition against its stable registry key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 69,
+        "column": 1
+      }
+    },
+    {
+      "name": "hasResolvableRoots",
+      "description": "Require every document root to resolve to one local descriptor definition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "isDescriptorGraphValid",
+      "description": "Validate local references, recursive graphs, and string-only collection key/member descriptors.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 89,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateGraphNode",
+      "description": "Validate one graph node while treating revisited local refs as a valid recursive cycle.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 97,
+        "column": 1
+      }
+    },
+    {
+      "name": "validateReference",
+      "description": "Resolve and validate one local reference while deferring package-qualified refs to composition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 129,
+        "column": 1
+      }
+    },
+    {
+      "name": "followLocalReference",
+      "description": "Follow one local reference into its definition; package-qualified refs are accepted and a cycle yields `onCycle`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 140,
+        "column": 1
+      }
+    },
+    {
+      "name": "isStringCompatible",
+      "description": "Prove that a collection key/member descriptor is string-valued when locally resolvable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "line": 159,
+        "column": 1
+      }
+    },
+    {
+      "name": "createStructureReferenceResolver",
+      "description": "Create a resolver for one document's own descriptors; foreign package references go to the optional external resolver.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "qualifyReferences",
+      "description": "Attach the owning package to every unqualified reference inside one descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "line": 34,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveStructure",
+      "description": "Resolve a named document root to its canonical descriptor, following root aliases and foreign references.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/resolution/resolveStructure.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "apply",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.test.ts",
+        "line": 54,
+        "column": 7
+      }
+    },
+    {
+      "name": "applyMutation",
+      "description": "Apply one path-safe mutation immutably, then require the whole result to be valid for the structure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "edit",
+      "description": "Rebuild the value along the remaining path, sharing every untouched branch with the input.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "editLeaf",
+      "description": "Apply the mutation operation to the addressed node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 98,
+        "column": 1
+      }
+    },
+    {
+      "name": "renameKey",
+      "description": "Rename one entry atomically, keeping its position and rejecting missing sources and duplicate targets.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "editRecordEntry",
+      "description": "Descend into one declared record entry, materializing a missing record only for `set`.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 141,
+        "column": 1
+      }
+    },
+    {
+      "name": "editKeyedEntry",
+      "description": "Descend into a value-map or entity-registry entry; registry identity fields are immutable.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 165,
+        "column": 1
+      }
+    },
+    {
+      "name": "editListItem",
+      "description": "Descend into one list item; `set` may replace an index or append at the current length.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 187,
+        "column": 1
+      }
+    },
+    {
+      "name": "editSetMember",
+      "description": "Add or remove one set member; membership is the canonical `member: true` entry.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 212,
+        "column": 1
+      }
+    },
+    {
+      "name": "editUnionVariant",
+      "description": "Descend through the active variant of a discriminated union selected by the current value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 240,
+        "column": 1
+      }
+    },
+    {
+      "name": "baseRecord",
+      "description": "Read the container record, or start an empty one only when the mutation sets a value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 262,
+        "column": 1
+      }
+    },
+    {
+      "name": "replaceEntry",
+      "description": "Replace, append or remove one record entry while keeping the order of the others.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 274,
+        "column": 1
+      }
+    },
+    {
+      "name": "reject",
+      "description": "Build one mutation rejection at the requested path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 289,
+        "column": 1
+      }
+    },
+    {
+      "name": "createInitialRegistryEntry",
+      "description": "Create a new registry entity whose declared identity field is materialized from its stable record key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialRegistryEntry.ts",
+        "line": 12,
+        "column": 1
+      }
+    },
+    {
+      "name": "fail",
+      "description": "Build one unsupported-structure failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialRegistryEntry.ts",
+        "line": 40,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveReference",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.test.ts",
+        "line": 30,
+        "column": 9
+      }
+    },
+    {
+      "name": "variant",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.test.ts",
+        "line": 62,
+        "column": 9
+      }
+    },
+    {
+      "name": "variant",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.test.ts",
+        "line": 96,
+        "column": 9
+      }
+    },
+    {
+      "name": "createInitialValue",
+      "description": "Create the deterministic minimal valid value: required fields only, empty collections, first enum/union member. Never succeeds with a value that the structure itself rejects.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 21,
+        "column": 1
+      }
+    },
+    {
+      "name": "build",
+      "description": "Build the initial value for one structure node.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 38,
+        "column": 1
+      }
+    },
+    {
+      "name": "initialScalar",
+      "description": "Create the zero value of a scalar type.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 75,
+        "column": 1
+      }
+    },
+    {
+      "name": "buildObject",
+      "description": "Build required fields recursively and leave optional fields absent.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 83,
+        "column": 1
+      }
+    },
+    {
+      "name": "buildUnion",
+      "description": "Choose the first declared variant; discriminated variants must be structurally sound first.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 103,
+        "column": 1
+      }
+    },
+    {
+      "name": "ok",
+      "description": "Wrap a successful value.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 119,
+        "column": 1
+      }
+    },
+    {
+      "name": "fail",
+      "description": "Wrap a failure diagnostic.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createInitialValue.ts",
+        "line": 124,
+        "column": 1
+      }
+    },
+    {
+      "name": "createUnionVariantValue",
+      "description": "Switch a discriminated union to another variant, carrying over only fields with identical structure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createUnionVariantValue.ts",
+        "line": 20,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupported",
+      "description": "Build one unsupported-structure failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/createUnionVariantValue.ts",
+        "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveCollectionKey",
+      "description": "Resolve string-key semantics shared by maps, registries and sets: open strings or finite string enums.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/resolveCollectionKey.ts",
+        "line": 11,
+        "column": 1
+      }
+    },
+    {
+      "name": "isSafeNonEmptyKey",
+      "description": "Accept only non-blank keys that cannot address the prototype chain.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/resolveCollectionKey.ts",
+        "line": 41,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDiscriminatedUnion",
+      "description": "Resolve a union whose object variants each carry one required literal discriminator, without guessing.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "line": 26,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveVariant",
+      "description": "Resolve one variant to an object descriptor and its single discriminator literal.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "line": 51,
+        "column": 1
+      }
+    },
+    {
+      "name": "literalIdentity",
+      "description": "Distinguish equal string forms of different literal types.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "line": 77,
+        "column": 1
+      }
+    },
+    {
+      "name": "unsupported",
+      "description": "Build a fail-closed unsupported-union diagnostic.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "line": 82,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveReference",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.test.ts",
+        "line": 105,
+        "column": 9
+      }
+    },
+    {
+      "name": "validateValue",
+      "description": "Validate a runtime value against a structure and report every violation with its value path.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 28,
+        "column": 1
+      }
+    },
+    {
+      "name": "collect",
+      "description": "Dispatch one value check by dereferenced structural kind.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 42,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectScalar",
+      "description": "Validate JSON-safe scalar types; numbers must be finite and integers must be safe integers.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 84,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectObject",
+      "description": "Validate a fixed-field object: required fields, optional absence, and no unknown fields.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 100,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectList",
+      "description": "Validate an ordered list; order and duplicates are significant and preserved.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 128,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectSet",
+      "description": "Validate the canonical `{ member: true }` set representation.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 142,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectKeyed",
+      "description": "Validate keyed collections; registries additionally bind each entity's identity field to its key.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 163,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectIdentity",
+      "description": "Require a registry entity to carry its record key in the declared identity field.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 191,
+        "column": 1
+      }
+    },
+    {
+      "name": "collectUnion",
+      "description": "Validate a union by explicit discriminator, or by exhaustive variant matching when none is declared.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 209,
+        "column": 1
+      }
+    },
+    {
+      "name": "child",
+      "description": "Create the state for a child value, which consumes one nesting level and resets reference tracking.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 242,
+        "column": 1
+      }
+    },
+    {
+      "name": "diagnostic",
+      "description": "Create one diagnostic.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 247,
+        "column": 1
+      }
+    },
+    {
+      "name": "listSources",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/portability.test.ts",
+        "line": 35,
+        "column": 1
+      }
+    },
+    {
+      "name": "readImports",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/portability.test.ts",
+        "line": 47,
+        "column": 1
+      }
+    },
+    {
+      "name": "dereferenceStructure",
+      "description": "Follow a reference chain to its first non-reference descriptor, failing closed on unknown owners and cycles.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/dereferenceStructure.ts",
+        "line": 14,
+        "column": 1
+      }
+    },
+    {
+      "name": "fail",
+      "description": "Build one dereference failure.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/utils/dereferenceStructure.ts",
+        "line": 38,
+        "column": 1
+      }
+    }
+  ],
+  "sequenceScenarios": [
+    {
+      "kind": "export",
+      "name": "applyMutation",
+      "sourcePath": "src/features/value/applyMutation.ts",
+      "symbolName": "applyMutation",
+      "description": "Apply one path-safe mutation immutably, then require the whole result to be valid for the structure.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createInitialRegistryEntry",
+      "sourcePath": "src/features/value/createInitialRegistryEntry.ts",
+      "symbolName": "createInitialRegistryEntry",
+      "description": "Create a new registry entity whose declared identity field is materialized from its stable record key.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createInitialValue",
+      "sourcePath": "src/features/value/createInitialValue.ts",
+      "symbolName": "createInitialValue",
+      "description": "Create the deterministic minimal valid value: required fields only, empty collections, first enum/union member. Never succeeds with a value that the structure itself rejects.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createStructureReferenceResolver",
+      "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts",
+      "symbolName": "createStructureReferenceResolver",
+      "description": "Create a resolver for one document's own descriptors; foreign package references go to the optional external resolver.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "createUnionVariantValue",
+      "sourcePath": "src/features/value/createUnionVariantValue.ts",
+      "symbolName": "createUnionVariantValue",
+      "description": "Switch a discriminated union to another variant, carrying over only fields with identical structure.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "isSerializableSet",
+      "sourcePath": "src/features/descriptor/isSerializableSet.ts",
+      "symbolName": "isSerializableSet",
+      "description": "Validate the canonical JSON-safe representation for unordered string membership.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "isStructureDescriptor",
+      "sourcePath": "src/features/descriptor/isStructureDescriptor.ts",
+      "symbolName": "isStructureDescriptor",
+      "description": "Validate one standalone structural descriptor without resolving external/local references.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "isStructureDescriptorDocument",
+      "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+      "symbolName": "isStructureDescriptorDocument",
+      "description": "Validate a complete package structural-descriptor document and all resolvable references.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "resolveStructure",
+      "sourcePath": "src/features/resolution/resolveStructure.ts",
+      "symbolName": "resolveStructure",
+      "description": "Resolve a named document root to its canonical descriptor, following root aliases and foreign references.",
+      "isReadme": false
+    },
+    {
+      "kind": "export",
+      "name": "validateValue",
+      "sourcePath": "src/features/value/validateValue.ts",
+      "symbolName": "validateValue",
+      "description": "Validate a runtime value against a structure and report every violation with its value path.",
+      "isReadme": false
+    }
+  ],
+  "graphs": {
+    "imports": [
+      {
+        "fromPath": "src/compiler.ts",
+        "toPath": "src/features/compiler/compileStructure.ts",
+        "sourcePath": "src/compiler.ts"
+      },
+      {
+        "fromPath": "src/compiler.ts",
+        "toPath": "src/types/compiler.ts",
+        "sourcePath": "src/compiler.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/descriptor/isSerializableSet.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptor.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/resolution/resolveStructure.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/value/applyMutation.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/value/createInitialRegistryEntry.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/value/createInitialValue.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/value/createUnionVariantValue.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/features/value/validateValue.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/collections.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/index.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/index.ts"
+      },
+      {
+        "fromPath": "src/types/compiler.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/types/compiler.ts"
+      },
+      {
+        "fromPath": "src/types/descriptor.ts",
+        "toPath": "src/types/collections.ts",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromPath": "src/types/value.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/types/value.ts"
+      },
+      {
+        "fromPath": "src/utils/dereferenceStructure.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/utils/dereferenceStructure.ts"
+      },
+      {
+        "fromPath": "src/utils/dereferenceStructure.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/utils/dereferenceStructure.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.test.ts",
+        "toPath": "src/features/compiler/compileStructure.ts",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.ts",
+        "toPath": "src/types/compiler.ts",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.ts",
+        "toPath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.ts",
+        "toPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.ts",
+        "toPath": "src/features/compiler/utils/typescriptRuntime.ts",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isSerializableSet.ts",
+        "toPath": "src/types/collections.ts",
+        "sourcePath": "src/features/descriptor/isSerializableSet.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isStructureDescriptor.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toPath": "src/features/descriptor/isSerializableSet.ts",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptor.ts",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromPath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptor.ts",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.test.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.test.ts",
+        "toPath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.test.ts",
+        "toPath": "src/features/resolution/resolveStructure.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.ts",
+        "toPath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromPath": "src/features/resolution/resolveStructure.ts",
+        "toPath": "src/features/resolution/createStructureReferenceResolver.ts",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.test.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.test.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.test.ts",
+        "toPath": "src/features/value/applyMutation.ts",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/features/value/validateValue.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialRegistryEntry.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialRegistryEntry.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialRegistryEntry.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialRegistryEntry.ts",
+        "toPath": "src/features/value/createInitialValue.ts",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialRegistryEntry.ts",
+        "toPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialRegistryEntry.ts",
+        "toPath": "src/features/value/validateValue.ts",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.test.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.test.ts",
+        "toPath": "src/features/value/createInitialRegistryEntry.ts",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.test.ts",
+        "toPath": "src/features/value/createInitialValue.ts",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.test.ts",
+        "toPath": "src/features/value/createUnionVariantValue.ts",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.ts",
+        "toPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createInitialValue.ts",
+        "toPath": "src/features/value/validateValue.ts",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createUnionVariantValue.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createUnionVariantValue.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createUnionVariantValue.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createUnionVariantValue.ts",
+        "toPath": "src/features/value/createInitialValue.ts",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createUnionVariantValue.ts",
+        "toPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/createUnionVariantValue.ts",
+        "toPath": "src/features/value/validateValue.ts",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.test.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/validateValue.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.test.ts",
+        "toPath": "src/features/value/validateValue.ts",
+        "sourcePath": "src/features/value/validateValue.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.ts",
+        "toPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromPath": "src/features/value/validateValue.ts",
+        "toPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "toPath": "src/types/compiler.ts",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "toPath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "toPath": "src/features/compiler/utils/typescriptRuntime.ts",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "toPath": "src/types/compiler.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "toPath": "src/types/compiler.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "toPath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "toPath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "toPath": "src/features/compiler/utils/typescriptRuntime.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "toPath": "src/constants/limits.ts",
+        "sourcePath": "src/features/value/utils/resolveCollectionKey.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/utils/resolveCollectionKey.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/utils/resolveCollectionKey.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveCollectionKey.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/utils/resolveCollectionKey.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      }
+    ],
+    "calls": [
+      {
+        "fromSymbol": "src/portability.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "src/portability.test.ts",
+        "toSymbol": "listSources",
+        "callExpression": "listSources",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "src/portability.test.ts",
+        "toSymbol": "readImports",
+        "callExpression": "readImports",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "src/portability.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "listSources",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "src/portability.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "readImports",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/portability.test.ts"
+      },
+      {
+        "fromSymbol": "dereferenceStructure",
+        "toSymbol": "fail",
+        "callExpression": "fail",
+        "sourcePath": "src/utils/dereferenceStructure.ts"
+      },
+      {
+        "fromSymbol": "dereferenceStructure",
+        "toSymbol": "resolveReference",
+        "callExpression": "resolveReference",
+        "sourcePath": "src/utils/dereferenceStructure.ts"
+      },
+      {
+        "fromSymbol": "dereferenceStructure",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/utils/dereferenceStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "createProject",
+        "callExpression": "createProject",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "optionsFor",
+        "callExpression": "optionsFor",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "compileStructure",
+        "callExpression": "compileStructure",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.test.ts",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "createProject",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "createProject",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "createProject",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "createProject",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "createProject",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/compiler/compileStructure.test.ts"
+      },
+      {
+        "fromSymbol": "compileStructure",
+        "toSymbol": "createCompiler",
+        "callExpression": "createCompiler",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "compileStructure",
+        "toSymbol": "assertProgramDiagnostics",
+        "callExpression": "assertProgramDiagnostics",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "compileStructure",
+        "toSymbol": "resolveRoots",
+        "callExpression": "resolveRoots",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "compileStructure",
+        "toSymbol": "isStructureDescriptorDocument",
+        "callExpression": "isStructureDescriptorDocument",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "compileStructure",
+        "toSymbol": "createHash",
+        "callExpression": "createHash",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "createCompiler",
+        "toSymbol": "formatDiagnostic",
+        "callExpression": "formatDiagnostic",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.ts",
+        "toSymbol": "formatDiagnostic",
+        "callExpression": "formatDiagnostic",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.ts",
+        "toSymbol": "resolveRoot",
+        "callExpression": "resolveRoot",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveRoot",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveRoot",
+        "toSymbol": "materializeRootDefinition",
+        "callExpression": "materializeRootDefinition",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "materializeRootDefinition",
+        "toSymbol": "resolveSemanticStructureWrapper",
+        "callExpression": "resolveSemanticStructureWrapper",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.ts",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "materializeRootDefinition",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/compileStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/typescriptRuntime.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/compiler/typescriptRuntime.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/typescriptRuntime.test.ts",
+        "toSymbol": "listSources",
+        "callExpression": "listSources",
+        "sourcePath": "src/features/compiler/typescriptRuntime.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/typescriptRuntime.test.ts",
+        "toSymbol": "readFile",
+        "callExpression": "readFile",
+        "sourcePath": "src/features/compiler/typescriptRuntime.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/typescriptRuntime.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/compiler/typescriptRuntime.test.ts"
+      },
+      {
+        "fromSymbol": "listSources",
+        "toSymbol": "readdir",
+        "callExpression": "readdir",
+        "sourcePath": "src/features/compiler/typescriptRuntime.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/typescriptRuntime.test.ts",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/compiler/typescriptRuntime.test.ts"
+      },
+      {
+        "fromSymbol": "isSerializableSet",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isSerializableSet.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptor",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isDescriptor",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isDescriptor",
+        "toSymbol": "validateDescriptorKind",
+        "callExpression": "validateDescriptorKind",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isScalarDescriptor",
+        "callExpression": "isScalarDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isEnumDescriptor",
+        "callExpression": "isEnumDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isObjectDescriptor",
+        "callExpression": "isObjectDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isEntityRegistryDescriptor",
+        "callExpression": "isEntityRegistryDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isValueMapDescriptor",
+        "callExpression": "isValueMapDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isSetDescriptor",
+        "callExpression": "isSetDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isOrderedListDescriptor",
+        "callExpression": "isOrderedListDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isUnionDescriptor",
+        "callExpression": "isUnionDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isReferenceDescriptor",
+        "callExpression": "isReferenceDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isScalarDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isEnumDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isObjectDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isObjectDescriptor",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptor.ts",
+        "toSymbol": "isObjectField",
+        "callExpression": "isObjectField",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isObjectField",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isObjectField",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isObjectField",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isEntityRegistryDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isEntityRegistryDescriptor",
+        "toSymbol": "isStringKeyDescriptor",
+        "callExpression": "isStringKeyDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isEntityRegistryDescriptor",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isEntityRegistryDescriptor",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isValueMapDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isValueMapDescriptor",
+        "toSymbol": "isStringKeyDescriptor",
+        "callExpression": "isStringKeyDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isValueMapDescriptor",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isSetDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isSetDescriptor",
+        "toSymbol": "isStringKeyDescriptor",
+        "callExpression": "isStringKeyDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isOrderedListDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isOrderedListDescriptor",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isUnionDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptor.ts",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isUnionDescriptor",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isReferenceDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isReferenceDescriptor",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isStringKeyDescriptor",
+        "toSymbol": "isDescriptor",
+        "callExpression": "isDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toSymbol": "isStructureDescriptorDocument",
+        "callExpression": "isStructureDescriptorDocument",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toSymbol": "isStructureDescriptor",
+        "callExpression": "isStructureDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.test.ts",
+        "toSymbol": "isSerializableSet",
+        "callExpression": "isSerializableSet",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.test.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "isRootMap",
+        "callExpression": "isRootMap",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "isDescriptorRegistry",
+        "callExpression": "isDescriptorRegistry",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "hasResolvableRoots",
+        "callExpression": "hasResolvableRoots",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStructureDescriptorDocument",
+        "toSymbol": "isDescriptorGraphValid",
+        "callExpression": "isDescriptorGraphValid",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isRootMap",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isDescriptorRegistry",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "toSymbol": "isDefinition",
+        "callExpression": "isDefinition",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isDefinition",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isDefinition",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isDefinition",
+        "toSymbol": "isNonEmptyString",
+        "callExpression": "isNonEmptyString",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isDefinition",
+        "toSymbol": "isStructureDescriptor",
+        "callExpression": "isStructureDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "toSymbol": "validateGraphNode",
+        "callExpression": "validateGraphNode",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "validateGraphNode",
+        "toSymbol": "isStringCompatible",
+        "callExpression": "isStringCompatible",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "validateGraphNode",
+        "toSymbol": "validateGraphNode",
+        "callExpression": "validateGraphNode",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "validateGraphNode",
+        "toSymbol": "validateReference",
+        "callExpression": "validateReference",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "validateReference",
+        "toSymbol": "followLocalReference",
+        "callExpression": "followLocalReference",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "followLocalReference",
+        "toSymbol": "visit",
+        "callExpression": "visit",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "isStringCompatible",
+        "toSymbol": "followLocalReference",
+        "callExpression": "followLocalReference",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/descriptor/isStructureDescriptorDocument.ts",
+        "toSymbol": "isStringCompatible",
+        "callExpression": "isStringCompatible",
+        "sourcePath": "src/features/descriptor/isStructureDescriptorDocument.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/createStructureReferenceResolver.ts",
+        "toSymbol": "external",
+        "callExpression": "external",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/createStructureReferenceResolver.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/createStructureReferenceResolver.ts",
+        "toSymbol": "qualifyReferences",
+        "callExpression": "qualifyReferences",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromSymbol": "qualifyReferences",
+        "toSymbol": "qualifyReferences",
+        "callExpression": "qualifyReferences",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/resolveStructure.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/resolveStructure.test.ts",
+        "toSymbol": "resolveStructure",
+        "callExpression": "resolveStructure",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/resolveStructure.test.ts",
+        "toSymbol": "createStructureReferenceResolver",
+        "callExpression": "createStructureReferenceResolver",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/resolveStructure.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/resolution/resolveStructure.test.ts",
+        "toSymbol": "resolve",
+        "callExpression": "resolve",
+        "sourcePath": "src/features/resolution/resolveStructure.test.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toSymbol": "isStructureDescriptorDocument",
+        "callExpression": "isStructureDescriptorDocument",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toSymbol": "createStructureReferenceResolver",
+        "callExpression": "createStructureReferenceResolver",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "apply",
+        "toSymbol": "applyMutation",
+        "callExpression": "applyMutation",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.test.ts",
+        "toSymbol": "apply",
+        "callExpression": "apply",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.test.ts",
+        "toSymbol": "applyMutation",
+        "callExpression": "applyMutation",
+        "sourcePath": "src/features/value/applyMutation.test.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toSymbol": "reject",
+        "callExpression": "reject",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toSymbol": "edit",
+        "callExpression": "edit",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "editLeaf",
+        "callExpression": "editLeaf",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "editRecordEntry",
+        "callExpression": "editRecordEntry",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "editKeyedEntry",
+        "callExpression": "editKeyedEntry",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "editListItem",
+        "callExpression": "editListItem",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "editSetMember",
+        "callExpression": "editSetMember",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "editUnionVariant",
+        "callExpression": "editUnionVariant",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editLeaf",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editLeaf",
+        "toSymbol": "resolveCollectionKey",
+        "callExpression": "resolveCollectionKey",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editLeaf",
+        "toSymbol": "isAllowed",
+        "callExpression": "key.isAllowed",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editLeaf",
+        "toSymbol": "renameKey",
+        "callExpression": "renameKey",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editRecordEntry",
+        "toSymbol": "childStructure",
+        "callExpression": "childStructure",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editRecordEntry",
+        "toSymbol": "baseRecord",
+        "callExpression": "baseRecord",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editRecordEntry",
+        "toSymbol": "edit",
+        "callExpression": "edit",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editRecordEntry",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editRecordEntry",
+        "toSymbol": "replaceEntry",
+        "callExpression": "replaceEntry",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editKeyedEntry",
+        "toSymbol": "resolveCollectionKey",
+        "callExpression": "resolveCollectionKey",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editKeyedEntry",
+        "toSymbol": "editRecordEntry",
+        "callExpression": "editRecordEntry",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.ts",
+        "toSymbol": "isAllowed",
+        "callExpression": "key.isAllowed",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editListItem",
+        "toSymbol": "edit",
+        "callExpression": "edit",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editSetMember",
+        "toSymbol": "resolveCollectionKey",
+        "callExpression": "resolveCollectionKey",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editSetMember",
+        "toSymbol": "isAllowed",
+        "callExpression": "key.isAllowed",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editSetMember",
+        "toSymbol": "baseRecord",
+        "callExpression": "baseRecord",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editSetMember",
+        "toSymbol": "replaceEntry",
+        "callExpression": "replaceEntry",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editUnionVariant",
+        "toSymbol": "resolveDiscriminatedUnion",
+        "callExpression": "resolveDiscriminatedUnion",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editUnionVariant",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editUnionVariant",
+        "toSymbol": "edit",
+        "callExpression": "edit",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "baseRecord",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "fail",
+        "callExpression": "fail",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "resolveCollectionKey",
+        "callExpression": "resolveCollectionKey",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "isAllowed",
+        "callExpression": "allowed.isAllowed",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createInitialValue.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createInitialValue.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createInitialValue.test.ts",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createInitialValue.test.ts",
+        "toSymbol": "createInitialRegistryEntry",
+        "callExpression": "createInitialRegistryEntry",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createInitialValue.test.ts",
+        "toSymbol": "variant",
+        "callExpression": "variant",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createInitialValue.test.ts",
+        "toSymbol": "createUnionVariantValue",
+        "callExpression": "createUnionVariantValue",
+        "sourcePath": "src/features/value/createInitialValue.test.ts"
+      },
+      {
+        "fromSymbol": "createInitialValue",
+        "toSymbol": "build",
+        "callExpression": "build",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "createInitialValue",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "build",
+        "toSymbol": "fail",
+        "callExpression": "fail",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "build",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "build",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "build",
+        "toSymbol": "initialScalar",
+        "callExpression": "initialScalar",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "build",
+        "toSymbol": "buildObject",
+        "callExpression": "buildObject",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "build",
+        "toSymbol": "buildUnion",
+        "callExpression": "buildUnion",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "buildObject",
+        "toSymbol": "build",
+        "callExpression": "build",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "buildObject",
+        "toSymbol": "ok",
+        "callExpression": "ok",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "buildUnion",
+        "toSymbol": "resolveDiscriminatedUnion",
+        "callExpression": "resolveDiscriminatedUnion",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "buildUnion",
+        "toSymbol": "build",
+        "callExpression": "build",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "buildUnion",
+        "toSymbol": "fail",
+        "callExpression": "fail",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toSymbol": "resolveDiscriminatedUnion",
+        "callExpression": "resolveDiscriminatedUnion",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createUnionVariantValue.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createUnionVariantValue.ts",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/createUnionVariantValue.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/value/validateValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/value/validateValue.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.test.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/validateValue.test.ts"
+      },
+      {
+        "fromSymbol": "validateValue",
+        "toSymbol": "collect",
+        "callExpression": "collect",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "collectScalar",
+        "callExpression": "collectScalar",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "collectObject",
+        "callExpression": "collectObject",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "collectList",
+        "callExpression": "collectList",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "collectSet",
+        "callExpression": "collectSet",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "collectKeyed",
+        "callExpression": "collectKeyed",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "collectUnion",
+        "callExpression": "collectUnion",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectScalar",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectObject",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectObject",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "collect",
+        "callExpression": "collect",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "child",
+        "callExpression": "child",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectList",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectSet",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectSet",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectSet",
+        "toSymbol": "resolveCollectionKey",
+        "callExpression": "resolveCollectionKey",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "isAllowed",
+        "callExpression": "key.isAllowed",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectKeyed",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectKeyed",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectKeyed",
+        "toSymbol": "resolveCollectionKey",
+        "callExpression": "resolveCollectionKey",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "collectIdentity",
+        "callExpression": "collectIdentity",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectIdentity",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectIdentity",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectIdentity",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectUnion",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectUnion",
+        "toSymbol": "resolveDiscriminatedUnion",
+        "callExpression": "resolveDiscriminatedUnion",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectUnion",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectUnion",
+        "toSymbol": "collect",
+        "callExpression": "collect",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "resolveSemanticStructureWrapper",
+        "toSymbol": "resolveWrapperMatch",
+        "callExpression": "resolveWrapperMatch",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveSemanticStructureWrapper",
+        "toSymbol": "resolveWrapperNodeMatch",
+        "callExpression": "resolveWrapperNodeMatch",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveSemanticStructureWrapper",
+        "toSymbol": "buildWrapperDescriptor",
+        "callExpression": "buildWrapperDescriptor",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperNodeMatch",
+        "toSymbol": "resolveCanonicalWrapperName",
+        "callExpression": "resolveCanonicalWrapperName",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperNodeMatch",
+        "toSymbol": "resolveAliasedSymbol",
+        "callExpression": "resolveAliasedSymbol",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperNodeMatch",
+        "toSymbol": "resolveWrapperNodeMatch",
+        "callExpression": "resolveWrapperNodeMatch",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperMatch",
+        "toSymbol": "resolveDirectWrapper",
+        "callExpression": "resolveDirectWrapper",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperMatch",
+        "toSymbol": "resolveWrapperMatch",
+        "callExpression": "resolveWrapperMatch",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperMatch",
+        "toSymbol": "resolveWrapperFromReferenceNode",
+        "callExpression": "resolveWrapperFromReferenceNode",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveWrapperFromReferenceNode",
+        "toSymbol": "resolveCanonicalWrapperName",
+        "callExpression": "resolveCanonicalWrapperName",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveCanonicalWrapperName",
+        "toSymbol": "resolveStructureImportName",
+        "callExpression": "resolveStructureImportName",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveCanonicalWrapperName",
+        "toSymbol": "resolveAliasedSymbol",
+        "callExpression": "resolveAliasedSymbol",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveCanonicalWrapperName",
+        "toSymbol": "resolveStructureSymbolPackage",
+        "callExpression": "resolveStructureSymbolPackage",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveAliasedSymbol",
+        "toSymbol": "resolveAliasedSymbol",
+        "callExpression": "resolveAliasedSymbol",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveDirectWrapper",
+        "toSymbol": "resolveCanonicalWrapperName",
+        "callExpression": "resolveCanonicalWrapperName",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "buildWrapperDescriptor",
+        "toSymbol": "resolveType",
+        "callExpression": "resolveType",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "buildWrapperDescriptor",
+        "toSymbol": "resolveIdentityField",
+        "callExpression": "resolveIdentityField",
+        "sourcePath": "src/features/compiler/utils/resolveSemanticStructureWrapper.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureSymbolPackage",
+        "toSymbol": "resolveNodeModulePackage",
+        "callExpression": "resolveNodeModulePackage",
+        "sourcePath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureSymbolPackage",
+        "toSymbol": "relative",
+        "callExpression": "relative",
+        "sourcePath": "src/features/compiler/utils/resolveStructureSymbolPackage.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureType",
+        "toSymbol": "resolveSemanticStructureWrapper",
+        "callExpression": "resolveSemanticStructureWrapper",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureType",
+        "toSymbol": "resolveNamedSymbol",
+        "callExpression": "resolveNamedSymbol",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureType",
+        "toSymbol": "resolveNamedType",
+        "callExpression": "resolveNamedType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureType",
+        "toSymbol": "resolveTypeBody",
+        "callExpression": "resolveTypeBody",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveNamedType",
+        "toSymbol": "resolveStructureSymbolPackage",
+        "callExpression": "resolveStructureSymbolPackage",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveNamedType",
+        "toSymbol": "stableSymbolName",
+        "callExpression": "stableSymbolName",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveNamedType",
+        "toSymbol": "ensureStructureDefinition",
+        "callExpression": "ensureStructureDefinition",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "ensureStructureDefinition",
+        "toSymbol": "stableSymbolName",
+        "callExpression": "stableSymbolName",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "ensureStructureDefinition",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolvePrimitive",
+        "callExpression": "resolvePrimitive",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolveLiteral",
+        "callExpression": "resolveLiteral",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolveUnion",
+        "callExpression": "resolveUnion",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolveArrayItem",
+        "callExpression": "resolveArrayItem",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolveObject",
+        "callExpression": "resolveObject",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
+        "toSymbol": "unsupportedType",
+        "callExpression": "unsupportedType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolvePrimitive",
+        "toSymbol": "isOpenStringIntersection",
+        "callExpression": "isOpenStringIntersection",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "toSymbol": "isEmptyObjectType",
+        "callExpression": "isEmptyObjectType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveUnion",
+        "toSymbol": "unsupportedType",
+        "callExpression": "unsupportedType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveUnion",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "toSymbol": "resolveLiteral",
+        "callExpression": "resolveLiteral",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveUnion",
+        "toSymbol": "sortLiterals",
+        "callExpression": "sortLiterals",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "toSymbol": "isOpenStringIntersection",
+        "callExpression": "isOpenStringIntersection",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveUnion",
+        "toSymbol": "resolveUnionDiscriminator",
+        "callExpression": "resolveUnionDiscriminator",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveObject",
+        "toSymbol": "unsupportedType",
+        "callExpression": "unsupportedType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "toSymbol": "resolveObjectField",
+        "callExpression": "resolveObjectField",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectField",
+        "toSymbol": "hasDeclaredTypeNode",
+        "callExpression": "hasDeclaredTypeNode",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectField",
+        "toSymbol": "resolveSemanticStructureWrapper",
+        "callExpression": "resolveSemanticStructureWrapper",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectField",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "toSymbol": "resolveDiscriminatorValue",
+        "callExpression": "resolveDiscriminatorValue",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/utils/typescriptRuntime.ts",
+        "toSymbol": "createRequire",
+        "callExpression": "createRequire",
+        "sourcePath": "src/features/compiler/utils/typescriptRuntime.ts"
+      },
+      {
+        "fromSymbol": "loadTypeScript",
+        "toSymbol": "requireModule",
+        "callExpression": "requireModule",
+        "sourcePath": "src/features/compiler/utils/typescriptRuntime.ts"
+      },
+      {
+        "fromSymbol": "get",
+        "toSymbol": "loadTypeScript",
+        "callExpression": "loadTypeScript",
+        "sourcePath": "src/features/compiler/utils/typescriptRuntime.ts"
+      },
+      {
+        "fromSymbol": "resolveCollectionKey",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/utils/resolveCollectionKey.ts"
+      },
+      {
+        "fromSymbol": "isAllowed",
+        "toSymbol": "isSafeNonEmptyKey",
+        "callExpression": "isSafeNonEmptyKey",
+        "sourcePath": "src/features/value/utils/resolveCollectionKey.ts"
+      },
+      {
+        "fromSymbol": "resolveDiscriminatedUnion",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "toSymbol": "resolveVariant",
+        "callExpression": "resolveVariant",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/utils/resolveDiscriminatedUnion.ts",
+        "toSymbol": "literalIdentity",
+        "callExpression": "literalIdentity",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromSymbol": "resolveVariant",
+        "toSymbol": "dereferenceStructure",
+        "callExpression": "dereferenceStructure",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromSymbol": "resolveVariant",
+        "toSymbol": "unsupported",
+        "callExpression": "unsupported",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      },
+      {
+        "fromSymbol": "resolveVariant",
+        "toSymbol": "readOwnProperty",
+        "callExpression": "readOwnProperty",
+        "sourcePath": "src/features/value/utils/resolveDiscriminatedUnion.ts"
+      }
+    ],
+    "typeReferences": [
+      {
+        "fromSymbol": "createStructureReferenceResolver",
+        "toType": "StructureDescriptorDocument",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromSymbol": "createStructureReferenceResolver",
+        "toType": "StructureReferenceResolver",
+        "sourcePath": "src/features/resolution/createStructureReferenceResolver.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toType": "StructureDescriptorDocument",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toType": "StructureReferenceResolver",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "resolveStructure",
+        "toType": "StructureResolution",
+        "sourcePath": "src/features/resolution/resolveStructure.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toType": "StructureMutation",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toType": "StructureOperationOptions",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toType": "StructureValue",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "applyMutation",
+        "toType": "StructureValueResult",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toType": "StructureOperationOptions",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialRegistryEntry",
+        "toType": "StructureValueResult",
+        "sourcePath": "src/features/value/createInitialRegistryEntry.ts"
+      },
+      {
+        "fromSymbol": "createInitialValue",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "createInitialValue",
+        "toType": "StructureOperationOptions",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "createInitialValue",
+        "toType": "StructureValueResult",
+        "sourcePath": "src/features/value/createInitialValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toType": "StructureLiteralValue",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toType": "StructureOperationOptions",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toType": "StructureValue",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "createUnionVariantValue",
+        "toType": "StructureValueResult",
+        "sourcePath": "src/features/value/createUnionVariantValue.ts"
+      },
+      {
+        "fromSymbol": "validateValue",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "validateValue",
+        "toType": "StructureOperationOptions",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "validateValue",
+        "toType": "StructureValidationResult",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "StructureDescriptorDefinition",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureDescriptorDocument",
+        "toType": "Readonly",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureDescriptorDocument",
+        "toType": "StructureDescriptorRegistry",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureEntityRegistryDescriptor",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureEnumDescriptor",
+        "toType": "StructureLiteralValue",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureObjectDescriptor",
+        "toType": "Readonly",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureObjectDescriptor",
+        "toType": "StructureObjectField",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureObjectField",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureOrderedListDescriptor",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureScalarDescriptor",
+        "toType": "StructureScalarType",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureSetDescriptor",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureUnionDescriptor",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureValueMapDescriptor",
+        "toType": "StructureDescriptor",
+        "sourcePath": "src/types/descriptor.ts"
+      },
+      {
+        "fromSymbol": "StructureDiagnostic",
+        "toType": "StructureDiagnosticCode",
+        "sourcePath": "src/types/value.ts"
+      },
+      {
+        "fromSymbol": "StructureOperationOptions",
+        "toType": "StructureReferenceResolver",
+        "sourcePath": "src/types/value.ts"
+      }
+    ],
+    "componentComposition": []
+  }
+}

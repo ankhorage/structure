@@ -1,0 +1,1407 @@
+[
+  {
+    "name": "applyMutation",
+    "title": null,
+    "description": "Apply one path-safe mutation immutably, then require the whole result to be valid for the structure.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/value/applyMutation.ts",
+    "sourceLocation": {
+      "filePath": "src/features/value/applyMutation.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor",
+      "StructureMutation",
+      "StructureOperationOptions",
+      "StructureValue",
+      "StructureValueResult"
+    ],
+    "signatures": [
+      {
+        "label": "(structure: StructureDescriptor, current: StructureValue | undefined, mutation: StructureMutation, options?: StructureOperationOptions) => StructureValueResult",
+        "parameters": [
+          {
+            "name": "current",
+            "type": "StructureValue | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "mutation",
+            "type": "StructureMutation",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "StructureOperationOptions",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "structure",
+            "type": "StructureDescriptor",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "StructureValueResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createInitialRegistryEntry",
+    "title": null,
+    "description": "Create a new registry entity whose declared identity field is materialized from its stable record key.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/value/createInitialRegistryEntry.ts",
+    "sourceLocation": {
+      "filePath": "src/features/value/createInitialRegistryEntry.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor",
+      "StructureOperationOptions",
+      "StructureValueResult"
+    ],
+    "signatures": [
+      {
+        "label": "(registry: StructureDescriptor, key: string, options?: StructureOperationOptions) => StructureValueResult",
+        "parameters": [
+          {
+            "name": "key",
+            "type": "string",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "StructureOperationOptions",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "registry",
+            "type": "StructureDescriptor",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "StructureValueResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createInitialValue",
+    "title": null,
+    "description": "Create the deterministic minimal valid value: required fields only, empty collections, first enum/union member. Never succeeds with a value that the structure itself rejects.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/value/createInitialValue.ts",
+    "sourceLocation": {
+      "filePath": "src/features/value/createInitialValue.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor",
+      "StructureOperationOptions",
+      "StructureValueResult"
+    ],
+    "signatures": [
+      {
+        "label": "(structure: StructureDescriptor, options?: StructureOperationOptions) => StructureValueResult",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "StructureOperationOptions",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "structure",
+            "type": "StructureDescriptor",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "StructureValueResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createStructureReferenceResolver",
+    "title": null,
+    "description": "Create a resolver for one document's own descriptors; foreign package references go to the optional external resolver.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/resolution/createStructureReferenceResolver.ts",
+    "sourceLocation": {
+      "filePath": "src/features/resolution/createStructureReferenceResolver.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptorDocument",
+      "StructureReferenceResolver"
+    ],
+    "signatures": [
+      {
+        "label": "(document: StructureDescriptorDocument, external?: StructureReferenceResolver | undefined) => StructureReferenceResolver",
+        "parameters": [
+          {
+            "name": "document",
+            "type": "StructureDescriptorDocument",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "external",
+            "type": "StructureReferenceResolver | undefined",
+            "required": false,
+            "description": null
+          }
+        ],
+        "returnType": "StructureReferenceResolver",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "createUnionVariantValue",
+    "title": null,
+    "description": "Switch a discriminated union to another variant, carrying over only fields with identical structure.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/value/createUnionVariantValue.ts",
+    "sourceLocation": {
+      "filePath": "src/features/value/createUnionVariantValue.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor",
+      "StructureLiteralValue",
+      "StructureOperationOptions",
+      "StructureValue",
+      "StructureValueResult"
+    ],
+    "signatures": [
+      {
+        "label": "(union: StructureDescriptor, variant: StructureLiteralValue, current: StructureValue | undefined, options?: StructureOperationOptions) => StructureValueResult",
+        "parameters": [
+          {
+            "name": "current",
+            "type": "StructureValue | undefined",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "options",
+            "type": "StructureOperationOptions",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "union",
+            "type": "StructureDescriptor",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "variant",
+            "type": "StructureLiteralValue",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "StructureValueResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "EntityRegistry",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/collections.ts",
+    "sourceLocation": {
+      "filePath": "src/types/collections.ts",
+      "line": 2,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "isSerializableSet",
+    "title": null,
+    "description": "Validate the canonical JSON-safe representation for unordered string membership.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/descriptor/isSerializableSet.ts",
+    "sourceLocation": {
+      "filePath": "src/features/descriptor/isSerializableSet.ts",
+      "line": 6,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(value: unknown) => boolean",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "boolean",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "isStructureDescriptor",
+    "title": null,
+    "description": "Validate one standalone structural descriptor without resolving external/local references.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/descriptor/isStructureDescriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+      "line": 11,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(value: unknown) => boolean",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "boolean",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "isStructureDescriptorDocument",
+    "title": null,
+    "description": "Validate a complete package structural-descriptor document and all resolvable references.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+    "sourceLocation": {
+      "filePath": "src/features/descriptor/isStructureDescriptorDocument.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [
+      {
+        "label": "(value: unknown) => boolean",
+        "parameters": [
+          {
+            "name": "value",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "boolean",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "resolveStructure",
+    "title": null,
+    "description": "Resolve a named document root to its canonical descriptor, following root aliases and foreign references.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/resolution/resolveStructure.ts",
+    "sourceLocation": {
+      "filePath": "src/features/resolution/resolveStructure.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptorDocument",
+      "StructureReferenceResolver",
+      "StructureResolution"
+    ],
+    "signatures": [
+      {
+        "label": "(document: StructureDescriptorDocument, root: string, external?: StructureReferenceResolver | undefined) => StructureResolution",
+        "parameters": [
+          {
+            "name": "document",
+            "type": "StructureDescriptorDocument",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "external",
+            "type": "StructureReferenceResolver | undefined",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "root",
+            "type": "string",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "StructureResolution",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "SerializableSet",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/collections.ts",
+    "sourceLocation": {
+      "filePath": "src/types/collections.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 64,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDescriptorDefinition",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 75,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "descriptor",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDescriptorDocument",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 86,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptorRegistry"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "descriptors",
+        "kind": "property",
+        "type": "StructureDescriptorRegistry",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "packageName",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "packageVersion",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "protocolVersion",
+        "kind": "property",
+        "type": "1",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "roots",
+        "kind": "property",
+        "type": "Readonly<Record<string, string>>",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDescriptorId",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 3,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDescriptorRegistry",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 80,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDiagnostic",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 20,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDiagnosticCode"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "code",
+        "kind": "property",
+        "type": "StructureDiagnosticCode",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "message",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "path",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureDiagnosticCode",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 12,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureEntityRegistryDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 29,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "identityField",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "key",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"entity-registry\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureEnumDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 14,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureLiteralValue"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"enum\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "values",
+        "kind": "property",
+        "type": "readonly StructureLiteralValue[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureLiteralValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 7,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureMutation",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 48,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureObjectDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 24,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureObjectField"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "fields",
+        "kind": "property",
+        "type": "Readonly<Record<string, StructureObjectField>>",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"object\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureObjectField",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 19,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "optional",
+        "kind": "property",
+        "type": "boolean | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureOperationOptions",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 32,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureReferenceResolver"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "resolveReference",
+        "kind": "property",
+        "type": "StructureReferenceResolver | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureOrderedListDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 47,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "item",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"ordered-list\"",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureReferenceDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 58,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "id",
+        "kind": "property",
+        "type": "string",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"ref\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "packageName",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureReferenceResolver",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureResolution",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 44,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureScalarDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureScalarType"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"scalar\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "type",
+        "kind": "property",
+        "type": "StructureScalarType",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureScalarType",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 5,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureSetDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 42,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"set\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "member",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureUnionDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 52,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "discriminator",
+        "kind": "property",
+        "type": "string | undefined",
+        "required": false,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"union\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "variants",
+        "kind": "property",
+        "type": "readonly StructureDescriptor[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureValidationResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureValue",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 4,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureValueMapDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 36,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor"
+    ],
+    "signatures": [],
+    "members": [
+      {
+        "name": "key",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"value-map\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "value",
+        "kind": "property",
+        "type": "StructureDescriptor",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureValueResult",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/value.ts",
+    "sourceLocation": {
+      "filePath": "src/types/value.ts",
+      "line": 40,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "validateValue",
+    "title": null,
+    "description": "Validate a runtime value against a structure and report every violation with its value path.",
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "function",
+    "modulePath": "src/features/value/validateValue.ts",
+    "sourceLocation": {
+      "filePath": "src/features/value/validateValue.ts",
+      "line": 28,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [
+      "StructureDescriptor",
+      "StructureOperationOptions",
+      "StructureValidationResult"
+    ],
+    "signatures": [
+      {
+        "label": "(structure: StructureDescriptor, value: unknown, options?: StructureOperationOptions) => StructureValidationResult",
+        "parameters": [
+          {
+            "name": "options",
+            "type": "StructureOperationOptions",
+            "required": false,
+            "description": null
+          },
+          {
+            "name": "structure",
+            "type": "StructureDescriptor",
+            "required": true,
+            "description": null
+          },
+          {
+            "name": "value",
+            "type": "unknown",
+            "required": true,
+            "description": null
+          }
+        ],
+        "returnType": "StructureValidationResult",
+        "returnDescription": null
+      }
+    ],
+    "members": [],
+    "structuredRows": []
+  },
+  {
+    "name": "ValueMap",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "unknown",
+    "modulePath": "src/types/collections.ts",
+    "sourceLocation": {
+      "filePath": "src/types/collections.ts",
+      "line": 9,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [],
+    "structuredRows": []
+  }
+]

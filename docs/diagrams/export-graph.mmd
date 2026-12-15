@@ -1,0 +1,149 @@
+graph LR
+  module_src_compiler_ts["src/compiler.ts"]
+  module_src_constants_limits_ts["src/constants/limits.ts"]
+  module_src_features_compiler_compileStructure_test_ts["src/features/compiler/compileStructure.test.ts"]
+  module_src_features_compiler_compileStructure_ts["src/features/compiler/compileStructure.ts"]
+  module_src_features_compiler_typescriptRuntime_test_ts["src/features/compiler/typescriptRuntime.test.ts"]
+  module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts["src/features/compiler/utils/resolveSemanticStructureWrapper.ts"]
+  module_src_features_compiler_utils_resolveStructureSymbolPackage_ts["src/features/compiler/utils/resolveStructureSymbolPackage.ts"]
+  module_src_features_compiler_utils_resolveStructureType_ts["src/features/compiler/utils/resolveStructureType.ts"]
+  module_src_features_compiler_utils_typescriptRuntime_ts["src/features/compiler/utils/typescriptRuntime.ts"]
+  module_src_features_descriptor_isSerializableSet_ts["src/features/descriptor/isSerializableSet.ts"]
+  module_src_features_descriptor_isStructureDescriptor_ts["src/features/descriptor/isStructureDescriptor.ts"]
+  module_src_features_descriptor_isStructureDescriptorDocument_test_ts["src/features/descriptor/isStructureDescriptorDocument.test.ts"]
+  module_src_features_descriptor_isStructureDescriptorDocument_ts["src/features/descriptor/isStructureDescriptorDocument.ts"]
+  module_src_features_resolution_createStructureReferenceResolver_ts["src/features/resolution/createStructureReferenceResolver.ts"]
+  module_src_features_resolution_resolveStructure_test_ts["src/features/resolution/resolveStructure.test.ts"]
+  module_src_features_resolution_resolveStructure_ts["src/features/resolution/resolveStructure.ts"]
+  module_src_features_value_applyMutation_test_ts["src/features/value/applyMutation.test.ts"]
+  module_src_features_value_applyMutation_ts["src/features/value/applyMutation.ts"]
+  module_src_features_value_createInitialRegistryEntry_ts["src/features/value/createInitialRegistryEntry.ts"]
+  module_src_features_value_createInitialValue_test_ts["src/features/value/createInitialValue.test.ts"]
+  module_src_features_value_createInitialValue_ts["src/features/value/createInitialValue.ts"]
+  module_src_features_value_createUnionVariantValue_ts["src/features/value/createUnionVariantValue.ts"]
+  module_src_features_value_utils_resolveCollectionKey_ts["src/features/value/utils/resolveCollectionKey.ts"]
+  module_src_features_value_utils_resolveDiscriminatedUnion_ts["src/features/value/utils/resolveDiscriminatedUnion.ts"]
+  module_src_features_value_validateValue_test_ts["src/features/value/validateValue.test.ts"]
+  module_src_features_value_validateValue_ts["src/features/value/validateValue.ts"]
+  module_src_index_ts["src/index.ts"]
+  module_src_portability_test_ts["src/portability.test.ts"]
+  module_src_types_collections_ts["src/types/collections.ts"]
+  module_src_types_compiler_ts["src/types/compiler.ts"]
+  module_src_types_descriptor_ts["src/types/descriptor.ts"]
+  module_src_types_value_ts["src/types/value.ts"]
+  module_src_utils_dereferenceStructure_ts["src/utils/dereferenceStructure.ts"]
+  export_applyMutation["applyMutation"]
+  module_src_features_value_applyMutation_ts --> export_applyMutation
+  export_applyMutation -.-> export_StructureDescriptor
+  export_applyMutation -.-> export_StructureMutation
+  export_applyMutation -.-> export_StructureOperationOptions
+  export_applyMutation -.-> export_StructureValue
+  export_applyMutation -.-> export_StructureValueResult
+  export_createInitialRegistryEntry["createInitialRegistryEntry"]
+  module_src_features_value_createInitialRegistryEntry_ts --> export_createInitialRegistryEntry
+  export_createInitialRegistryEntry -.-> export_StructureDescriptor
+  export_createInitialRegistryEntry -.-> export_StructureOperationOptions
+  export_createInitialRegistryEntry -.-> export_StructureValueResult
+  export_createInitialValue["createInitialValue"]
+  module_src_features_value_createInitialValue_ts --> export_createInitialValue
+  export_createInitialValue -.-> export_StructureDescriptor
+  export_createInitialValue -.-> export_StructureOperationOptions
+  export_createInitialValue -.-> export_StructureValueResult
+  export_createStructureReferenceResolver["createStructureReferenceResolver"]
+  module_src_features_resolution_createStructureReferenceResolver_ts --> export_createStructureReferenceResolver
+  export_createStructureReferenceResolver -.-> export_StructureDescriptorDocument
+  export_createStructureReferenceResolver -.-> export_StructureReferenceResolver
+  export_createUnionVariantValue["createUnionVariantValue"]
+  module_src_features_value_createUnionVariantValue_ts --> export_createUnionVariantValue
+  export_createUnionVariantValue -.-> export_StructureDescriptor
+  export_createUnionVariantValue -.-> export_StructureLiteralValue
+  export_createUnionVariantValue -.-> export_StructureOperationOptions
+  export_createUnionVariantValue -.-> export_StructureValue
+  export_createUnionVariantValue -.-> export_StructureValueResult
+  export_EntityRegistry["EntityRegistry"]
+  module_src_types_collections_ts --> export_EntityRegistry
+  export_isSerializableSet["isSerializableSet"]
+  module_src_features_descriptor_isSerializableSet_ts --> export_isSerializableSet
+  export_isStructureDescriptor["isStructureDescriptor"]
+  module_src_features_descriptor_isStructureDescriptor_ts --> export_isStructureDescriptor
+  export_isStructureDescriptorDocument["isStructureDescriptorDocument"]
+  module_src_features_descriptor_isStructureDescriptorDocument_ts --> export_isStructureDescriptorDocument
+  export_resolveStructure["resolveStructure"]
+  module_src_features_resolution_resolveStructure_ts --> export_resolveStructure
+  export_resolveStructure -.-> export_StructureDescriptorDocument
+  export_resolveStructure -.-> export_StructureReferenceResolver
+  export_resolveStructure -.-> export_StructureResolution
+  export_SerializableSet["SerializableSet"]
+  module_src_types_collections_ts --> export_SerializableSet
+  export_StructureDescriptor["StructureDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureDescriptor
+  export_StructureDescriptorDefinition["StructureDescriptorDefinition"]
+  module_src_types_descriptor_ts --> export_StructureDescriptorDefinition
+  export_StructureDescriptorDefinition -.-> export_StructureDescriptor
+  export_StructureDescriptorDocument["StructureDescriptorDocument"]
+  module_src_types_descriptor_ts --> export_StructureDescriptorDocument
+  export_StructureDescriptorDocument -.-> export_StructureDescriptorRegistry
+  export_StructureDescriptorId["StructureDescriptorId"]
+  module_src_types_descriptor_ts --> export_StructureDescriptorId
+  export_StructureDescriptorRegistry["StructureDescriptorRegistry"]
+  module_src_types_descriptor_ts --> export_StructureDescriptorRegistry
+  export_StructureDiagnostic["StructureDiagnostic"]
+  module_src_types_value_ts --> export_StructureDiagnostic
+  export_StructureDiagnostic -.-> export_StructureDiagnosticCode
+  export_StructureDiagnosticCode["StructureDiagnosticCode"]
+  module_src_types_value_ts --> export_StructureDiagnosticCode
+  export_StructureEntityRegistryDescriptor["StructureEntityRegistryDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureEntityRegistryDescriptor
+  export_StructureEntityRegistryDescriptor -.-> export_StructureDescriptor
+  export_StructureEnumDescriptor["StructureEnumDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureEnumDescriptor
+  export_StructureEnumDescriptor -.-> export_StructureLiteralValue
+  export_StructureLiteralValue["StructureLiteralValue"]
+  module_src_types_descriptor_ts --> export_StructureLiteralValue
+  export_StructureMutation["StructureMutation"]
+  module_src_types_value_ts --> export_StructureMutation
+  export_StructureObjectDescriptor["StructureObjectDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureObjectDescriptor
+  export_StructureObjectDescriptor -.-> export_StructureObjectField
+  export_StructureObjectField["StructureObjectField"]
+  module_src_types_descriptor_ts --> export_StructureObjectField
+  export_StructureObjectField -.-> export_StructureDescriptor
+  export_StructureOperationOptions["StructureOperationOptions"]
+  module_src_types_value_ts --> export_StructureOperationOptions
+  export_StructureOperationOptions -.-> export_StructureReferenceResolver
+  export_StructureOrderedListDescriptor["StructureOrderedListDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureOrderedListDescriptor
+  export_StructureOrderedListDescriptor -.-> export_StructureDescriptor
+  export_StructureReferenceDescriptor["StructureReferenceDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureReferenceDescriptor
+  export_StructureReferenceResolver["StructureReferenceResolver"]
+  module_src_types_value_ts --> export_StructureReferenceResolver
+  export_StructureResolution["StructureResolution"]
+  module_src_types_value_ts --> export_StructureResolution
+  export_StructureScalarDescriptor["StructureScalarDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureScalarDescriptor
+  export_StructureScalarDescriptor -.-> export_StructureScalarType
+  export_StructureScalarType["StructureScalarType"]
+  module_src_types_descriptor_ts --> export_StructureScalarType
+  export_StructureSetDescriptor["StructureSetDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureSetDescriptor
+  export_StructureSetDescriptor -.-> export_StructureDescriptor
+  export_StructureUnionDescriptor["StructureUnionDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureUnionDescriptor
+  export_StructureUnionDescriptor -.-> export_StructureDescriptor
+  export_StructureValidationResult["StructureValidationResult"]
+  module_src_types_value_ts --> export_StructureValidationResult
+  export_StructureValue["StructureValue"]
+  module_src_types_value_ts --> export_StructureValue
+  export_StructureValueMapDescriptor["StructureValueMapDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureValueMapDescriptor
+  export_StructureValueMapDescriptor -.-> export_StructureDescriptor
+  export_StructureValueResult["StructureValueResult"]
+  module_src_types_value_ts --> export_StructureValueResult
+  export_validateValue["validateValue"]
+  module_src_features_value_validateValue_ts --> export_validateValue
+  export_validateValue -.-> export_StructureDescriptor
+  export_validateValue -.-> export_StructureOperationOptions
+  export_validateValue -.-> export_StructureValidationResult
+  export_ValueMap["ValueMap"]
+  module_src_types_collections_ts --> export_ValueMap
