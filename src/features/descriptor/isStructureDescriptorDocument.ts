@@ -131,15 +131,28 @@ function validateReference(
   document: StructureDescriptorDocument,
   visitedRefs: Set<string>,
 ): boolean {
+  return followLocalReference(descriptor, document, visitedRefs, true, (definition, nextRefs) =>
+    validateGraphNode(definition, document, nextRefs),
+  );
+}
+
+/*** Follow one local reference into its definition; package-qualified refs are accepted and a cycle yields `onCycle`. */
+function followLocalReference(
+  descriptor: Extract<StructureDescriptor, { readonly kind: 'ref' }>,
+  document: StructureDescriptorDocument,
+  visitedRefs: Set<string>,
+  onCycle: boolean,
+  visit: (definition: StructureDescriptor, nextRefs: Set<string>) => boolean,
+): boolean {
   if (descriptor.packageName && descriptor.packageName !== document.packageName) return true;
-  if (visitedRefs.has(descriptor.id)) return true;
+  if (visitedRefs.has(descriptor.id)) return onCycle;
 
   const definition = new Map(Object.entries(document.descriptors)).get(descriptor.id);
   if (!definition) return false;
 
   const nextRefs = new Set(visitedRefs);
   nextRefs.add(descriptor.id);
-  return validateGraphNode(definition.descriptor, document, nextRefs);
+  return visit(definition.descriptor, nextRefs);
 }
 
 /*** Prove that a collection key/member descriptor is string-valued when locally resolvable. */
@@ -153,13 +166,7 @@ function isStringCompatible(
     return descriptor.values.every((value) => typeof value === 'string');
   }
   if (descriptor.kind !== 'ref') return false;
-  if (descriptor.packageName && descriptor.packageName !== document.packageName) return true;
-  if (visitedRefs.has(descriptor.id)) return false;
-
-  const definition = new Map(Object.entries(document.descriptors)).get(descriptor.id);
-  if (!definition) return false;
-
-  const nextRefs = new Set(visitedRefs);
-  nextRefs.add(descriptor.id);
-  return isStringCompatible(definition.descriptor, document, nextRefs);
+  return followLocalReference(descriptor, document, visitedRefs, false, (definition, nextRefs) =>
+    isStringCompatible(definition, document, nextRefs),
+  );
 }
