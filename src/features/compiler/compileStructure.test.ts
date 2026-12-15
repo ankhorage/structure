@@ -1,0 +1,170 @@
+import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+
+import { afterEach, expect, test } from 'bun:test';
+
+import { compileStructure } from './compileStructure.js';
+
+const created: string[] = [];
+
+afterEach(async () => {
+  await Promise.all(created.splice(0).map((directory) => rm(directory, { recursive: true })));
+});
+
+test('compiles explicit roots into a deterministic document with a stable fingerprint', async () => {
+  const directory = await createProject(SOURCE);
+  const options = optionsFor(directory);
+
+  const first = compileStructure(options);
+  const second = compileStructure(options);
+  const { descriptors } = first.document;
+
+  expect(second).toEqual(first);
+  expect(first.fingerprint).toMatch(/^sha256:[0-9a-f]{64}$/u);
+  expect(first.document.roots).toEqual({ app: 'AppRoot' });
+  expect(Object.keys(descriptors)).toEqual([...Object.keys(descriptors)].sort());
+  expect(JSON.stringify(first.document)).toContain('"kind":"entity-registry"');
+  expect(JSON.stringify(first.document)).toContain('"identityField":"id"');
+  expect(JSON.stringify(first.document)).toContain('"kind":"value-map"');
+  expect(JSON.stringify(first.document)).toContain('"kind":"set"');
+  expect(JSON.stringify(first.document)).toContain('"kind":"ordered-list"');
+  expect(JSON.stringify(first.document)).toContain('"discriminator":"kind"');
+  expect(JSON.stringify(first.document)).toContain('"packageName":"@example/owner"');
+  expect(JSON.stringify(first.document)).not.toContain(directory);
+});
+
+test('semantic changes alter the fingerprint', async () => {
+  const before = compileStructure(optionsFor(await createProject(SOURCE)));
+  const after = compileStructure(
+    optionsFor(
+      await createProject(SOURCE.replace("'light' | 'dark'", "'light' | 'dark' | 'auto'")),
+    ),
+  );
+
+  expect(after.fingerprint).not.toBe(before.fingerprint);
+});
+
+test('treats open string unions as strings and keeps branded strings unsupported', async () => {
+  const open = compileStructure(
+    optionsFor(
+      await createProject(
+        "export type Open = 'known' | (string & {});\nexport interface AppRoot { readonly v: Open; }\n",
+      ),
+    ),
+  );
+  const branded = await createProject(
+    "export type Brand = string & { readonly brand: 'x' };\nexport interface AppRoot { readonly v: Brand; }\n",
+  );
+
+  expect(open.document.descriptors.Open).toEqual({
+    id: 'Open',
+    descriptor: { kind: 'scalar', type: 'string' },
+  });
+  expect(() => compileStructure(optionsFor(branded))).toThrow(/Cannot generate field "v"/u);
+});
+
+test('fails closed for unsupported types, missing roots and type errors', async () => {
+  const unsupported = await createProject('export interface AppRoot { readonly v: any; }\n');
+  const tuple = await createProject('export interface AppRoot { readonly v: [string, number]; }\n');
+  const missing = await createProject(SOURCE);
+  const broken = await createProject('export interface AppRoot { readonly v: Missing; }\n');
+
+  expect(() => compileStructure(optionsFor(unsupported))).toThrow(/unsupported TypeScript type/u);
+  expect(() => compileStructure(optionsFor(tuple))).toThrow(/Tuple types are not supported/u);
+  expect(() =>
+    compileStructure({
+      ...optionsFor(missing),
+      roots: { app: { export: 'Nope', source: 'src/public.ts' } },
+    }),
+  ).toThrow(/cannot find exported type "Nope"/u);
+  expect(() => compileStructure(optionsFor(broken))).toThrow(/public\.ts/u);
+});
+
+function optionsFor(directory: string): Parameters<typeof compileStructure>[0] {
+  return {
+    directory,
+    packageName: '@example/owner',
+    packageVersion: '1.2.3',
+    roots: { app: { export: 'AppRoot', source: 'src/public.ts' } },
+  };
+}
+
+async function createProject(source: string): Promise<string> {
+  const directory = await mkdtemp(join(tmpdir(), 'structure-compiler-'));
+  created.push(directory);
+  await mkdir(join(directory, 'src'), { recursive: true });
+  await mkdir(join(directory, 'node_modules/@ankhorage/structure'), { recursive: true });
+  await mkdir(join(directory, 'node_modules/@example/external'), { recursive: true });
+  await writeFile(
+    join(directory, 'node_modules/@ankhorage/structure/package.json'),
+    JSON.stringify({ name: '@ankhorage/structure', types: './index.d.ts', version: '1.0.0' }),
+  );
+  await writeFile(join(directory, 'node_modules/@ankhorage/structure/index.d.ts'), STRUCTURE_STUB);
+  await writeFile(
+    join(directory, 'node_modules/@example/external/package.json'),
+    JSON.stringify({ name: '@example/external', types: './index.d.ts', version: '1.0.0' }),
+  );
+  await writeFile(
+    join(directory, 'node_modules/@example/external/index.d.ts'),
+    'export interface ExternalConfig { readonly enabled: boolean; }\n',
+  );
+  await writeFile(
+    join(directory, 'tsconfig.json'),
+    JSON.stringify({
+      compilerOptions: {
+        module: 'NodeNext',
+        moduleResolution: 'NodeNext',
+        skipLibCheck: true,
+        strict: true,
+        target: 'ESNext',
+      },
+      include: ['src/**/*.ts'],
+    }),
+  );
+  await writeFile(join(directory, 'src/public.ts'), source);
+  return directory;
+}
+
+const STRUCTURE_STUB = `
+export type EntityRegistry<K extends string, V, I extends Extract<keyof V, string> = never> =
+  Readonly<Record<K, V>> & Readonly<Record<never, I>>;
+export type ValueMap<K extends string, V> = Readonly<Record<K, V>>;
+export type SerializableSet<T extends string = string> = Readonly<Partial<Record<T, true>>>;
+`;
+
+const SOURCE = `
+import type { EntityRegistry, SerializableSet, ValueMap } from '@ankhorage/structure';
+import type { ExternalConfig } from '@example/external';
+
+export type Mode = 'light' | 'dark';
+
+export interface Item {
+  readonly id: string;
+  readonly enabled?: boolean;
+}
+
+export type ItemRegistry = EntityRegistry<string, Item, 'id'>;
+export type NumericValues = ValueMap<string, number>;
+export type Membership = SerializableSet<'camera' | 'microphone'>;
+
+export interface Tree {
+  readonly label: string;
+  readonly children?: readonly Tree[];
+}
+
+export interface LiteralSource { readonly kind: 'literal'; readonly value: string; }
+export interface StateSource { readonly kind: 'state'; readonly path: string; }
+export type Source = LiteralSource | StateSource;
+
+export interface AppRoot {
+  readonly mode: Mode;
+  readonly items: ItemRegistry;
+  readonly values: NumericValues;
+  readonly membership: Membership;
+  readonly ordered: readonly Item[];
+  readonly tree?: Tree;
+  readonly source: Source;
+  readonly externalConfig?: ExternalConfig;
+}
+`;
