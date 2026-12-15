@@ -50,6 +50,10 @@ function collect(
       diagnostic('limit-exceeded', `Value nesting exceeds ${MAX_STRUCTURE_DEPTH} levels.`, path),
     ];
   }
+  // `undefined` is not a serializable value; absence is expressed only by a missing own property.
+  if (value === undefined) {
+    return [diagnostic('invalid-value', 'Value must not be undefined.', path)];
+  }
   const resolved = dereferenceStructure(structure, state.resolveReference, state.active, path);
   if (!resolved.ok) return [resolved.diagnostic];
 
@@ -105,13 +109,17 @@ function collectObject(
     .filter((key) => !Object.hasOwn(descriptor.fields, key))
     .map((key) => diagnostic('invalid-value', `Unknown field "${key}".`, [...path, key]));
   const fieldResults = Object.entries(descriptor.fields).flatMap(([name, field]) => {
-    const current = readOwnProperty<unknown>(value, name);
-    if (current === undefined) {
+    if (!Object.hasOwn(value, name)) {
       return field.optional === true
         ? []
         : [diagnostic('invalid-value', `Missing required field "${name}".`, [...path, name])];
     }
-    return collect(field.value, current, [...path, name], child(state));
+    return collect(
+      field.value,
+      readOwnProperty<unknown>(value, name),
+      [...path, name],
+      child(state),
+    );
   });
   return [...unknownKeys, ...fieldResults];
 }
@@ -124,7 +132,8 @@ function collectList(
   state: ValidationState,
 ): readonly StructureDiagnostic[] {
   if (!Array.isArray(value)) return [diagnostic('invalid-value', 'Expected array.', path)];
-  return (value as readonly unknown[]).flatMap((item, index) =>
+  // `Array.from` visits holes of sparse arrays as `undefined`, so they are reported instead of skipped.
+  return Array.from(value as readonly unknown[]).flatMap((item, index) =>
     collect(descriptor.item, item, [...path, String(index)], child(state)),
   );
 }

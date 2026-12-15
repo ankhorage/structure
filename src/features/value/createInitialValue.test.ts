@@ -79,3 +79,39 @@ test('switches union variants keeping only structurally identical fields', () =>
   });
   expect(createUnionVariantValue(union, 'c', undefined)).toMatchObject({ ok: false });
 });
+
+test('fails instead of returning an initial value whose collection key cannot be resolved', () => {
+  const unresolved: StructureDescriptor = {
+    kind: 'object',
+    fields: { map: { value: { kind: 'value-map', key: { id: 'Key', kind: 'ref' }, value: str } } },
+  };
+
+  expect(createInitialValue(unresolved)).toMatchObject({
+    ok: false,
+    diagnostic: { code: 'unresolved-reference' },
+  });
+});
+
+test('does not carry an invalid current union field into the new variant', () => {
+  const variant = (kind: string): StructureDescriptor => ({
+    kind: 'object',
+    fields: {
+      kind: { value: { kind: 'enum', values: [kind] } },
+      count: { value: { kind: 'scalar', type: 'integer' } },
+    },
+  });
+  const union: StructureDescriptor = {
+    kind: 'union',
+    discriminator: 'kind',
+    variants: [variant('a'), variant('b')],
+  };
+
+  expect(createUnionVariantValue(union, 'b', { kind: 'a', count: 1.5 })).toEqual({
+    ok: true,
+    value: { count: 0, kind: 'b' },
+  });
+  expect(createUnionVariantValue(union, 'b', { kind: 'a', count: 7 })).toEqual({
+    ok: true,
+    value: { count: 7, kind: 'b' },
+  });
+});

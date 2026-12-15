@@ -162,3 +162,9 @@ test('materializes missing record containers only when the result stays valid', 
     ok: false,
   });
 });
+
+test('rejects renaming a set member without changing or removing it', () => {
+  const result = apply({ kind: 'rename-key', path: ['tags', 'x'], fromKey: 'x', toKey: 'y' });
+
+  expect(result).toMatchObject({ ok: false, diagnostic: { code: 'mutation-rejected' } });
+});

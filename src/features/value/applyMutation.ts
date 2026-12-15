@@ -216,6 +216,9 @@ function editSetMember(
   context: EditContext,
 ): EditResult {
   const [member] = path;
+  if (context.mutation.kind === 'rename-key') {
+    return { ok: false, message: 'Key rename requires a value-map target.' };
+  }
   const key = resolveCollectionKey(descriptor.member, context.resolveReference, []);
   if (!key.ok) return { ok: false, message: key.diagnostic.message };
   if (path.length !== 1 || !key.isAllowed(member)) {

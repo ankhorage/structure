@@ -9,5 +9,4 @@ export default createKnipConfig({
     '.prettierrc.js',
     'paradox.config.json',
   ],
-  ignoreBinaries: ['ankh'],
 });

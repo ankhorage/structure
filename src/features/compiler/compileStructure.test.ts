@@ -1,8 +1,7 @@
+import { afterEach, expect, test } from 'bun:test';
 import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
-
-import { afterEach, expect, test } from 'bun:test';
 
 import { compileStructure } from './compileStructure.js';
 
@@ -79,6 +78,33 @@ test('fails closed for unsupported types, missing roots and type errors', async 
     }),
   ).toThrow(/cannot find exported type "Nope"/u);
   expect(() => compileStructure(optionsFor(broken))).toThrow(/public\.ts/u);
+});
+
+test('recognizes canonical wrappers by the structure package import identity', async () => {
+  const directory = await createProject(
+    "import type { ValueMap } from '@ankhorage/structure';\nexport interface AppRoot { readonly values: ValueMap<string, number>; }\n",
+  );
+  await rm(join(directory, 'node_modules/@ankhorage'), { recursive: true });
+  await mkdir(join(directory, 'vendor'), { recursive: true });
+  await writeFile(join(directory, 'vendor/structure.d.ts'), STRUCTURE_STUB);
+  await writeFile(
+    join(directory, 'tsconfig.json'),
+    JSON.stringify({
+      compilerOptions: {
+        module: 'NodeNext',
+        moduleResolution: 'NodeNext',
+        paths: { '@ankhorage/structure': ['./vendor/structure.d.ts'] },
+        skipLibCheck: true,
+        strict: true,
+        target: 'ESNext',
+      },
+      include: ['src/**/*.ts'],
+    }),
+  );
+
+  expect(JSON.stringify(compileStructure(optionsFor(directory)).document)).toContain(
+    '"kind":"value-map"',
+  );
 });
 
 function optionsFor(directory: string): Parameters<typeof compileStructure>[0] {

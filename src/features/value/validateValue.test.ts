@@ -114,3 +114,25 @@ test('fails closed on unresolved, cyclic and over-deep structures', () => {
     diagnostics: [{ code: 'limit-exceeded' }],
   });
 });
+
+test('rejects sparse array holes and explicit undefined while accepting absent optional fields', () => {
+  const list: StructureDescriptor = { kind: 'ordered-list', item: str };
+  const object: StructureDescriptor = {
+    kind: 'object',
+    fields: { a: { value: str, optional: true }, b: { value: str } },
+  };
+  // eslint-disable-next-line no-sparse-arrays
+  const sparse = ['a', , 'c'];
+
+  expect(validateValue(list, sparse)).toMatchObject({ ok: false, diagnostics: [{ path: ['1'] }] });
+  expect(validateValue(list, ['a', undefined])).toMatchObject({ ok: false });
+  expect(validateValue(object, { b: 'x' })).toEqual({ ok: true });
+  expect(validateValue(object, { a: undefined, b: 'x' })).toMatchObject({
+    ok: false,
+    diagnostics: [{ path: ['a'] }],
+  });
+  expect(validateValue(object, { b: undefined })).toMatchObject({
+    ok: false,
+    diagnostics: [{ path: ['b'] }],
+  });
+});

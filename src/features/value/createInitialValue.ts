@@ -9,6 +9,7 @@ import type {
 import { dereferenceStructure } from '../../utils/dereferenceStructure.js';
 
 import { resolveDiscriminatedUnion } from './utils/resolveDiscriminatedUnion.js';
+import { validateValue } from './validateValue.js';
 
 interface InitialState {
   readonly active: ReadonlySet<string>;
@@ -16,16 +17,21 @@ interface InitialState {
   readonly resolveReference: StructureReferenceResolver | undefined;
 }
 
-/*** Create the deterministic minimal valid value: required fields only, empty collections, first enum/union member. */
+/*** Create the deterministic minimal valid value: required fields only, empty collections, first enum/union member. Never succeeds with a value that the structure itself rejects. */
 export function createInitialValue(
   structure: StructureDescriptor,
   options: StructureOperationOptions = {},
 ): StructureValueResult {
-  return build(structure, [], {
+  const built = build(structure, [], {
     active: new Set(),
     depth: 0,
     resolveReference: options.resolveReference,
   });
+  if (!built.ok) return built;
+
+  // Empty collections are only valid when their key structure resolves, which only validation checks.
+  const validation = validateValue(structure, built.value, options);
+  return validation.ok ? built : { ok: false, diagnostic: validation.diagnostics[0] };
 }
 
 /*** Build the initial value for one structure node. */

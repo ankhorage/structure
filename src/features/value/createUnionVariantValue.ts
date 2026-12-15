@@ -14,6 +14,7 @@ import { dereferenceStructure } from '../../utils/dereferenceStructure.js';
 
 import { createInitialValue } from './createInitialValue.js';
 import { resolveDiscriminatedUnion } from './utils/resolveDiscriminatedUnion.js';
+import { validateValue } from './validateValue.js';
 
 /*** Switch a discriminated union to another variant, carrying over only fields with identical structure. */
 export function createUnionVariantValue(
@@ -45,11 +46,15 @@ export function createUnionVariantValue(
     return name !== variants.discriminator &&
       previous !== undefined &&
       kept !== undefined &&
-      isDeepEqual(previous, field)
+      isDeepEqual(previous, field) &&
+      validateValue(field.value, kept, options).ok
       ? [[name, kept] as const]
       : [];
   });
-  return { ok: true, value: { ...initial.value, ...Object.fromEntries(carried) } };
+  const value = { ...initial.value, ...Object.fromEntries(carried) };
+
+  const validation = validateValue(target.descriptor, value, options);
+  return validation.ok ? { ok: true, value } : { ok: false, diagnostic: validation.diagnostics[0] };
 }
 
 /*** Build one unsupported-structure failure. */

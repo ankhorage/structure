@@ -130,7 +130,7 @@ function resolveStructureImportName(symbol: ts.Symbol): null | string {
     if (
       !ts.isImportDeclaration(importDeclaration) ||
       !ts.isStringLiteral(importDeclaration.moduleSpecifier) ||
-      importDeclaration.moduleSpecifier.text !== '../../../types/descriptor.js'
+      importDeclaration.moduleSpecifier.text !== STRUCTURE_PACKAGE_NAME
     ) {
       continue;
     }
