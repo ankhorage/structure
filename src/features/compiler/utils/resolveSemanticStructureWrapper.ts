@@ -1,9 +1,10 @@
-import ts from 'typescript';
+import type ts from 'typescript';
 
 import type { StructureCompilerContext } from '../../../types/compiler.js';
 import type { StructureDescriptor } from '../../../types/descriptor.js';
 
 import { resolveStructureSymbolPackage } from './resolveStructureSymbolPackage.js';
+import { tsRuntime } from './typescriptRuntime.js';
 
 type ResolveType = (type: ts.Type) => StructureDescriptor;
 
@@ -39,7 +40,7 @@ function resolveWrapperNodeMatch(
   context: StructureCompilerContext,
   visited: ReadonlySet<ts.Symbol>,
 ): null | WrapperMatch {
-  if (!ts.isTypeReferenceNode(node)) return null;
+  if (!tsRuntime.isTypeReferenceNode(node)) return null;
 
   const rawSymbol = context.checker.getSymbolAtLocation(node.typeName);
   if (!rawSymbol) return null;
@@ -55,7 +56,7 @@ function resolveWrapperNodeMatch(
 
   const symbol = resolveAliasedSymbol(rawSymbol, context.checker);
   if (visited.has(symbol)) return null;
-  const declaration = symbol.declarations?.find(ts.isTypeAliasDeclaration);
+  const declaration = symbol.declarations?.find(tsRuntime.isTypeAliasDeclaration);
   if (!declaration) return null;
 
   const nextVisited = new Set(visited);
@@ -77,14 +78,14 @@ function resolveWrapperMatch(
   const nextVisited = new Set(visited);
   nextVisited.add(aliasSymbol);
 
-  const declaration = aliasSymbol.declarations?.find(ts.isTypeAliasDeclaration);
+  const declaration = aliasSymbol.declarations?.find(tsRuntime.isTypeAliasDeclaration);
   if (!declaration) return null;
 
   const targetType = context.checker.getTypeFromTypeNode(declaration.type);
   const nested = targetType === type ? null : resolveWrapperMatch(targetType, context, nextVisited);
   if (nested) return nested;
 
-  return ts.isTypeReferenceNode(declaration.type)
+  return tsRuntime.isTypeReferenceNode(declaration.type)
     ? resolveWrapperFromReferenceNode(declaration.type, context)
     : null;
 }
@@ -125,11 +126,11 @@ function resolveCanonicalWrapperName(
 /*** Recognize a named type imported from the exact Structure package entrypoint. */
 function resolveStructureImportName(symbol: ts.Symbol): null | string {
   for (const declaration of symbol.declarations ?? []) {
-    if (!ts.isImportSpecifier(declaration)) continue;
+    if (!tsRuntime.isImportSpecifier(declaration)) continue;
     const importDeclaration = declaration.parent.parent.parent;
     if (
-      !ts.isImportDeclaration(importDeclaration) ||
-      !ts.isStringLiteral(importDeclaration.moduleSpecifier) ||
+      !tsRuntime.isImportDeclaration(importDeclaration) ||
+      !tsRuntime.isStringLiteral(importDeclaration.moduleSpecifier) ||
       importDeclaration.moduleSpecifier.text !== STRUCTURE_PACKAGE_NAME
     ) {
       continue;
@@ -145,7 +146,7 @@ function resolveAliasedSymbol(
   checker: ts.TypeChecker,
   visited: ReadonlySet<ts.Symbol> = new Set(),
 ): ts.Symbol {
-  if ((symbol.flags & ts.SymbolFlags.Alias) === 0 || visited.has(symbol)) return symbol;
+  if ((symbol.flags & tsRuntime.SymbolFlags.Alias) === 0 || visited.has(symbol)) return symbol;
 
   const next = checker.getAliasedSymbol(symbol);
   if (next === symbol || next.getName() === 'unknown') return symbol;
@@ -204,7 +205,7 @@ function buildWrapperDescriptor(
 
 /*** Resolve an EntityRegistry identity-field marker from a string literal type argument. */
 function resolveIdentityField(type: ts.Type | undefined): EntityRegistryIdentity {
-  if (!type || (type.flags & ts.TypeFlags.Never) !== 0) return {};
+  if (!type || (type.flags & tsRuntime.TypeFlags.Never) !== 0) return {};
   return type.isStringLiteral() ? { identityField: type.value } : {};
 }
 

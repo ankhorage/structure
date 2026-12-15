@@ -1,7 +1,7 @@
 import { createHash } from 'node:crypto';
 import { resolve } from 'node:path';
 
-import ts from 'typescript';
+import type ts from 'typescript';
 
 import type {
   StructureCompilerArtifact,
@@ -12,6 +12,7 @@ import { isStructureDescriptorDocument } from '../descriptor/isStructureDescript
 
 import { resolveSemanticStructureWrapper } from './utils/resolveSemanticStructureWrapper.js';
 import { resolveStructureType } from './utils/resolveStructureType.js';
+import { tsRuntime } from './utils/typescriptRuntime.js';
 
 /*** Compile explicit public TypeScript type roots into one deterministic descriptor document and fingerprint. */
 export function compileStructure(options: StructureCompilerOptions): StructureCompilerArtifact {
@@ -43,7 +44,7 @@ export function compileStructure(options: StructureCompilerOptions): StructureCo
     throw new Error('Compiled structure document failed canonical descriptor validation.');
   }
 
-  const compilerVersion = ts.version;
+  const compilerVersion = tsRuntime.version;
   const fingerprintSource = JSON.stringify({ compilerVersion, document });
   return {
     compilerVersion,
@@ -57,30 +58,36 @@ function createCompiler(options: StructureCompilerOptions): {
   readonly checker: ts.TypeChecker;
   readonly program: ts.Program;
 } {
-  const configPath = ts.findConfigFile(
+  const configPath = tsRuntime.findConfigFile(
     options.directory,
-    (fileName) => ts.sys.fileExists(fileName),
+    (fileName) => tsRuntime.sys.fileExists(fileName),
     'tsconfig.json',
   );
   if (!configPath) throw new Error('Structure compilation requires a project tsconfig.json.');
 
-  const loaded = ts.readConfigFile(configPath, (fileName) => ts.sys.readFile(fileName));
+  const loaded = tsRuntime.readConfigFile(configPath, (fileName) =>
+    tsRuntime.sys.readFile(fileName),
+  );
   if (loaded.error) throw new Error(formatDiagnostic(loaded.error, options.directory));
 
-  const parsed = ts.parseJsonConfigFileContent(loaded.config, ts.sys, options.directory);
+  const parsed = tsRuntime.parseJsonConfigFileContent(
+    loaded.config,
+    tsRuntime.sys,
+    options.directory,
+  );
   const rootSources = Object.values(options.roots).map((root) =>
     resolve(options.directory, root.source),
   );
   const rootNames = [...new Set([...parsed.fileNames, ...rootSources])].sort();
-  const program = ts.createProgram({ rootNames, options: parsed.options });
+  const program = tsRuntime.createProgram({ rootNames, options: parsed.options });
   return { program, checker: program.getTypeChecker() };
 }
 
 /*** Fail closed when target compilation contains an error diagnostic. */
 function assertProgramDiagnostics(program: ts.Program, directory: string): void {
-  const errors = ts
+  const errors = tsRuntime
     .getPreEmitDiagnostics(program)
-    .filter((diagnostic) => diagnostic.category === ts.DiagnosticCategory.Error);
+    .filter((diagnostic) => diagnostic.category === tsRuntime.DiagnosticCategory.Error);
   if (errors.length === 0) return;
 
   throw new Error(
@@ -127,7 +134,7 @@ function resolveRoot(
   }
 
   const symbol =
-    (exported.flags & ts.SymbolFlags.Alias) !== 0
+    (exported.flags & tsRuntime.SymbolFlags.Alias) !== 0
       ? context.checker.getAliasedSymbol(exported)
       : exported;
   const id = symbol.getName();
@@ -148,7 +155,7 @@ function materializeRootDefinition(
   if (context.definitions.has(id)) return;
 
   const type = context.checker.getDeclaredTypeOfSymbol(symbol);
-  const aliasDeclaration = symbol.declarations?.find(ts.isTypeAliasDeclaration);
+  const aliasDeclaration = symbol.declarations?.find(tsRuntime.isTypeAliasDeclaration);
   const declaredDescriptor = aliasDeclaration
     ? resolveSemanticStructureWrapper(
         { kind: 'node', node: aliasDeclaration.type },
@@ -168,7 +175,7 @@ function materializeRootDefinition(
 
 /*** Render one compiler diagnostic without leaking absolute source paths. */
 function formatDiagnostic(diagnostic: ts.Diagnostic, directory: string): string {
-  const message = ts.flattenDiagnosticMessageText(diagnostic.messageText, '\n');
+  const message = tsRuntime.flattenDiagnosticMessageText(diagnostic.messageText, '\n');
   if (!diagnostic.file) return message;
 
   const relative = diagnostic.file.fileName.startsWith(directory)

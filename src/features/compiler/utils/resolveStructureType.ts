@@ -1,4 +1,4 @@
-import ts from 'typescript';
+import type ts from 'typescript';
 
 import type { StructureCompilerContext } from '../../../types/compiler.js';
 import type {
@@ -9,6 +9,7 @@ import type {
 
 import { resolveSemanticStructureWrapper } from './resolveSemanticStructureWrapper.js';
 import { resolveStructureSymbolPackage } from './resolveStructureSymbolPackage.js';
+import { tsRuntime } from './typescriptRuntime.js';
 
 /*** Resolve one TypeScript type into the canonical structural descriptor graph. */
 export function resolveStructureType(
@@ -73,18 +74,18 @@ function resolveTypeBody(type: ts.Type, context: StructureCompilerContext): Stru
   if (arrayItem) {
     return { kind: 'ordered-list', item: resolveStructureType(arrayItem, context) };
   }
-  if ((type.flags & ts.TypeFlags.Object) !== 0) return resolveObject(type, context);
+  if ((type.flags & tsRuntime.TypeFlags.Object) !== 0) return resolveObject(type, context);
 
   throw unsupportedType(type, context, 'unsupported TypeScript type');
 }
 
 /*** Resolve JSON-safe scalar primitives. */
 function resolvePrimitive(type: ts.Type, checker: ts.TypeChecker): null | StructureDescriptor {
-  if ((type.flags & ts.TypeFlags.String) !== 0) return { kind: 'scalar', type: 'string' };
+  if ((type.flags & tsRuntime.TypeFlags.String) !== 0) return { kind: 'scalar', type: 'string' };
   if (isOpenStringIntersection(type, checker)) return { kind: 'scalar', type: 'string' };
-  if ((type.flags & ts.TypeFlags.Number) !== 0) return { kind: 'scalar', type: 'number' };
-  if ((type.flags & ts.TypeFlags.Boolean) !== 0) return { kind: 'scalar', type: 'boolean' };
-  if ((type.flags & ts.TypeFlags.Null) !== 0) return { kind: 'scalar', type: 'null' };
+  if ((type.flags & tsRuntime.TypeFlags.Number) !== 0) return { kind: 'scalar', type: 'number' };
+  if ((type.flags & tsRuntime.TypeFlags.Boolean) !== 0) return { kind: 'scalar', type: 'boolean' };
+  if ((type.flags & tsRuntime.TypeFlags.Null) !== 0) return { kind: 'scalar', type: 'null' };
   return null;
 }
 
@@ -92,10 +93,14 @@ function resolvePrimitive(type: ts.Type, checker: ts.TypeChecker): null | Struct
 function isOpenStringIntersection(type: ts.Type, checker: ts.TypeChecker): boolean {
   if (!type.isIntersection()) return false;
 
-  const stringMembers = type.types.filter((member) => (member.flags & ts.TypeFlags.String) !== 0);
+  const stringMembers = type.types.filter(
+    (member) => (member.flags & tsRuntime.TypeFlags.String) !== 0,
+  );
   if (stringMembers.length !== 1) return false;
 
-  const objectMembers = type.types.filter((member) => (member.flags & ts.TypeFlags.String) === 0);
+  const objectMembers = type.types.filter(
+    (member) => (member.flags & tsRuntime.TypeFlags.String) === 0,
+  );
   const allEmptyObjects = objectMembers.every((member) => isEmptyObjectType(member, checker));
   return objectMembers.length > 0 && allEmptyObjects;
 }
@@ -103,12 +108,12 @@ function isOpenStringIntersection(type: ts.Type, checker: ts.TypeChecker): boole
 /*** Accept only structurally empty object members when recognizing an open-string intersection. */
 function isEmptyObjectType(type: ts.Type, checker: ts.TypeChecker): boolean {
   return (
-    (type.flags & ts.TypeFlags.Object) !== 0 &&
+    (type.flags & tsRuntime.TypeFlags.Object) !== 0 &&
     type.getProperties().length === 0 &&
     type.getCallSignatures().length === 0 &&
     type.getConstructSignatures().length === 0 &&
-    checker.getIndexTypeOfType(type, ts.IndexKind.String) === undefined &&
-    checker.getIndexTypeOfType(type, ts.IndexKind.Number) === undefined
+    checker.getIndexTypeOfType(type, tsRuntime.IndexKind.String) === undefined &&
+    checker.getIndexTypeOfType(type, tsRuntime.IndexKind.Number) === undefined
   );
 }
 
@@ -116,16 +121,18 @@ function isEmptyObjectType(type: ts.Type, checker: ts.TypeChecker): boolean {
 function resolveLiteral(type: ts.Type, checker: ts.TypeChecker): StructureLiteralValue | undefined {
   if (type.isStringLiteral()) return type.value;
   if (type.isNumberLiteral()) return type.value;
-  if ((type.flags & ts.TypeFlags.BooleanLiteral) !== 0) {
+  if ((type.flags & tsRuntime.TypeFlags.BooleanLiteral) !== 0) {
     return checker.typeToString(type) === 'true';
   }
-  if ((type.flags & ts.TypeFlags.Null) !== 0) return null;
+  if ((type.flags & tsRuntime.TypeFlags.Null) !== 0) return null;
   return undefined;
 }
 
 /*** Resolve finite literal unions or a deterministic general union descriptor. */
 function resolveUnion(type: ts.UnionType, context: StructureCompilerContext): StructureDescriptor {
-  const effective = type.types.filter((entry) => (entry.flags & ts.TypeFlags.Undefined) === 0);
+  const effective = type.types.filter(
+    (entry) => (entry.flags & tsRuntime.TypeFlags.Undefined) === 0,
+  );
   if (effective.length === 0) throw unsupportedType(type, context, 'undefined-only union');
 
   if (effective.length === 1) return resolveStructureType(effective[0], context);
@@ -165,7 +172,7 @@ function resolveArrayItem(type: ts.Type, checker: ts.TypeChecker): null | ts.Typ
   if (checker.isArrayType(type)) {
     return checker.getTypeArguments(type as ts.TypeReference).at(0) ?? null;
   }
-  if ((type.flags & ts.TypeFlags.Object) === 0) return null;
+  if ((type.flags & tsRuntime.TypeFlags.Object) === 0) return null;
 
   const symbolName = type.getSymbol()?.getName();
   if (symbolName !== 'ReadonlyArray') return null;
@@ -177,7 +184,7 @@ function resolveObject(type: ts.Type, context: StructureCompilerContext): Struct
   if (type.getCallSignatures().length > 0 || type.getConstructSignatures().length > 0) {
     throw unsupportedType(type, context, 'callable/class-like object');
   }
-  if (context.checker.getIndexTypeOfType(type, ts.IndexKind.String)) {
+  if (context.checker.getIndexTypeOfType(type, tsRuntime.IndexKind.String)) {
     throw unsupportedType(type, context, 'unmarked string-indexed record');
   }
 
@@ -197,7 +204,7 @@ function resolveObjectField(
 ): readonly [string, StructureObjectField] {
   const declaration = property.valueDeclaration ?? property.declarations?.at(0);
   if (!declaration) throw new Error(`Property "${property.getName()}" has no source declaration.`);
-  if (ts.isMethodDeclaration(declaration) || ts.isMethodSignature(declaration)) {
+  if (tsRuntime.isMethodDeclaration(declaration) || tsRuntime.isMethodSignature(declaration)) {
     throw new Error(`Method "${property.getName()}" is not a serializable structural field.`);
   }
 
@@ -214,7 +221,7 @@ function resolveObjectField(
       property.getName(),
       {
         value: declaredType ?? resolveStructureType(propertyType, context),
-        ...((property.flags & ts.SymbolFlags.Optional) !== 0 ? { optional: true } : {}),
+        ...((property.flags & tsRuntime.SymbolFlags.Optional) !== 0 ? { optional: true } : {}),
       },
     ];
   } catch (error) {
@@ -230,7 +237,7 @@ function hasDeclaredTypeNode(
   declaration: ts.Declaration,
 ): declaration is (ts.PropertyDeclaration | ts.PropertySignature) & { readonly type: ts.TypeNode } {
   return (
-    (ts.isPropertyDeclaration(declaration) || ts.isPropertySignature(declaration)) &&
+    (tsRuntime.isPropertyDeclaration(declaration) || tsRuntime.isPropertySignature(declaration)) &&
     declaration.type !== undefined
   );
 }
