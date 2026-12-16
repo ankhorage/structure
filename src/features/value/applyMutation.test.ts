@@ -86,6 +86,99 @@ test('preserves list order and duplicates and rejects gaps', () => {
   expect(apply({ kind: 'set', path: ['list', '01'], value: 'new' })).toMatchObject({ ok: false });
 });
 
+test('moves a live ordered list immutably after a structural snapshot precondition', () => {
+  const nestedStructure: StructureDescriptor = {
+    kind: 'ordered-list',
+    item: {
+      kind: 'object',
+      fields: {
+        id: { value: str },
+        meta: {
+          value: {
+            kind: 'object',
+            fields: { rank: { value: { kind: 'scalar', type: 'number' } } },
+          },
+        },
+      },
+    },
+  };
+  const nestedCurrent = [
+    { id: 'a', meta: { rank: 1 } },
+    { id: 'b', meta: { rank: 2 } },
+    { id: 'a', meta: { rank: 1 } },
+  ] as const satisfies readonly StructureValue[];
+  const expectedList = structuredClone(nestedCurrent);
+  const result = applyMutation(nestedStructure, nestedCurrent, {
+    kind: 'move-ordered-list-item',
+    path: [],
+    sourceIndex: 0,
+    destinationIndex: 2,
+    expectedList,
+  });
+
+  expect(result).toEqual({
+    ok: true,
+    value: [
+      { id: 'b', meta: { rank: 2 } },
+      { id: 'a', meta: { rank: 1 } },
+      { id: 'a', meta: { rank: 1 } },
+    ],
+  });
+  expect(nestedCurrent).toEqual(expectedList);
+  if (result.ok && Array.isArray(result.value)) {
+    expect(result.value[0]).toBe(nestedCurrent[1]);
+  }
+});
+
+test('rejects stale, missing, invalid, and incompatible ordered-list move targets', () => {
+  const move = {
+    kind: 'move-ordered-list-item' as const,
+    path: ['list'],
+    sourceIndex: 0,
+    destinationIndex: 2,
+    expectedList: ['one', 'two', 'one'] as const,
+  };
+
+  expect(apply(move)).toEqual({
+    ok: true,
+    value: { ...current, list: ['two', 'one', 'one'] },
+  });
+  expect(apply({ ...move, expectedList: ['one', 'changed', 'one'] })).toMatchObject({ ok: false });
+  expect(apply({ ...move, sourceIndex: -1 })).toMatchObject({ ok: false });
+  expect(apply({ ...move, destinationIndex: 3 })).toMatchObject({ ok: false });
+  expect(apply({ ...move, path: ['title'] })).toMatchObject({ ok: false });
+  expect(
+    applyMutation(
+      {
+        kind: 'object',
+        fields: { list: { value: { kind: 'ordered-list', item: str }, optional: true } },
+      },
+      {},
+      move,
+    ),
+  ).toMatchObject({ ok: false });
+});
+
+test('rejects ordered-list moves at existing non-list mutation dispatch boundaries', () => {
+  const result = apply({
+    kind: 'move-ordered-list-item',
+    path: ['tags', 'x'],
+    sourceIndex: 0,
+    destinationIndex: 0,
+    expectedList: ['x'],
+  });
+
+  expect(result).toMatchObject({ ok: false, diagnostic: { code: 'mutation-rejected' } });
+  expect(current).toEqual({
+    title: 'T',
+    list: ['one', 'two', 'one'],
+    tags: { x: true },
+    sizes: { m: 2, s: 1 },
+    pages: { home: { id: 'home', label: 'Home' } },
+    source: { a: 'A', kind: 'a' },
+  });
+});
+
 test('keeps set membership unique and constrained', () => {
   expect(apply({ kind: 'set', path: ['tags', 'x'], value: true })).toMatchObject({
     value: { tags: { x: true } },

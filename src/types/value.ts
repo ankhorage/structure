@@ -47,6 +47,13 @@ export type StructureResolution =
 
 export type StructureMutation =
   | {
+      readonly destinationIndex: number;
+      readonly expectedList: readonly StructureValue[];
+      readonly kind: 'move-ordered-list-item';
+      readonly path: readonly string[];
+      readonly sourceIndex: number;
+    }
+  | {
       readonly fromKey: string;
       readonly kind: 'rename-key';
       readonly path: readonly string[];

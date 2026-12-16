@@ -7,7 +7,7 @@ const structure = {
 } as const satisfies StructureDescriptor;
 
 // Order and duplicates are significant.
-const data: StructureValue = ['home', 'about', 'home'];
+const data = ['home', 'about', 'home'] as const satisfies StructureValue;
 
 console.log('valid:', JSON.stringify(validateValue(structure, data)));
 console.log('invalid:', JSON.stringify(validateValue(structure, ['home', 2])));
@@ -23,6 +23,18 @@ console.log(
 console.log(
   'remove index 0:',
   JSON.stringify(applyMutation(structure, data, { kind: 'unset', path: ['0'] })),
+);
+console.log(
+  'move index 0 to 2 with current snapshot:',
+  JSON.stringify(
+    applyMutation(structure, data, {
+      kind: 'move-ordered-list-item',
+      path: [],
+      sourceIndex: 0,
+      destinationIndex: 2,
+      expectedList: data,
+    }),
+  ),
 );
 console.log(
   'rejected (gap):',
