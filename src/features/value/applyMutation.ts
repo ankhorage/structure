@@ -1,4 +1,4 @@
-import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
+import { isDeepEqual, isRecord, readOwnProperty } from '@ankhorage/utility/object';
 
 import { UNSAFE_STRUCTURE_KEYS } from '../../constants/limits.js';
 import type { StructureDescriptor, StructureObjectField } from '../../types/descriptor.js';
@@ -104,6 +104,13 @@ function editLeaf(
   if (mutation.kind === 'set') return { ok: true, value: mutation.value };
   if (mutation.kind === 'unset') return { ok: true, value: undefined };
 
+  if (mutation.kind === 'move-ordered-list-item') {
+    if (descriptor.kind !== 'ordered-list') {
+      return { ok: false, message: 'Ordered-list move requires an ordered-list target.' };
+    }
+    return moveOrderedListItem(value, mutation);
+  }
+
   if (descriptor.kind !== 'value-map') {
     return { ok: false, message: 'Key rename requires a value-map target.' };
   }
@@ -114,6 +121,43 @@ function editLeaf(
     return { ok: false, message: `Value-map key "${mutation.toKey}" is not allowed.` };
   }
   return renameKey(value, mutation.fromKey, mutation.toKey);
+}
+
+/*** Move one current ordered-list item after checking the required structural snapshot precondition. */
+function moveOrderedListItem(
+  value: StructureValue | undefined,
+  mutation: Extract<StructureMutation, { readonly kind: 'move-ordered-list-item' }>,
+): EditResult {
+  if (!Array.isArray(value)) return { ok: false, message: 'Ordered list does not exist.' };
+  const items = value as readonly StructureValue[];
+  if (!isDeepEqual(items, mutation.expectedList)) {
+    return { ok: false, message: 'Ordered list has changed since the expected snapshot.' };
+  }
+  if (
+    !Number.isInteger(mutation.sourceIndex) ||
+    !Number.isInteger(mutation.destinationIndex) ||
+    mutation.sourceIndex < 0 ||
+    mutation.destinationIndex < 0 ||
+    mutation.sourceIndex >= items.length ||
+    mutation.destinationIndex >= items.length
+  ) {
+    return { ok: false, message: 'Ordered-list move indices are out of range.' };
+  }
+  if (mutation.sourceIndex === mutation.destinationIndex) return { ok: true, value: items };
+
+  const moved = items[mutation.sourceIndex];
+  const remaining = [
+    ...items.slice(0, mutation.sourceIndex),
+    ...items.slice(mutation.sourceIndex + 1),
+  ];
+  return {
+    ok: true,
+    value: [
+      ...remaining.slice(0, mutation.destinationIndex),
+      moved,
+      ...remaining.slice(mutation.destinationIndex),
+    ],
+  };
 }
 
 /*** Rename one entry atomically, keeping its position and rejecting missing sources and duplicate targets. */
@@ -215,10 +259,10 @@ function editSetMember(
   path: readonly string[],
   context: EditContext,
 ): EditResult {
-  const [member] = path;
-  if (context.mutation.kind === 'rename-key') {
-    return { ok: false, message: 'Key rename requires a value-map target.' };
+  if (context.mutation.kind !== 'set' && context.mutation.kind !== 'unset') {
+    return { ok: false, message: 'Set members support only set and unset mutations.' };
   }
+  const [member] = path;
   const key = resolveCollectionKey(descriptor.member, context.resolveReference, []);
   if (!key.ok) return { ok: false, message: key.diagnostic.message };
   if (path.length !== 1 || !key.isAllowed(member)) {
