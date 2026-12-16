@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.3.0
+
+### Minor Changes
+
+- 1239497: Add an immutable ordered-list move mutation with structural expected-list preconditions.
+
 ## 0.2.0
 
 ### Minor Changes

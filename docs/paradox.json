@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.2.0",
+      "value": "v0.3.0",
       "color": "cb3837"
     },
     {
@@ -2767,13 +2767,24 @@
       }
     },
     {
+      "name": "moveOrderedListItem",
+      "description": "Move one current ordered-list item after checking the required structural snapshot precondition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 127,
+        "column": 1
+      }
+    },
+    {
       "name": "renameKey",
       "description": "Rename one entry atomically, keeping its position and rejecting missing sources and duplicate targets.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 120,
+        "line": 164,
         "column": 1
       }
     },
@@ -2784,7 +2795,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 141,
+        "line": 185,
         "column": 1
       }
     },
@@ -2795,7 +2806,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 165,
+        "line": 209,
         "column": 1
       }
     },
@@ -2806,7 +2817,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 187,
+        "line": 231,
         "column": 1
       }
     },
@@ -2817,7 +2828,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 212,
+        "line": 256,
         "column": 1
       }
     },
@@ -2828,7 +2839,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 240,
+        "line": 284,
         "column": 1
       }
     },
@@ -2839,7 +2850,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 262,
+        "line": 306,
         "column": 1
       }
     },
@@ -2850,7 +2861,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 274,
+        "line": 318,
         "column": 1
       }
     },
@@ -2861,7 +2872,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 289,
+        "line": 333,
         "column": 1
       }
     },
@@ -4690,6 +4701,12 @@
       },
       {
         "fromSymbol": "editLeaf",
+        "toSymbol": "moveOrderedListItem",
+        "callExpression": "moveOrderedListItem",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editLeaf",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/value/applyMutation.ts"
@@ -4710,6 +4727,12 @@
         "fromSymbol": "editLeaf",
         "toSymbol": "renameKey",
         "callExpression": "renameKey",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "moveOrderedListItem",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
         "sourcePath": "src/features/value/applyMutation.ts"
       },
       {
