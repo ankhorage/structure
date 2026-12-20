@@ -245,13 +245,7 @@ function resolveObjectField(
 
   const propertyType = context.checker.getTypeOfSymbolAtLocation(property, declaration);
   try {
-    const declaredType = hasDeclaredTypeNode(declaration)
-      ? resolveSemanticStructureWrapper(
-          { kind: 'node', node: declaration.type },
-          context,
-          (value) => resolveStructureType(value, context),
-        )
-      : null;
+    const declaredType = resolveDeclaredPropertyType(declaration, context);
     return [
       property.getName(),
       {
@@ -265,6 +259,23 @@ function resolveObjectField(
       { cause: error },
     );
   }
+}
+
+/*** Resolve the source-level property type so optional-property expansion cannot lose named identity. */
+function resolveDeclaredPropertyType(
+  declaration: ts.Declaration,
+  context: StructureCompilerContext,
+): null | StructureDescriptor {
+  if (!hasDeclaredTypeNode(declaration)) return null;
+
+  const wrapper = resolveSemanticStructureWrapper(
+    { kind: 'node', node: declaration.type },
+    context,
+    (value) => resolveStructureType(value, context),
+  );
+  if (wrapper) return wrapper;
+
+  return resolveStructureType(context.checker.getTypeFromTypeNode(declaration.type), context);
 }
 
 /*** Narrow property declarations that carry a source-level type node. */

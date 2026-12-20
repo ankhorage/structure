@@ -179,6 +179,34 @@ test('recognizes a recursive interface with only its canonical map index signatu
   );
 });
 
+test('preserves named recursive union references in optional declared fields', async () => {
+  const compiled = compileStructure(
+    optionsFor(
+      await createProject(
+        "export type BindingExpression = { readonly kind: 'value'; readonly value: string } | { readonly kind: 'condition'; readonly condition?: BindingCondition };\n" +
+          'export interface BindingCondition { readonly value?: BindingExpression; }\n' +
+          'export interface BindingLifecycleBehavior { readonly value?: BindingExpression; }\n' +
+          'export interface AppRoot { readonly condition: BindingCondition; readonly lifecycle: BindingLifecycleBehavior; }\n',
+      ),
+    ),
+  );
+
+  expect(compiled.document.descriptors.BindingExpression).toBeDefined();
+  expect(compiled.document.descriptors.BindingCondition).toMatchObject({
+    descriptor: {
+      fields: { value: { optional: true, value: { id: 'BindingExpression', kind: 'ref' } } },
+    },
+  });
+  expect(compiled.document.descriptors.BindingLifecycleBehavior).toMatchObject({
+    descriptor: {
+      fields: { value: { optional: true, value: { id: 'BindingExpression', kind: 'ref' } } },
+    },
+  });
+  expect(JSON.stringify(compiled.document.descriptors.BindingExpression)).toContain(
+    '"id":"BindingCondition"',
+  );
+});
+
 test('refuses a recursive map interface with a narrower index value', async () => {
   const directory = await createProject(
     "import type { ValueMap } from '@ankhorage/structure';\n" +
