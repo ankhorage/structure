@@ -162,6 +162,23 @@ test('recognizes an empty recursive interface extending a canonical value map', 
   );
 });
 
+test('recognizes a recursive interface with only its canonical map index signature', async () => {
+  const compiled = compileStructure(
+    optionsFor(
+      await createProject(
+        "import type { ValueMap } from '@ankhorage/structure';\n" +
+          'export interface RecursiveValues extends ValueMap<string, SerializableValue> { readonly [key: string]: SerializableValue; }\n' +
+          'export type SerializableValue = string | RecursiveValues;\n' +
+          'export interface AppRoot { readonly value: SerializableValue; }\n',
+      ),
+    ),
+  );
+
+  expect(JSON.stringify(compiled.document.descriptors.SerializableValue)).toContain(
+    '"kind":"value-map"',
+  );
+});
+
 function optionsFor(directory: string): Parameters<typeof compileStructure>[0] {
   return {
     directory,

@@ -95,12 +95,14 @@ function resolveWrapperMatch(
     : null;
 }
 
-/*** Recognize an empty recursive interface that explicitly extends one canonical collection wrapper. */
+/*** Recognize a recursive interface that explicitly extends one canonical collection wrapper. */
 function resolveInterfaceWrapper(
   declaration: ts.InterfaceDeclaration,
   context: StructureCompilerContext,
 ): null | WrapperMatch {
-  if (declaration.members.length > 0) return null;
+  if (declaration.members.some((member) => !tsRuntime.isIndexSignatureDeclaration(member))) {
+    return null;
+  }
 
   const bases = declaration.heritageClauses
     ?.filter((clause) => clause.token === tsRuntime.SyntaxKind.ExtendsKeyword)
