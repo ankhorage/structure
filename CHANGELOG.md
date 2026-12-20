@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.1
+
+### Patch Changes
+
+- b69c038: Recognize empty recursive interfaces that explicitly extend canonical collection wrappers during descriptor compilation.
+
 ## 0.4.0
 
 ### Minor Changes
