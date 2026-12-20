@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.2",
+      "value": "v0.4.3",
       "color": "cb3837"
     },
     {
@@ -2004,7 +2004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/compileStructure.test.ts",
-        "line": 192,
+        "line": 220,
         "column": 1
       }
     },
@@ -2015,7 +2015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/compileStructure.test.ts",
-        "line": 201,
+        "line": 229,
         "column": 1
       }
     },
@@ -2471,13 +2471,24 @@
       }
     },
     {
+      "name": "resolveDeclaredPropertyType",
+      "description": "Resolve the source-level property type so optional-property expansion cannot lose named identity.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 265,
+        "column": 1
+      }
+    },
+    {
       "name": "hasDeclaredTypeNode",
       "description": "Narrow property declarations that carry a source-level type node.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 271,
+        "line": 282,
         "column": 1
       }
     },
@@ -2488,7 +2499,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 281,
+        "line": 292,
         "column": 1
       }
     },
@@ -2499,7 +2510,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 301,
+        "line": 312,
         "column": 1
       }
     },
@@ -2510,7 +2521,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 317,
+        "line": 328,
         "column": 1
       }
     },
@@ -2521,7 +2532,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 326,
+        "line": 337,
         "column": 1
       }
     },
@@ -2532,7 +2543,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 333,
+        "line": 344,
         "column": 1
       }
     },
@@ -2543,7 +2554,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 340,
+        "line": 351,
         "column": 1
       }
     },
@@ -5871,18 +5882,30 @@
       },
       {
         "fromSymbol": "resolveObjectField",
+        "toSymbol": "resolveDeclaredPropertyType",
+        "callExpression": "resolveDeclaredPropertyType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveObjectField",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveDeclaredPropertyType",
         "toSymbol": "hasDeclaredTypeNode",
         "callExpression": "hasDeclaredTypeNode",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
       },
       {
-        "fromSymbol": "resolveObjectField",
+        "fromSymbol": "resolveDeclaredPropertyType",
         "toSymbol": "resolveSemanticStructureWrapper",
         "callExpression": "resolveSemanticStructureWrapper",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
       },
       {
-        "fromSymbol": "resolveObjectField",
+        "fromSymbol": "resolveDeclaredPropertyType",
         "toSymbol": "resolveStructureType",
         "callExpression": "resolveStructureType",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"

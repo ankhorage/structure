@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.3
+
+### Patch Changes
+
+- ac471f3: Preserve named descriptor references for optional properties.
+
 ## 0.4.2
 
 ### Patch Changes
