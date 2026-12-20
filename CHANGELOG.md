@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.4.2
+
+### Patch Changes
+
+- 2df496d: Recognize explicitly marked recursive map interfaces with a readonly string index signature during descriptor compilation.
+
 ## 0.4.1
 
 ### Patch Changes
