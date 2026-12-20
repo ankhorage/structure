@@ -142,6 +142,26 @@ test('recognizes canonical wrappers by the structure package import identity', a
   );
 });
 
+test('recognizes an empty recursive interface extending a canonical value map', async () => {
+  const compiled = compileStructure(
+    optionsFor(
+      await createProject(
+        "import type { ValueMap } from '@ankhorage/structure';\n" +
+          'export interface RecursiveValues extends ValueMap<string, SerializableValue> {}\n' +
+          'export type SerializableValue = string | readonly SerializableValue[] | RecursiveValues;\n' +
+          'export interface AppRoot { readonly value: SerializableValue; }\n',
+      ),
+    ),
+  );
+
+  expect(JSON.stringify(compiled.document.descriptors.SerializableValue)).toContain(
+    '"kind":"value-map"',
+  );
+  expect(JSON.stringify(compiled.document.descriptors.SerializableValue)).toContain(
+    '"id":"SerializableValue"',
+  );
+});
+
 function optionsFor(directory: string): Parameters<typeof compileStructure>[0] {
   return {
     directory,

@@ -64,7 +64,7 @@ function resolveWrapperNodeMatch(
   return resolveWrapperNodeMatch(declaration.type, context, nextVisited);
 }
 
-/*** Follow source alias declarations until the exact canonical Structure wrapper is reached. */
+/*** Follow source wrapper declarations until the exact canonical Structure wrapper is reached. */
 function resolveWrapperMatch(
   type: ts.Type,
   context: StructureCompilerContext,
@@ -73,12 +73,17 @@ function resolveWrapperMatch(
   const direct = resolveDirectWrapper(type, context);
   if (direct) return direct;
 
-  const { aliasSymbol } = type;
-  if (!aliasSymbol || visited.has(aliasSymbol)) return null;
+  const symbol = type.aliasSymbol ?? type.getSymbol();
+  if (!symbol || visited.has(symbol)) return null;
   const nextVisited = new Set(visited);
-  nextVisited.add(aliasSymbol);
+  nextVisited.add(symbol);
 
-  const declaration = aliasSymbol.declarations?.find(tsRuntime.isTypeAliasDeclaration);
+  const interfaceDeclaration = symbol.declarations?.find(tsRuntime.isInterfaceDeclaration);
+  if (interfaceDeclaration) {
+    return resolveInterfaceWrapper(interfaceDeclaration, context);
+  }
+
+  const declaration = symbol.declarations?.find(tsRuntime.isTypeAliasDeclaration);
   if (!declaration) return null;
 
   const targetType = context.checker.getTypeFromTypeNode(declaration.type);
@@ -90,20 +95,58 @@ function resolveWrapperMatch(
     : null;
 }
 
+/*** Recognize an empty recursive interface that explicitly extends one canonical collection wrapper. */
+function resolveInterfaceWrapper(
+  declaration: ts.InterfaceDeclaration,
+  context: StructureCompilerContext,
+): null | WrapperMatch {
+  if (declaration.members.length > 0) return null;
+
+  const bases = declaration.heritageClauses
+    ?.filter((clause) => clause.token === tsRuntime.SyntaxKind.ExtendsKeyword)
+    .flatMap((clause) => clause.types);
+  if (bases?.length !== 1) return null;
+
+  return resolveWrapperFromHeritageType(bases[0], context);
+}
+
 /*** Resolve one source-level type reference against the canonical owner API identity. */
 function resolveWrapperFromReferenceNode(
   reference: ts.TypeReferenceNode,
   context: StructureCompilerContext,
 ): null | WrapperMatch {
-  const rawSymbol = context.checker.getSymbolAtLocation(reference.typeName);
-  if (!rawSymbol) return null;
+  return resolveWrapperFromSymbol(
+    context.checker.getSymbolAtLocation(reference.typeName),
+    reference.typeArguments,
+    context,
+  );
+}
 
-  const name = resolveCanonicalWrapperName(rawSymbol, context);
+/*** Resolve one interface heritage type against the canonical Structure wrapper identity. */
+function resolveWrapperFromHeritageType(
+  reference: ts.ExpressionWithTypeArguments,
+  context: StructureCompilerContext,
+): null | WrapperMatch {
+  return resolveWrapperFromSymbol(
+    context.checker.getSymbolAtLocation(reference.expression),
+    reference.typeArguments,
+    context,
+  );
+}
+
+/*** Resolve one canonical wrapper symbol and its declared type arguments. */
+function resolveWrapperFromSymbol(
+  symbol: ts.Symbol | undefined,
+  typeArguments: readonly ts.TypeNode[] | undefined,
+  context: StructureCompilerContext,
+): null | WrapperMatch {
+  if (!symbol) return null;
+
+  const name = resolveCanonicalWrapperName(symbol, context);
   if (!name) return null;
   return {
     arguments:
-      reference.typeArguments?.map((argument) => context.checker.getTypeFromTypeNode(argument)) ??
-      [],
+      typeArguments?.map((argument) => context.checker.getTypeFromTypeNode(argument)) ?? [],
     name,
   };
 }
