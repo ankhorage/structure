@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.3.0",
+      "value": "v0.4.0",
       "color": "cb3837"
     },
     {
@@ -394,6 +394,7 @@
         "isStructureDescriptorDocument",
         "resolveStructure",
         "SerializableSet",
+        "StructureConstrainedStringDescriptor",
         "StructureDescriptor",
         "StructureDescriptorDefinition",
         "StructureDescriptorDocument",
@@ -407,6 +408,7 @@
         "StructureMutation",
         "StructureObjectDescriptor",
         "StructureObjectField",
+        "StructureOpaqueDescriptor",
         "StructureOperationOptions",
         "StructureOrderedListDescriptor",
         "StructureReferenceDescriptor",
@@ -460,6 +462,7 @@
         "src/types/collections.ts"
       ],
       "exports": [
+        "StructureConstrainedStringDescriptor",
         "StructureDescriptor",
         "StructureDescriptorDefinition",
         "StructureDescriptorDocument",
@@ -470,6 +473,7 @@
         "StructureLiteralValue",
         "StructureObjectDescriptor",
         "StructureObjectField",
+        "StructureOpaqueDescriptor",
         "StructureOrderedListDescriptor",
         "StructureReferenceDescriptor",
         "StructureScalarDescriptor",
@@ -979,6 +983,43 @@
       "structuredRows": []
     },
     {
+      "name": "StructureConstrainedStringDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 15,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"constrained-string\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "segments",
+          "kind": "property",
+          "type": "readonly string[]",
+          "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
       "name": "StructureDescriptor",
       "title": null,
       "description": null,
@@ -989,7 +1030,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 64,
+        "line": 77,
         "column": 1
       },
       "exportPaths": [
@@ -1011,7 +1052,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 75,
+        "line": 90,
         "column": 1
       },
       "exportPaths": [
@@ -1050,7 +1091,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 86,
+        "line": 101,
         "column": 1
       },
       "exportPaths": [
@@ -1132,7 +1173,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 80,
+        "line": 95,
         "column": 1
       },
       "exportPaths": [
@@ -1222,7 +1263,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 29,
+        "line": 42,
         "column": 1
       },
       "exportPaths": [
@@ -1275,7 +1316,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 14,
+        "line": 27,
         "column": 1
       },
       "exportPaths": [
@@ -1358,7 +1399,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 24,
+        "line": 37,
         "column": 1
       },
       "exportPaths": [
@@ -1397,7 +1438,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 19,
+        "line": 32,
         "column": 1
       },
       "exportPaths": [
@@ -1420,6 +1461,43 @@
           "kind": "property",
           "type": "StructureDescriptor",
           "required": true,
+          "description": null
+        }
+      ],
+      "structuredRows": []
+    },
+    {
+      "name": "StructureOpaqueDescriptor",
+      "title": null,
+      "description": null,
+      "isReadme": false,
+      "see": [],
+      "security": [],
+      "kind": "type",
+      "modulePath": "src/types/descriptor.ts",
+      "sourceLocation": {
+        "filePath": "src/types/descriptor.ts",
+        "line": 21,
+        "column": 1
+      },
+      "exportPaths": [
+        "src/index.ts"
+      ],
+      "relatedSymbols": [],
+      "signatures": [],
+      "members": [
+        {
+          "name": "kind",
+          "kind": "property",
+          "type": "\"opaque\"",
+          "required": true,
+          "description": null
+        },
+        {
+          "name": "type",
+          "kind": "property",
+          "type": "\"object\" | undefined",
+          "required": false,
           "description": null
         }
       ],
@@ -1468,7 +1546,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 47,
+        "line": 60,
         "column": 1
       },
       "exportPaths": [
@@ -1507,7 +1585,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 58,
+        "line": 71,
         "column": 1
       },
       "exportPaths": [
@@ -1656,7 +1734,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 42,
+        "line": 55,
         "column": 1
       },
       "exportPaths": [
@@ -1695,7 +1773,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 52,
+        "line": 65,
         "column": 1
       },
       "exportPaths": [
@@ -1785,7 +1863,7 @@
       "modulePath": "src/types/descriptor.ts",
       "sourceLocation": {
         "filePath": "src/types/descriptor.ts",
-        "line": 36,
+        "line": 49,
         "column": 1
       },
       "exportPaths": [
@@ -1926,7 +2004,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/compileStructure.test.ts",
-        "line": 110,
+        "line": 145,
         "column": 1
       }
     },
@@ -1937,7 +2015,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/compileStructure.test.ts",
-        "line": 119,
+        "line": 154,
         "column": 1
       }
     },
@@ -2179,7 +2257,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 31,
+        "line": 33,
         "column": 1
       }
     },
@@ -2190,7 +2268,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 45,
+        "line": 47,
         "column": 1
       }
     },
@@ -2201,7 +2279,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 65,
+        "line": 67,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveOpaqueType",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 87,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveConstrainedString",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 101,
         "column": 1
       }
     },
@@ -2212,7 +2312,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 83,
+        "line": 118,
         "column": 1
       }
     },
@@ -2223,7 +2323,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 93,
+        "line": 128,
         "column": 1
       }
     },
@@ -2234,7 +2334,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 109,
+        "line": 144,
         "column": 1
       }
     },
@@ -2245,7 +2345,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 121,
+        "line": 156,
         "column": 1
       }
     },
@@ -2256,7 +2356,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 132,
+        "line": 167,
         "column": 1
       }
     },
@@ -2267,7 +2367,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 161,
+        "line": 196,
         "column": 1
       }
     },
@@ -2278,7 +2378,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 168,
+        "line": 203,
         "column": 1
       }
     },
@@ -2289,7 +2389,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 183,
+        "line": 218,
         "column": 1
       }
     },
@@ -2300,7 +2400,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 201,
+        "line": 236,
         "column": 1
       }
     },
@@ -2311,7 +2411,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 236,
+        "line": 271,
         "column": 1
       }
     },
@@ -2322,7 +2422,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 246,
+        "line": 281,
         "column": 1
       }
     },
@@ -2333,7 +2433,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 266,
+        "line": 301,
         "column": 1
       }
     },
@@ -2344,7 +2444,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 282,
+        "line": 317,
         "column": 1
       }
     },
@@ -2355,7 +2455,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 291,
+        "line": 326,
         "column": 1
       }
     },
@@ -2366,7 +2466,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 298,
+        "line": 333,
         "column": 1
       }
     },
@@ -2377,7 +2477,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 305,
+        "line": 340,
         "column": 1
       }
     },
@@ -2437,13 +2537,24 @@
       }
     },
     {
+      "name": "isConstrainedStringDescriptor",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/descriptor/isStructureDescriptor.ts",
+        "line": 58,
+        "column": 1
+      }
+    },
+    {
       "name": "isScalarDescriptor",
       "description": "Validate a scalar descriptor and its closed primitive vocabulary.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 51,
+        "line": 69,
         "column": 1
       }
     },
@@ -2454,7 +2565,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 60,
+        "line": 78,
         "column": 1
       }
     },
@@ -2465,7 +2576,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 68,
+        "line": 86,
         "column": 1
       }
     },
@@ -2476,7 +2587,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 77,
+        "line": 95,
         "column": 1
       }
     },
@@ -2487,7 +2598,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 87,
+        "line": 105,
         "column": 1
       }
     },
@@ -2498,7 +2609,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 100,
+        "line": 118,
         "column": 1
       }
     },
@@ -2509,7 +2620,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 109,
+        "line": 127,
         "column": 1
       }
     },
@@ -2520,7 +2631,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 114,
+        "line": 132,
         "column": 1
       }
     },
@@ -2531,7 +2642,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 119,
+        "line": 137,
         "column": 1
       }
     },
@@ -2542,7 +2653,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 130,
+        "line": 148,
         "column": 1
       }
     },
@@ -2553,7 +2664,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 139,
+        "line": 157,
         "column": 1
       }
     },
@@ -2564,7 +2675,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 147,
+        "line": 166,
         "column": 1
       }
     },
@@ -2575,7 +2686,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/descriptor/isStructureDescriptor.ts",
-        "line": 157,
+        "line": 176,
         "column": 1
       }
     },
@@ -2751,7 +2862,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 61,
+        "line": 58,
         "column": 1
       }
     },
@@ -2762,7 +2873,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 98,
+        "line": 95,
         "column": 1
       }
     },
@@ -2773,7 +2884,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 127,
+        "line": 126,
         "column": 1
       }
     },
@@ -2784,7 +2895,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 164,
+        "line": 163,
         "column": 1
       }
     },
@@ -2795,7 +2906,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 185,
+        "line": 184,
         "column": 1
       }
     },
@@ -2806,7 +2917,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 209,
+        "line": 208,
         "column": 1
       }
     },
@@ -2817,7 +2928,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 231,
+        "line": 230,
         "column": 1
       }
     },
@@ -2828,7 +2939,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 256,
+        "line": 255,
         "column": 1
       }
     },
@@ -2839,7 +2950,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 284,
+        "line": 283,
         "column": 1
       }
     },
@@ -2850,7 +2961,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 306,
+        "line": 305,
         "column": 1
       }
     },
@@ -2861,7 +2972,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 318,
+        "line": 317,
         "column": 1
       }
     },
@@ -2872,7 +2983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 333,
+        "line": 332,
         "column": 1
       }
     },
@@ -2905,7 +3016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.test.ts",
-        "line": 30,
+        "line": 41,
         "column": 9
       }
     },
@@ -2916,7 +3027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.test.ts",
-        "line": 62,
+        "line": 73,
         "column": 9
       }
     },
@@ -2927,7 +3038,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.test.ts",
-        "line": 96,
+        "line": 107,
         "column": 9
       }
     },
@@ -2960,7 +3071,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.ts",
-        "line": 75,
+        "line": 83,
         "column": 1
       }
     },
@@ -2971,7 +3082,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.ts",
-        "line": 83,
+        "line": 91,
         "column": 1
       }
     },
@@ -2982,7 +3093,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.ts",
-        "line": 103,
+        "line": 111,
         "column": 1
       }
     },
@@ -2993,7 +3104,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.ts",
-        "line": 119,
+        "line": 127,
         "column": 1
       }
     },
@@ -3004,7 +3115,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/createInitialValue.ts",
-        "line": 124,
+        "line": 132,
         "column": 1
       }
     },
@@ -3103,7 +3214,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.test.ts",
-        "line": 105,
+        "line": 130,
         "column": 9
       }
     },
@@ -3130,13 +3241,46 @@
       }
     },
     {
+      "name": "collectConstrainedString",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 90,
+        "column": 1
+      }
+    },
+    {
+      "name": "matchesConstrainedString",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 107,
+        "column": 1
+      }
+    },
+    {
+      "name": "isOpaqueValue",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/validateValue.ts",
+        "line": 123,
+        "column": 1
+      }
+    },
+    {
       "name": "collectScalar",
       "description": "Validate JSON-safe scalar types; numbers must be finite and integers must be safe integers.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 84,
+        "line": 141,
         "column": 1
       }
     },
@@ -3147,7 +3291,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 100,
+        "line": 157,
         "column": 1
       }
     },
@@ -3158,7 +3302,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 128,
+        "line": 185,
         "column": 1
       }
     },
@@ -3169,7 +3313,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 142,
+        "line": 199,
         "column": 1
       }
     },
@@ -3180,7 +3324,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 163,
+        "line": 220,
         "column": 1
       }
     },
@@ -3191,7 +3335,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 191,
+        "line": 248,
         "column": 1
       }
     },
@@ -3202,7 +3346,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 209,
+        "line": 266,
         "column": 1
       }
     },
@@ -3213,7 +3357,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 242,
+        "line": 299,
         "column": 1
       }
     },
@@ -3224,7 +3368,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/validateValue.ts",
-        "line": 247,
+        "line": 304,
         "column": 1
       }
     },
@@ -4161,6 +4305,18 @@
       },
       {
         "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "isConstrainedStringDescriptor",
+        "callExpression": "isConstrainedStringDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "validateDescriptorKind",
         "toSymbol": "isEnumDescriptor",
         "callExpression": "isEnumDescriptor",
         "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
@@ -4205,6 +4361,12 @@
         "fromSymbol": "validateDescriptorKind",
         "toSymbol": "isReferenceDescriptor",
         "callExpression": "isReferenceDescriptor",
+        "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
+      },
+      {
+        "fromSymbol": "isConstrainedStringDescriptor",
+        "toSymbol": "hasOnlyKeys",
+        "callExpression": "hasOnlyKeys",
         "sourcePath": "src/features/descriptor/isStructureDescriptor.ts"
       },
       {
@@ -5091,6 +5253,24 @@
       },
       {
         "fromSymbol": "collect",
+        "toSymbol": "collectConstrainedString",
+        "callExpression": "collectConstrainedString",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "isOpaqueValue",
+        "callExpression": "isOpaqueValue",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collect",
         "toSymbol": "collectObject",
         "callExpression": "collectObject",
         "sourcePath": "src/features/value/validateValue.ts"
@@ -5117,6 +5297,30 @@
         "fromSymbol": "collect",
         "toSymbol": "collectUnion",
         "callExpression": "collectUnion",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectConstrainedString",
+        "toSymbol": "matchesConstrainedString",
+        "callExpression": "matchesConstrainedString",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "collectConstrainedString",
+        "toSymbol": "diagnostic",
+        "callExpression": "diagnostic",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/validateValue.ts",
+        "toSymbol": "isOpaqueValue",
+        "callExpression": "isOpaqueValue",
+        "sourcePath": "src/features/value/validateValue.ts"
+      },
+      {
+        "fromSymbol": "isOpaqueValue",
+        "toSymbol": "isRecord",
+        "callExpression": "isRecord",
         "sourcePath": "src/features/value/validateValue.ts"
       },
       {
@@ -5385,6 +5589,12 @@
       },
       {
         "fromSymbol": "resolveStructureType",
+        "toSymbol": "resolveOpaqueType",
+        "callExpression": "resolveOpaqueType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveStructureType",
         "toSymbol": "resolveNamedSymbol",
         "callExpression": "resolveNamedSymbol",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
@@ -5445,6 +5655,12 @@
       },
       {
         "fromSymbol": "resolveTypeBody",
+        "toSymbol": "resolveConstrainedString",
+        "callExpression": "resolveConstrainedString",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveTypeBody",
         "toSymbol": "resolveUnion",
         "callExpression": "resolveUnion",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
@@ -5469,6 +5685,12 @@
       },
       {
         "fromSymbol": "resolveTypeBody",
+        "toSymbol": "unsupportedType",
+        "callExpression": "unsupportedType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveConstrainedString",
         "toSymbol": "unsupportedType",
         "callExpression": "unsupportedType",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"

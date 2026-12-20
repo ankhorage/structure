@@ -75,6 +75,8 @@ graph LR
   export_resolveStructure -.-> export_StructureResolution
   export_SerializableSet["SerializableSet"]
   module_src_types_collections_ts --> export_SerializableSet
+  export_StructureConstrainedStringDescriptor["StructureConstrainedStringDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureConstrainedStringDescriptor
   export_StructureDescriptor["StructureDescriptor"]
   module_src_types_descriptor_ts --> export_StructureDescriptor
   export_StructureDescriptorDefinition["StructureDescriptorDefinition"]
@@ -108,6 +110,8 @@ graph LR
   export_StructureObjectField["StructureObjectField"]
   module_src_types_descriptor_ts --> export_StructureObjectField
   export_StructureObjectField -.-> export_StructureDescriptor
+  export_StructureOpaqueDescriptor["StructureOpaqueDescriptor"]
+  module_src_types_descriptor_ts --> export_StructureOpaqueDescriptor
   export_StructureOperationOptions["StructureOperationOptions"]
   module_src_types_value_ts --> export_StructureOperationOptions
   export_StructureOperationOptions -.-> export_StructureReferenceResolver

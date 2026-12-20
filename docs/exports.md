@@ -150,17 +150,30 @@ Kind: `unknown`
 Module: `src/types/collections.ts`
 Source: `src/types/collections.ts:12:1`
 
+## StructureConstrainedStringDescriptor
+
+Kind: `type`
+Module: `src/types/descriptor.ts`
+Source: `src/types/descriptor.ts:15:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `"constrained-string"` | yes |  |
+| segments | property | `readonly string[]` | yes |  |
+
 ## StructureDescriptor
 
 Kind: `unknown`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:64:1`
+Source: `src/types/descriptor.ts:77:1`
 
 ## StructureDescriptorDefinition
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:75:1`
+Source: `src/types/descriptor.ts:90:1`
 
 ### Members
 
@@ -173,7 +186,7 @@ Source: `src/types/descriptor.ts:75:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:86:1`
+Source: `src/types/descriptor.ts:101:1`
 
 ### Members
 
@@ -195,7 +208,7 @@ Source: `src/types/descriptor.ts:3:1`
 
 Kind: `unknown`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:80:1`
+Source: `src/types/descriptor.ts:95:1`
 
 ## StructureDiagnostic
 
@@ -221,7 +234,7 @@ Source: `src/types/value.ts:12:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:29:1`
+Source: `src/types/descriptor.ts:42:1`
 
 ### Members
 
@@ -236,7 +249,7 @@ Source: `src/types/descriptor.ts:29:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:14:1`
+Source: `src/types/descriptor.ts:27:1`
 
 ### Members
 
@@ -261,7 +274,7 @@ Source: `src/types/value.ts:48:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:24:1`
+Source: `src/types/descriptor.ts:37:1`
 
 ### Members
 
@@ -274,7 +287,7 @@ Source: `src/types/descriptor.ts:24:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:19:1`
+Source: `src/types/descriptor.ts:32:1`
 
 ### Members
 
@@ -282,6 +295,19 @@ Source: `src/types/descriptor.ts:19:1`
 | --- | --- | --- | --- | --- |
 | optional | property | `boolean \| undefined` | no |  |
 | value | property | `StructureDescriptor` | yes |  |
+
+## StructureOpaqueDescriptor
+
+Kind: `type`
+Module: `src/types/descriptor.ts`
+Source: `src/types/descriptor.ts:21:1`
+
+### Members
+
+| Name | Kind | Type | Required | Description |
+| --- | --- | --- | --- | --- |
+| kind | property | `"opaque"` | yes |  |
+| type | property | `"object" \| undefined` | no |  |
 
 ## StructureOperationOptions
 
@@ -299,7 +325,7 @@ Source: `src/types/value.ts:32:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:47:1`
+Source: `src/types/descriptor.ts:60:1`
 
 ### Members
 
@@ -312,7 +338,7 @@ Source: `src/types/descriptor.ts:47:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:58:1`
+Source: `src/types/descriptor.ts:71:1`
 
 ### Members
 
@@ -357,7 +383,7 @@ Source: `src/types/descriptor.ts:5:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:42:1`
+Source: `src/types/descriptor.ts:55:1`
 
 ### Members
 
@@ -370,7 +396,7 @@ Source: `src/types/descriptor.ts:42:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:52:1`
+Source: `src/types/descriptor.ts:65:1`
 
 ### Members
 
@@ -396,7 +422,7 @@ Source: `src/types/value.ts:4:1`
 
 Kind: `type`
 Module: `src/types/descriptor.ts`
-Source: `src/types/descriptor.ts:36:1`
+Source: `src/types/descriptor.ts:49:1`
 
 ### Members
 

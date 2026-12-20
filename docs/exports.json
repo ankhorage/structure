@@ -467,6 +467,43 @@
     "structuredRows": []
   },
   {
+    "name": "StructureConstrainedStringDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 15,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"constrained-string\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "segments",
+        "kind": "property",
+        "type": "readonly string[]",
+        "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
     "name": "StructureDescriptor",
     "title": null,
     "description": null,
@@ -477,7 +514,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 64,
+      "line": 77,
       "column": 1
     },
     "exportPaths": [
@@ -499,7 +536,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 75,
+      "line": 90,
       "column": 1
     },
     "exportPaths": [
@@ -538,7 +575,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 86,
+      "line": 101,
       "column": 1
     },
     "exportPaths": [
@@ -620,7 +657,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 80,
+      "line": 95,
       "column": 1
     },
     "exportPaths": [
@@ -710,7 +747,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 29,
+      "line": 42,
       "column": 1
     },
     "exportPaths": [
@@ -763,7 +800,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 14,
+      "line": 27,
       "column": 1
     },
     "exportPaths": [
@@ -846,7 +883,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 24,
+      "line": 37,
       "column": 1
     },
     "exportPaths": [
@@ -885,7 +922,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 19,
+      "line": 32,
       "column": 1
     },
     "exportPaths": [
@@ -908,6 +945,43 @@
         "kind": "property",
         "type": "StructureDescriptor",
         "required": true,
+        "description": null
+      }
+    ],
+    "structuredRows": []
+  },
+  {
+    "name": "StructureOpaqueDescriptor",
+    "title": null,
+    "description": null,
+    "isReadme": false,
+    "see": [],
+    "security": [],
+    "kind": "type",
+    "modulePath": "src/types/descriptor.ts",
+    "sourceLocation": {
+      "filePath": "src/types/descriptor.ts",
+      "line": 21,
+      "column": 1
+    },
+    "exportPaths": [
+      "src/index.ts"
+    ],
+    "relatedSymbols": [],
+    "signatures": [],
+    "members": [
+      {
+        "name": "kind",
+        "kind": "property",
+        "type": "\"opaque\"",
+        "required": true,
+        "description": null
+      },
+      {
+        "name": "type",
+        "kind": "property",
+        "type": "\"object\" | undefined",
+        "required": false,
         "description": null
       }
     ],
@@ -956,7 +1030,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 47,
+      "line": 60,
       "column": 1
     },
     "exportPaths": [
@@ -995,7 +1069,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 58,
+      "line": 71,
       "column": 1
     },
     "exportPaths": [
@@ -1144,7 +1218,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 42,
+      "line": 55,
       "column": 1
     },
     "exportPaths": [
@@ -1183,7 +1257,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 52,
+      "line": 65,
       "column": 1
     },
     "exportPaths": [
@@ -1273,7 +1347,7 @@
     "modulePath": "src/types/descriptor.ts",
     "sourceLocation": {
       "filePath": "src/types/descriptor.ts",
-      "line": 36,
+      "line": 49,
       "column": 1
     },
     "exportPaths": [
