@@ -36,6 +36,11 @@ function qualifyReferences(
   packageName: string,
 ): StructureDescriptor {
   switch (descriptor.kind) {
+    case 'constrained-string':
+    case 'opaque':
+    case 'enum':
+    case 'scalar':
+      return descriptor;
     case 'ref':
       return descriptor.packageName === undefined ? { ...descriptor, packageName } : descriptor;
     case 'object':
@@ -64,8 +69,5 @@ function qualifyReferences(
         ...descriptor,
         variants: descriptor.variants.map((variant) => qualifyReferences(variant, packageName)),
       };
-    case 'enum':
-    case 'scalar':
-      return descriptor;
   }
 }

@@ -65,7 +65,7 @@ function collect(
     case 'constrained-string':
       return collectConstrainedString(descriptor.segments, value, path);
     case 'opaque':
-      return isOpaqueValue(value, new Set())
+      return isOpaqueValue(value, new Set()) && (descriptor.type !== 'object' || isRecord(value))
         ? []
         : [diagnostic('invalid-value', 'Expected a serializable opaque value.', path)];
     case 'enum':
@@ -111,11 +111,12 @@ function matchesConstrainedString(value: string, segments: readonly string[]): b
   if (final === undefined || !value.endsWith(final)) return false;
 
   const intermediate = remaining.slice(0, -1);
-  const consumed = intermediate.reduce((position, segment) => {
+  const consumed = intermediate.reduce<number | undefined>((position, segment) => {
+    if (position === undefined) return undefined;
     const next = value.indexOf(segment, position);
-    return next < 0 ? -1 : next + segment.length;
+    return next < 0 ? undefined : next + segment.length;
   }, first.length);
-  return consumed >= 0 && value.length - final.length >= consumed;
+  return consumed !== undefined && value.length - final.length >= consumed;
 }
 
 /** Verify that an opaque value is JSON-safe without assigning structure to its contents. */

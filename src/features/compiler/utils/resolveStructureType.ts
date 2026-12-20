@@ -21,7 +21,8 @@ export function resolveStructureType(
     resolveStructureType(value, context),
   );
   if (wrapper) return wrapper;
-  if (isOpaqueType(type, context.checker)) return { kind: 'opaque' };
+  const opaque = resolveOpaqueType(type, context.checker);
+  if (opaque) return opaque;
 
   const symbol = resolveNamedSymbol(type);
   if (symbol && symbol !== inlineSymbol) return resolveNamedType(symbol, type, context);
@@ -82,15 +83,18 @@ function resolveTypeBody(type: ts.Type, context: StructureCompilerContext): Stru
   throw unsupportedType(type, context, 'unsupported TypeScript type');
 }
 
-/** Recognize values whose TypeScript type intentionally leaves their serializable structure indeterminate. */
-function isOpaqueType(type: ts.Type, checker: ts.TypeChecker): boolean {
-  if ((type.flags & tsRuntime.TypeFlags.Unknown) !== 0) return true;
-  return (
+/** Resolve intentionally indeterminate values while preserving a record's object boundary. */
+function resolveOpaqueType(type: ts.Type, checker: ts.TypeChecker): null | StructureDescriptor {
+  if ((type.flags & tsRuntime.TypeFlags.Unknown) !== 0) return { kind: 'opaque' };
+  const stringIndex = checker.getIndexTypeOfType(type, tsRuntime.IndexKind.String);
+  if (
     (type.flags & tsRuntime.TypeFlags.Object) !== 0 &&
-    ((checker.getIndexTypeOfType(type, tsRuntime.IndexKind.String)?.flags ?? 0) &
-      tsRuntime.TypeFlags.Unknown) !==
-      0
-  );
+    ((stringIndex?.flags ?? 0) & tsRuntime.TypeFlags.Unknown) !== 0 &&
+    type.getProperties().length === 0
+  ) {
+    return { kind: 'opaque', type: 'object' };
+  }
+  return null;
 }
 
 /** Resolve template literals composed solely of string interpolations into their exact static segments. */

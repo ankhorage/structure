@@ -68,3 +68,27 @@ test('does not resolve inherited object properties as descriptors', () => {
   expect(resolve({ kind: 'ref', id: 'toString' })).toBeUndefined();
   expect(resolveStructure(shared, 'constructor')).toMatchObject({ ok: false });
 });
+
+test('qualifies references without changing reference-free descriptor leaves', () => {
+  const document: StructureDescriptorDocument = {
+    protocolVersion: 1,
+    packageName: '@example/leaves',
+    packageVersion: '1.0.0',
+    roots: { constrained: 'Constrained', opaque: 'Opaque' },
+    descriptors: {
+      Constrained: {
+        id: 'Constrained',
+        descriptor: { kind: 'constrained-string', segments: ['', '.', ''] },
+      },
+      Opaque: { id: 'Opaque', descriptor: { kind: 'opaque', type: 'object' } },
+    },
+  };
+  const resolve = createStructureReferenceResolver(document);
+
+  expect(resolve({ id: 'Constrained', kind: 'ref', packageName: '@example/leaves' })).toEqual(
+    document.descriptors.Constrained.descriptor,
+  );
+  expect(resolve({ id: 'Opaque', kind: 'ref', packageName: '@example/leaves' })).toEqual(
+    document.descriptors.Opaque.descriptor,
+  );
+});

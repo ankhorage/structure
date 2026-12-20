@@ -32,12 +32,21 @@ test('validates constrained strings and opaque serializable contents without exp
     segments: ['', '.', ''],
   };
   const opaque: StructureDescriptor = { kind: 'opaque' };
+  const opaqueRecord: StructureDescriptor = { kind: 'opaque', type: 'object' };
   const cyclic: { self?: unknown } = {};
   cyclic.self = cyclic;
 
   expect(validateValue(constrained, 'scope.name')).toEqual({ ok: true });
   expect(validateValue(constrained, 'scope').ok).toBe(false);
+  expect(
+    validateValue({ kind: 'constrained-string', segments: ['', '.', '-', ''] }, 'prefix-tail').ok,
+  ).toBe(false);
   expect(validateValue(opaque, { nested: ['value', { enabled: true }] })).toEqual({ ok: true });
+  expect(validateValue(opaqueRecord, { nested: ['value', { enabled: true }] })).toEqual({
+    ok: true,
+  });
+  expect(validateValue(opaqueRecord, 'value').ok).toBe(false);
+  expect(validateValue(opaqueRecord, ['value']).ok).toBe(false);
   expect(validateValue(opaque, { missing: undefined }).ok).toBe(false);
   expect(validateValue(opaque, cyclic).ok).toBe(false);
 });

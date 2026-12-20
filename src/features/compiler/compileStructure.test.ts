@@ -63,7 +63,7 @@ test('treats open string unions as strings and keeps branded strings unsupported
   expect(() => compileStructure(optionsFor(branded))).toThrow(/Cannot generate field "v"/u);
 });
 
-test('preserves supported template strings and opaque unknown values without weakening their semantics', async () => {
+test('preserves supported template strings and opaque unknown or record values without weakening their semantics', async () => {
   const compiled = compileStructure(
     optionsFor(
       await createProject(
@@ -80,7 +80,7 @@ test('preserves supported template strings and opaque unknown values without wea
     descriptor: {
       fields: {
         id: { value: { kind: 'constrained-string', segments: ['', '.', ''] } },
-        props: { value: { kind: 'opaque' } },
+        props: { value: { kind: 'opaque', type: 'object' } },
         value: { value: { kind: 'opaque' } },
       },
     },
@@ -88,6 +88,14 @@ test('preserves supported template strings and opaque unknown values without wea
   expect(() => compileStructure(optionsFor(unsupported))).toThrow(
     /unsupported template-literal interpolation/u,
   );
+});
+
+test('refuses to discard declared fields from indexed opaque records', async () => {
+  const mixed = await createProject(
+    'export interface AppRoot { readonly name: string; readonly [key: string]: unknown; }\n',
+  );
+
+  expect(() => compileStructure(optionsFor(mixed))).toThrow(/unmarked string-indexed record/u);
 });
 
 test('fails closed for unsupported types, missing roots and type errors', async () => {

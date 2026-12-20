@@ -29,7 +29,10 @@ function validateDescriptorKind(value: Record<string, unknown>, ancestors: Set<o
     case 'constrained-string':
       return isConstrainedStringDescriptor(value);
     case 'opaque':
-      return hasOnlyKeys(value, ['kind']);
+      return (
+        hasOnlyKeys(value, ['kind', 'type']) &&
+        (value.type === undefined || value.type === 'object')
+      );
     case 'enum':
       return isEnumDescriptor(value);
     case 'object':

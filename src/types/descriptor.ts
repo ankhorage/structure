@@ -20,6 +20,8 @@ export interface StructureConstrainedStringDescriptor {
 /** A serializable value whose internal shape is intentionally not structurally described or editable. */
 export interface StructureOpaqueDescriptor {
   readonly kind: 'opaque';
+  /** Restrict an opaque value to a serializable record when its source type is `Record<string, unknown>`. */
+  readonly type?: 'object';
 }
 
 export interface StructureEnumDescriptor {
