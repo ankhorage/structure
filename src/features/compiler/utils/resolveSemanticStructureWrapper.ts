@@ -95,19 +95,64 @@ function resolveWrapperMatch(
     : null;
 }
 
-/*** Recognize an empty recursive interface that explicitly extends one canonical collection wrapper. */
+/*** Recognize a recursive interface that explicitly extends one canonical collection wrapper. */
 function resolveInterfaceWrapper(
   declaration: ts.InterfaceDeclaration,
   context: StructureCompilerContext,
 ): null | WrapperMatch {
-  if (declaration.members.length > 0) return null;
-
   const bases = declaration.heritageClauses
     ?.filter((clause) => clause.token === tsRuntime.SyntaxKind.ExtendsKeyword)
     .flatMap((clause) => clause.types);
   if (bases?.length !== 1) return null;
 
-  return resolveWrapperFromHeritageType(bases[0], context);
+  const wrapper = resolveWrapperFromHeritageType(bases[0], context);
+  if (!wrapper || declaration.members.length === 0) return wrapper;
+  if (wrapper.name !== 'ValueMap') return null;
+
+  return isCanonicalValueMapIndex(declaration.members, wrapper.arguments, context) ? wrapper : null;
+}
+
+/*** Check that an explicit recursive ValueMap index retains the canonical readonly string-key/value semantics. */
+function isCanonicalValueMapIndex(
+  members: ts.NodeArray<ts.TypeElement>,
+  arguments_: readonly ts.Type[],
+  context: StructureCompilerContext,
+): boolean {
+  if (members.length !== 1 || arguments_.length !== 2) return false;
+
+  const [index] = members;
+  if (!tsRuntime.isIndexSignatureDeclaration(index) || !isReadonlyIndex(index)) return false;
+
+  if (index.parameters.length !== 1) return false;
+
+  const signature = context.checker.getSignatureFromDeclaration(index);
+  const value = signature ? context.checker.getReturnTypeOfSignature(signature) : undefined;
+  const [canonicalKey, canonicalValue] = arguments_;
+
+  return (
+    index.parameters.every((parameter) =>
+      isSemanticallyEquivalent(context.checker.getTypeAtLocation(parameter), canonicalKey, context),
+    ) && isSemanticallyEquivalent(value, canonicalValue, context)
+  );
+}
+
+/*** Check whether an index signature retains the immutable map shape. */
+function isReadonlyIndex(index: ts.IndexSignatureDeclaration): boolean {
+  return (tsRuntime.getCombinedModifierFlags(index) & tsRuntime.ModifierFlags.Readonly) !== 0;
+}
+
+/*** Compare two compiler types without discarding a narrower declaration. */
+function isSemanticallyEquivalent(
+  left: ts.Type | undefined,
+  right: ts.Type | undefined,
+  context: StructureCompilerContext,
+): boolean {
+  return (
+    !!left &&
+    !!right &&
+    context.checker.isTypeAssignableTo(left, right) &&
+    context.checker.isTypeAssignableTo(right, left)
+  );
 }
 
 /*** Resolve one source-level type reference against the canonical owner API identity. */
