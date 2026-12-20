@@ -26,6 +26,13 @@ function validateDescriptorKind(value: Record<string, unknown>, ancestors: Set<o
   switch (value.kind) {
     case 'scalar':
       return isScalarDescriptor(value);
+    case 'constrained-string':
+      return isConstrainedStringDescriptor(value);
+    case 'opaque':
+      return (
+        hasOnlyKeys(value, ['kind', 'type']) &&
+        (value.type === undefined || value.type === 'object')
+      );
     case 'enum':
       return isEnumDescriptor(value);
     case 'object':
@@ -45,6 +52,17 @@ function validateDescriptorKind(value: Record<string, unknown>, ancestors: Set<o
     default:
       return false;
   }
+}
+
+/** Validate a string template represented by its static segments and reject unconstrained templates. */
+function isConstrainedStringDescriptor(value: Record<string, unknown>): boolean {
+  return (
+    hasOnlyKeys(value, ['kind', 'segments']) &&
+    Array.isArray(value.segments) &&
+    value.segments.length >= 2 &&
+    value.segments.every((segment) => typeof segment === 'string') &&
+    value.segments.some((segment) => segment.length > 0)
+  );
 }
 
 /*** Validate a scalar descriptor and its closed primitive vocabulary. */
@@ -140,6 +158,7 @@ function isStringKeyDescriptor(value: unknown, ancestors: Set<object>): boolean 
   if (!isDescriptor(value, ancestors)) return false;
   if (value.kind === 'ref') return true;
   if (value.kind === 'scalar') return value.type === 'string';
+  if (value.kind === 'constrained-string') return true;
   return value.kind === 'enum' && value.values.every((member) => typeof member === 'string');
 }
 

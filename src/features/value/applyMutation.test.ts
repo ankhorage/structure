@@ -229,6 +229,36 @@ test('edits only the active union variant and replaces variants as a whole', () 
   });
 });
 
+test('allows constrained string replacement but preserves opaque contents from structured edits', () => {
+  const structure: StructureDescriptor = {
+    kind: 'object',
+    fields: {
+      id: { value: { kind: 'constrained-string', segments: ['', '.', ''] } },
+      props: { value: { kind: 'opaque' } },
+    },
+  };
+  const current: StructureValue = { id: 'scope.name', props: { nested: { keep: true } } };
+
+  expect(
+    applyMutation(structure, current, { kind: 'set', path: ['id'], value: 'next.id' }),
+  ).toEqual({ ok: true, value: { id: 'next.id', props: { nested: { keep: true } } } });
+  expect(
+    applyMutation(structure, current, { kind: 'set', path: ['id'], value: 'not-constrained' }),
+  ).toMatchObject({ ok: false });
+  expect(
+    applyMutation(structure, current, { kind: 'set', path: ['props', 'nested'], value: {} }),
+  ).toMatchObject({ ok: false, diagnostic: { code: 'mutation-rejected' } });
+  expect(
+    applyMutation(structure, current, { kind: 'set', path: ['props'], value: {} }),
+  ).toMatchObject({ ok: false, diagnostic: { code: 'mutation-rejected' } });
+  expect(
+    applyMutation({ kind: 'opaque' }, current.props, { kind: 'set', path: [], value: {} }),
+  ).toMatchObject({
+    ok: false,
+    diagnostic: { code: 'mutation-rejected' },
+  });
+});
+
 test('rejects prototype keys, blank segments, unknown paths and scalar traversal', () => {
   expect(apply({ kind: 'set', path: ['sizes', '__proto__'], value: 1 })).toMatchObject({
     ok: false,

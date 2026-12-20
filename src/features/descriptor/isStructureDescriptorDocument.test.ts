@@ -51,6 +51,10 @@ test('rejects non-string collection keys, duplicate enum members and unknown kin
   expect(
     isStructureDescriptor({ kind: 'union', variants: [{ kind: 'scalar', type: 'null' }] }),
   ).toBe(false);
+  expect(isStructureDescriptor({ kind: 'constrained-string', segments: ['', '.', ''] })).toBe(true);
+  expect(isStructureDescriptor({ kind: 'constrained-string', segments: ['', ''] })).toBe(false);
+  expect(isStructureDescriptor({ kind: 'opaque' })).toBe(true);
+  expect(isStructureDescriptor({ kind: 'opaque', fields: {} })).toBe(false);
 });
 
 test('validates the serializable set representation', () => {

@@ -54,6 +54,14 @@ function build(
   switch (descriptor.kind) {
     case 'scalar':
       return ok(initialScalar(descriptor.type));
+    case 'constrained-string':
+      return ok(descriptor.segments.join(''));
+    case 'opaque':
+      return fail(
+        path,
+        'unsupported-structure',
+        'Opaque values have no determinate initial value.',
+      );
     case 'enum':
       return descriptor.values.length > 0
         ? ok(descriptor.values[0])
