@@ -179,6 +179,16 @@ test('recognizes a recursive interface with only its canonical map index signatu
   );
 });
 
+test('refuses a recursive map interface with a narrower index value', async () => {
+  const directory = await createProject(
+    "import type { ValueMap } from '@ankhorage/structure';\n" +
+      'export interface RecursiveValues extends ValueMap<string, string | number> { readonly [key: string]: string; }\n' +
+      'export interface AppRoot { readonly value: RecursiveValues; }\n',
+  );
+
+  expect(() => compileStructure(optionsFor(directory))).toThrow(/unmarked string-indexed record/u);
+});
+
 function optionsFor(directory: string): Parameters<typeof compileStructure>[0] {
   return {
     directory,
