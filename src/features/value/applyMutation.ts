@@ -37,10 +37,7 @@ export function applyMutation(
   if (unsafe !== undefined) return reject(mutation, `Path segment "${unsafe}" is not allowed.`);
 
   const context: EditContext = { mutation, resolveReference: options.resolveReference };
-  const edited =
-    mutation.path.length === 0 && mutation.kind === 'set'
-      ? { ok: true as const, value: mutation.value }
-      : edit(structure, current, mutation.path, context, []);
+  const edited = edit(structure, current, mutation.path, context, []);
   if (!edited.ok) return reject(mutation, edited.message);
   if (edited.value === undefined) return reject(mutation, 'Mutation would remove the root value.');
 
@@ -101,6 +98,8 @@ function editLeaf(
   context: EditContext,
 ): EditResult {
   const { mutation } = context;
+  if (descriptor.kind === 'opaque')
+    return { ok: false, message: 'Opaque values are not editable.' };
   if (mutation.kind === 'set') return { ok: true, value: mutation.value };
   if (mutation.kind === 'unset') return { ok: true, value: undefined };
 

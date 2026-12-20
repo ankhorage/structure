@@ -63,6 +63,33 @@ test('treats open string unions as strings and keeps branded strings unsupported
   expect(() => compileStructure(optionsFor(branded))).toThrow(/Cannot generate field "v"/u);
 });
 
+test('preserves supported template strings and opaque unknown values without weakening their semantics', async () => {
+  const compiled = compileStructure(
+    optionsFor(
+      await createProject(
+        'export type CapabilityId = `${string}.${string}`;\n' +
+          'export interface AppRoot { readonly id: CapabilityId; readonly props: Record<string, unknown>; readonly value: unknown; }\n',
+      ),
+    ),
+  );
+  const unsupported = await createProject(
+    'export interface AppRoot { readonly id: `${number}.${string}`; }\n',
+  );
+
+  expect(compiled.document.descriptors.AppRoot).toMatchObject({
+    descriptor: {
+      fields: {
+        id: { value: { kind: 'constrained-string', segments: ['', '.', ''] } },
+        props: { value: { kind: 'opaque' } },
+        value: { value: { kind: 'opaque' } },
+      },
+    },
+  });
+  expect(() => compileStructure(optionsFor(unsupported))).toThrow(
+    /unsupported template-literal interpolation/u,
+  );
+});
+
 test('fails closed for unsupported types, missing roots and type errors', async () => {
   const unsupported = await createProject('export interface AppRoot { readonly v: any; }\n');
   const tuple = await createProject('export interface AppRoot { readonly v: [string, number]; }\n');

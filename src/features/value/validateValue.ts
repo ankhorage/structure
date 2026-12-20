@@ -62,6 +62,12 @@ function collect(
   switch (descriptor.kind) {
     case 'scalar':
       return collectScalar(descriptor, value, path);
+    case 'constrained-string':
+      return collectConstrainedString(descriptor.segments, value, path);
+    case 'opaque':
+      return isOpaqueValue(value, new Set())
+        ? []
+        : [diagnostic('invalid-value', 'Expected a serializable opaque value.', path)];
     case 'enum':
       return descriptor.values.some((member) => member === value)
         ? []
@@ -78,6 +84,56 @@ function collect(
     case 'union':
       return collectUnion(descriptor, value, path, next);
   }
+}
+
+/** Validate a template string by requiring every static segment in declaration order. */
+function collectConstrainedString(
+  segments: readonly string[],
+  value: unknown,
+  path: readonly string[],
+): readonly StructureDiagnostic[] {
+  return typeof value === 'string' && matchesConstrainedString(value, segments)
+    ? []
+    : [
+        diagnostic(
+          'invalid-value',
+          'Value does not satisfy the constrained string template.',
+          path,
+        ),
+      ];
+}
+
+/** Match static template segments without interpreting them as a regular expression. */
+function matchesConstrainedString(value: string, segments: readonly string[]): boolean {
+  const [first, ...remaining] = segments;
+  if (!value.startsWith(first)) return false;
+  const final = remaining.at(-1);
+  if (final === undefined || !value.endsWith(final)) return false;
+
+  const intermediate = remaining.slice(0, -1);
+  const consumed = intermediate.reduce((position, segment) => {
+    const next = value.indexOf(segment, position);
+    return next < 0 ? -1 : next + segment.length;
+  }, first.length);
+  return consumed >= 0 && value.length - final.length >= consumed;
+}
+
+/** Verify that an opaque value is JSON-safe without assigning structure to its contents. */
+function isOpaqueValue(value: unknown, ancestors: ReadonlySet<object>): boolean {
+  if (value === null || typeof value === 'boolean' || typeof value === 'string') return true;
+  if (typeof value === 'number') return Number.isFinite(value);
+  if (Array.isArray(value)) {
+    if (ancestors.has(value) || Object.keys(value).length !== value.length) return false;
+    const next = new Set(ancestors);
+    next.add(value);
+    return value.every((entry) => isOpaqueValue(entry, next));
+  }
+  if (!isRecord(value) || ancestors.has(value)) return false;
+  const prototype: unknown = Object.getPrototypeOf(value);
+  if (prototype !== Object.prototype && prototype !== null) return false;
+  const next = new Set(ancestors);
+  next.add(value);
+  return Object.values(value).every((entry) => isOpaqueValue(entry, next));
 }
 
 /*** Validate JSON-safe scalar types; numbers must be finite and integers must be safe integers. */

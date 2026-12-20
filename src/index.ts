@@ -10,6 +10,7 @@ export { createUnionVariantValue } from './features/value/createUnionVariantValu
 export { validateValue } from './features/value/validateValue.js';
 export type { EntityRegistry, SerializableSet, ValueMap } from './types/collections.js';
 export type {
+  StructureConstrainedStringDescriptor,
   StructureDescriptor,
   StructureDescriptorDefinition,
   StructureDescriptorDocument,
@@ -20,6 +21,7 @@ export type {
   StructureLiteralValue,
   StructureObjectDescriptor,
   StructureObjectField,
+  StructureOpaqueDescriptor,
   StructureOrderedListDescriptor,
   StructureReferenceDescriptor,
   StructureScalarDescriptor,

@@ -11,6 +11,17 @@ export interface StructureScalarDescriptor {
   readonly type: StructureScalarType;
 }
 
+/** A string constrained by static segments separated by arbitrary string interpolations. */
+export interface StructureConstrainedStringDescriptor {
+  readonly kind: 'constrained-string';
+  readonly segments: readonly string[];
+}
+
+/** A serializable value whose internal shape is intentionally not structurally described or editable. */
+export interface StructureOpaqueDescriptor {
+  readonly kind: 'opaque';
+}
+
 export interface StructureEnumDescriptor {
   readonly kind: 'enum';
   readonly values: readonly StructureLiteralValue[];
@@ -62,9 +73,11 @@ export interface StructureReferenceDescriptor {
 }
 
 export type StructureDescriptor =
+  | StructureConstrainedStringDescriptor
   | StructureEntityRegistryDescriptor
   | StructureEnumDescriptor
   | StructureObjectDescriptor
+  | StructureOpaqueDescriptor
   | StructureOrderedListDescriptor
   | StructureReferenceDescriptor
   | StructureScalarDescriptor

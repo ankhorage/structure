@@ -26,6 +26,22 @@ test('rejects non-finite numbers, unsafe integers and unknown fields', () => {
   expect(validateValue({ kind: 'object', fields: {} }, { extra: 1 }).ok).toBe(false);
 });
 
+test('validates constrained strings and opaque serializable contents without exposing their shape', () => {
+  const constrained: StructureDescriptor = {
+    kind: 'constrained-string',
+    segments: ['', '.', ''],
+  };
+  const opaque: StructureDescriptor = { kind: 'opaque' };
+  const cyclic: { self?: unknown } = {};
+  cyclic.self = cyclic;
+
+  expect(validateValue(constrained, 'scope.name')).toEqual({ ok: true });
+  expect(validateValue(constrained, 'scope').ok).toBe(false);
+  expect(validateValue(opaque, { nested: ['value', { enabled: true }] })).toEqual({ ok: true });
+  expect(validateValue(opaque, { missing: undefined }).ok).toBe(false);
+  expect(validateValue(opaque, cyclic).ok).toBe(false);
+});
+
 test('keeps list order and duplicates and reports item paths', () => {
   const list: StructureDescriptor = { kind: 'ordered-list', item: str };
 

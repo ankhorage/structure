@@ -21,6 +21,7 @@ export function resolveStructureType(
     resolveStructureType(value, context),
   );
   if (wrapper) return wrapper;
+  if (isOpaqueType(type, context.checker)) return { kind: 'opaque' };
 
   const symbol = resolveNamedSymbol(type);
   if (symbol && symbol !== inlineSymbol) return resolveNamedType(symbol, type, context);
@@ -68,6 +69,8 @@ function resolveTypeBody(type: ts.Type, context: StructureCompilerContext): Stru
 
   const literal = resolveLiteral(type, context.checker);
   if (literal !== undefined) return { kind: 'enum', values: [literal] };
+  const constrainedString = resolveConstrainedString(type, context);
+  if (constrainedString) return constrainedString;
   if (type.isUnion()) return resolveUnion(type, context);
 
   const arrayItem = resolveArrayItem(type, context.checker);
@@ -77,6 +80,34 @@ function resolveTypeBody(type: ts.Type, context: StructureCompilerContext): Stru
   if ((type.flags & tsRuntime.TypeFlags.Object) !== 0) return resolveObject(type, context);
 
   throw unsupportedType(type, context, 'unsupported TypeScript type');
+}
+
+/** Recognize values whose TypeScript type intentionally leaves their serializable structure indeterminate. */
+function isOpaqueType(type: ts.Type, checker: ts.TypeChecker): boolean {
+  if ((type.flags & tsRuntime.TypeFlags.Unknown) !== 0) return true;
+  return (
+    (type.flags & tsRuntime.TypeFlags.Object) !== 0 &&
+    ((checker.getIndexTypeOfType(type, tsRuntime.IndexKind.String)?.flags ?? 0) &
+      tsRuntime.TypeFlags.Unknown) !==
+      0
+  );
+}
+
+/** Resolve template literals composed solely of string interpolations into their exact static segments. */
+function resolveConstrainedString(
+  type: ts.Type,
+  context: StructureCompilerContext,
+): null | StructureDescriptor {
+  if ((type.flags & tsRuntime.TypeFlags.TemplateLiteral) === 0) return null;
+
+  const template = type as ts.TemplateLiteralType;
+  if (template.types.some((part) => (part.flags & tsRuntime.TypeFlags.String) === 0)) {
+    throw unsupportedType(type, context, 'unsupported template-literal interpolation');
+  }
+  if (template.texts.every((segment) => segment.length === 0)) {
+    throw unsupportedType(type, context, 'unconstrained template-literal type');
+  }
+  return { kind: 'constrained-string', segments: template.texts };
 }
 
 /*** Resolve JSON-safe scalar primitives. */

@@ -162,6 +162,7 @@ function isStringCompatible(
   visitedRefs: Set<string>,
 ): boolean {
   if (descriptor.kind === 'scalar') return descriptor.type === 'string';
+  if (descriptor.kind === 'constrained-string') return true;
   if (descriptor.kind === 'enum') {
     return descriptor.values.every((value) => typeof value === 'string');
   }

@@ -26,6 +26,17 @@ test('creates required fields only and empty collections', () => {
   });
 });
 
+test('creates the shortest valid constrained string and refuses to fabricate opaque values', () => {
+  expect(createInitialValue({ kind: 'constrained-string', segments: ['', '.', ''] })).toEqual({
+    ok: true,
+    value: '.',
+  });
+  expect(createInitialValue({ kind: 'opaque' })).toMatchObject({
+    ok: false,
+    diagnostic: { code: 'unsupported-structure' },
+  });
+});
+
 test('fails instead of expanding required self-references forever', () => {
   const resolveReference = (): StructureDescriptor => ({
     kind: 'object',
