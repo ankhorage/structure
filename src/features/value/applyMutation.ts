@@ -1,7 +1,8 @@
-import { isDeepEqual, isRecord, readOwnProperty } from '@ankhorage/utility/object';
+import { isRecord, readOwnProperty } from '@ankhorage/utility/object';
 
 import { UNSAFE_STRUCTURE_KEYS } from '../../constants/limits.js';
 import type { StructureDescriptor, StructureObjectField } from '../../types/descriptor.js';
+import type { EditResult } from '../../types/mutation.js';
 import type {
   StructureMutation,
   StructureOperationOptions,
@@ -11,6 +12,7 @@ import type {
 } from '../../types/value.js';
 import { dereferenceStructure } from '../../utils/dereferenceStructure.js';
 
+import { moveOrderedListItem } from './utils/moveOrderedListItem.js';
 import { resolveCollectionKey } from './utils/resolveCollectionKey.js';
 import { resolveDiscriminatedUnion } from './utils/resolveDiscriminatedUnion.js';
 import { validateValue } from './validateValue.js';
@@ -19,10 +21,6 @@ interface EditContext {
   readonly mutation: StructureMutation;
   readonly resolveReference: StructureReferenceResolver | undefined;
 }
-
-type EditResult =
-  | { readonly message: string; readonly ok: false }
-  | { readonly ok: true; readonly value: StructureValue | undefined };
 
 /*** Apply one path-safe mutation immutably, then require the whole result to be valid for the structure. */
 export function applyMutation(
@@ -66,7 +64,13 @@ function edit(
   if (!resolved.ok) return { ok: false, message: resolved.diagnostic.message };
   const { descriptor } = resolved;
 
-  if (path.length === 0) return editLeaf(descriptor, value, context);
+  if (path.length === 0) {
+    return descriptor.kind === 'union' &&
+      descriptor.discriminator === undefined &&
+      (context.mutation.kind === 'move-ordered-list-item' || context.mutation.kind === 'rename-key')
+      ? editMatchedVariant(descriptor, value, path, context, at)
+      : editLeaf(descriptor, value, context);
+  }
   switch (descriptor.kind) {
     case 'object':
       return editRecordEntry(
@@ -120,43 +124,6 @@ function editLeaf(
     return { ok: false, message: `Value-map key "${mutation.toKey}" is not allowed.` };
   }
   return renameKey(value, mutation.fromKey, mutation.toKey);
-}
-
-/*** Move one current ordered-list item after checking the required structural snapshot precondition. */
-function moveOrderedListItem(
-  value: StructureValue | undefined,
-  mutation: Extract<StructureMutation, { readonly kind: 'move-ordered-list-item' }>,
-): EditResult {
-  if (!Array.isArray(value)) return { ok: false, message: 'Ordered list does not exist.' };
-  const items = value as readonly StructureValue[];
-  if (!isDeepEqual(items, mutation.expectedList)) {
-    return { ok: false, message: 'Ordered list has changed since the expected snapshot.' };
-  }
-  if (
-    !Number.isInteger(mutation.sourceIndex) ||
-    !Number.isInteger(mutation.destinationIndex) ||
-    mutation.sourceIndex < 0 ||
-    mutation.destinationIndex < 0 ||
-    mutation.sourceIndex >= items.length ||
-    mutation.destinationIndex >= items.length
-  ) {
-    return { ok: false, message: 'Ordered-list move indices are out of range.' };
-  }
-  if (mutation.sourceIndex === mutation.destinationIndex) return { ok: true, value: items };
-
-  const moved = items[mutation.sourceIndex];
-  const remaining = [
-    ...items.slice(0, mutation.sourceIndex),
-    ...items.slice(mutation.sourceIndex + 1),
-  ];
-  return {
-    ok: true,
-    value: [
-      ...remaining.slice(0, mutation.destinationIndex),
-      moved,
-      ...remaining.slice(mutation.destinationIndex),
-    ],
-  };
 }
 
 /*** Rename one entry atomically, keeping its position and rejecting missing sources and duplicate targets. */
@@ -279,7 +246,7 @@ function editSetMember(
   };
 }
 
-/*** Descend through the active variant of a discriminated union selected by the current value. */
+/*** Descend through the active union variant: selected by discriminator, or else by exclusive match. */
 function editUnionVariant(
   descriptor: Extract<StructureDescriptor, { readonly kind: 'union' }>,
   value: StructureValue | undefined,
@@ -287,6 +254,9 @@ function editUnionVariant(
   context: EditContext,
   at: readonly string[],
 ): EditResult {
+  if (descriptor.discriminator === undefined) {
+    return editMatchedVariant(descriptor, value, path, context, at);
+  }
   const union = resolveDiscriminatedUnion(descriptor, context.resolveReference, at);
   if (!union.ok) return { ok: false, message: union.diagnostic.message };
   if (!isRecord(value)) {
@@ -299,6 +269,26 @@ function editUnionVariant(
   return active
     ? edit(active.descriptor, value, path, context, at)
     : { ok: false, message: 'The active union variant is unknown.' };
+}
+
+/*** Edit through the only variant that validates the current value; never guess between variants. */
+function editMatchedVariant(
+  descriptor: Extract<StructureDescriptor, { readonly kind: 'union' }>,
+  value: StructureValue | undefined,
+  path: readonly string[],
+  context: EditContext,
+  at: readonly string[],
+): EditResult {
+  const options = { resolveReference: context.resolveReference };
+  const matches = descriptor.variants.filter(
+    (variant) => validateValue(variant, value, options).ok,
+  );
+  const match = matches.at(0);
+  if (!match)
+    return { ok: false, message: 'The current value matches none of the union variants.' };
+  return matches.length === 1
+    ? edit(match, value, path, context, at)
+    : { ok: false, message: 'The current value matches more than one union variant.' };
 }
 
 /*** Read the container record, or start an empty one only when the mutation sets a value. */
