@@ -128,6 +128,11 @@
               </button>
             </li>
             <li>
+    <button class="nav-button" type="button" data-target="src/features/compiler/compileStructure.boolean.test.ts">
+      src/features/compiler/compileStructure.boolean.test.ts
+      <small>2 functions</small>
+    </button>
+  </li><li>
     <button class="nav-button" type="button" data-target="src/features/compiler/compileStructure.test.ts">
       src/features/compiler/compileStructure.test.ts
       <small>2 functions</small>
@@ -156,6 +161,11 @@
     <button class="nav-button" type="button" data-target="src/features/compiler/utils/resolveStructureType.ts">
       src/features/compiler/utils/resolveStructureType.ts
       <small>23 functions</small>
+    </button>
+  </li><li>
+    <button class="nav-button" type="button" data-target="src/features/compiler/utils/resolveUnionDiscriminator.ts">
+      src/features/compiler/utils/resolveUnionDiscriminator.ts
+      <small>2 functions</small>
     </button>
   </li><li>
     <button class="nav-button" type="button" data-target="src/features/compiler/utils/typescriptRuntime.ts">
@@ -269,7 +279,7 @@
       <div class="summary">
         <div><strong>41</strong><span class="muted">public exports</span></div>
         <div><strong>0</strong><span class="muted">components</span></div>
-        <div><strong>36</strong><span class="muted">modules</span></div>
+        <div><strong>38</strong><span class="muted">modules</span></div>
         <div><strong>1</strong><span class="muted">entrypoints</span></div>
       </div>
       <h3>Entrypoints</h3>
@@ -292,6 +302,11 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
     <p><strong>Exports:</strong> <code>MAX_STRUCTURE_DEPTH</code>, <code>UNSAFE_STRUCTURE_KEYS</code></p>
+  </article><article class="item" data-search="src/features/compiler/compileStructure.boolean.test.ts src/features/compiler/compileStructure.ts src/features/value/createInitialValue.ts">
+    <h3>src/features/compiler/compileStructure.boolean.test.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <code>src/features/compiler/compileStructure.ts</code>, <code>src/features/value/createInitialValue.ts</code></p>
+    <p><strong>Exports:</strong> <span class="empty">None</span></p>
   </article><article class="item" data-search="src/features/compiler/compileStructure.test.ts src/features/compiler/compileStructure.ts">
     <h3>src/features/compiler/compileStructure.test.ts</h3>
     <p class="muted">Referenced module</p>
@@ -317,11 +332,16 @@
     <p class="muted">Referenced module</p>
     <p><strong>Dependencies:</strong> <code>src/types/compiler.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveStructureSymbolPackage</code></p>
-  </article><article class="item" data-search="src/features/compiler/utils/resolveStructureType.ts src/features/compiler/utils/resolveSemanticStructureWrapper.ts src/features/compiler/utils/resolveStructureSymbolPackage.ts src/features/compiler/utils/typescriptRuntime.ts src/types/compiler.ts src/types/descriptor.ts resolveStructureType">
+  </article><article class="item" data-search="src/features/compiler/utils/resolveStructureType.ts src/features/compiler/utils/resolveSemanticStructureWrapper.ts src/features/compiler/utils/resolveStructureSymbolPackage.ts src/features/compiler/utils/resolveUnionDiscriminator.ts src/features/compiler/utils/typescriptRuntime.ts src/types/compiler.ts src/types/descriptor.ts resolveStructureType">
     <h3>src/features/compiler/utils/resolveStructureType.ts</h3>
     <p class="muted">Referenced module</p>
-    <p><strong>Dependencies:</strong> <code>src/features/compiler/utils/resolveSemanticStructureWrapper.ts</code>, <code>src/features/compiler/utils/resolveStructureSymbolPackage.ts</code>, <code>src/features/compiler/utils/typescriptRuntime.ts</code>, <code>src/types/compiler.ts</code>, <code>src/types/descriptor.ts</code></p>
+    <p><strong>Dependencies:</strong> <code>src/features/compiler/utils/resolveSemanticStructureWrapper.ts</code>, <code>src/features/compiler/utils/resolveStructureSymbolPackage.ts</code>, <code>src/features/compiler/utils/resolveUnionDiscriminator.ts</code>, <code>src/features/compiler/utils/typescriptRuntime.ts</code>, <code>src/types/compiler.ts</code>, <code>src/types/descriptor.ts</code></p>
     <p><strong>Exports:</strong> <code>resolveStructureType</code></p>
+  </article><article class="item" data-search="src/features/compiler/utils/resolveUnionDiscriminator.ts resolveUnionDiscriminator">
+    <h3>src/features/compiler/utils/resolveUnionDiscriminator.ts</h3>
+    <p class="muted">Referenced module</p>
+    <p><strong>Dependencies:</strong> <span class="empty">None</span></p>
+    <p><strong>Exports:</strong> <code>resolveUnionDiscriminator</code></p>
   </article><article class="item" data-search="src/features/compiler/utils/typescriptRuntime.ts tsRuntime">
     <h3>src/features/compiler/utils/typescriptRuntime.ts</h3>
     <p class="muted">Referenced module</p>
@@ -1487,6 +1507,10 @@
   package__ankhorage_structure -.-&gt; module_src_compiler_ts
   module_src_constants_limits_ts[&quot;src/constants/limits.ts&quot;]
   package__ankhorage_structure -.-&gt; module_src_constants_limits_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts[&quot;src/features/compiler/compileStructure.boolean.test.ts&quot;]
+  package__ankhorage_structure -.-&gt; module_src_features_compiler_compileStructure_boolean_test_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_value_createInitialValue_ts
   module_src_features_compiler_compileStructure_test_ts[&quot;src/features/compiler/compileStructure.test.ts&quot;]
   package__ankhorage_structure -.-&gt; module_src_features_compiler_compileStructure_test_ts
   module_src_features_compiler_compileStructure_test_ts --&gt; module_src_features_compiler_compileStructure_ts
@@ -1512,9 +1536,12 @@
   package__ankhorage_structure -.-&gt; module_src_features_compiler_utils_resolveStructureType_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_descriptor_ts
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts[&quot;src/features/compiler/utils/resolveUnionDiscriminator.ts&quot;]
+  package__ankhorage_structure -.-&gt; module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_typescriptRuntime_ts[&quot;src/features/compiler/utils/typescriptRuntime.ts&quot;]
   package__ankhorage_structure -.-&gt; module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_descriptor_isSerializableSet_ts[&quot;src/features/descriptor/isSerializableSet.ts&quot;]
@@ -1658,6 +1685,10 @@
   package__ankhorage_structure -.-&gt; module_src_compiler_ts
   module_src_constants_limits_ts[&quot;src/constants/limits.ts&quot;]
   package__ankhorage_structure -.-&gt; module_src_constants_limits_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts[&quot;src/features/compiler/compileStructure.boolean.test.ts&quot;]
+  package__ankhorage_structure -.-&gt; module_src_features_compiler_compileStructure_boolean_test_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_value_createInitialValue_ts
   module_src_features_compiler_compileStructure_test_ts[&quot;src/features/compiler/compileStructure.test.ts&quot;]
   package__ankhorage_structure -.-&gt; module_src_features_compiler_compileStructure_test_ts
   module_src_features_compiler_compileStructure_test_ts --&gt; module_src_features_compiler_compileStructure_ts
@@ -1683,9 +1714,12 @@
   package__ankhorage_structure -.-&gt; module_src_features_compiler_utils_resolveStructureType_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_descriptor_ts
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts[&quot;src/features/compiler/utils/resolveUnionDiscriminator.ts&quot;]
+  package__ankhorage_structure -.-&gt; module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_typescriptRuntime_ts[&quot;src/features/compiler/utils/typescriptRuntime.ts&quot;]
   package__ankhorage_structure -.-&gt; module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_descriptor_isSerializableSet_ts[&quot;src/features/descriptor/isSerializableSet.ts&quot;]
@@ -1826,12 +1860,14 @@
     <div class="mermaid">graph LR
   module_src_compiler_ts[&quot;src/compiler.ts&quot;]
   module_src_constants_limits_ts[&quot;src/constants/limits.ts&quot;]
+  module_src_features_compiler_compileStructure_boolean_test_ts[&quot;src/features/compiler/compileStructure.boolean.test.ts&quot;]
   module_src_features_compiler_compileStructure_test_ts[&quot;src/features/compiler/compileStructure.test.ts&quot;]
   module_src_features_compiler_compileStructure_ts[&quot;src/features/compiler/compileStructure.ts&quot;]
   module_src_features_compiler_typescriptRuntime_test_ts[&quot;src/features/compiler/typescriptRuntime.test.ts&quot;]
   module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts[&quot;src/features/compiler/utils/resolveSemanticStructureWrapper.ts&quot;]
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts[&quot;src/features/compiler/utils/resolveStructureSymbolPackage.ts&quot;]
   module_src_features_compiler_utils_resolveStructureType_ts[&quot;src/features/compiler/utils/resolveStructureType.ts&quot;]
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts[&quot;src/features/compiler/utils/resolveUnionDiscriminator.ts&quot;]
   module_src_features_compiler_utils_typescriptRuntime_ts[&quot;src/features/compiler/utils/typescriptRuntime.ts&quot;]
   module_src_features_descriptor_isSerializableSet_ts[&quot;src/features/descriptor/isSerializableSet.ts&quot;]
   module_src_features_descriptor_isStructureDescriptor_ts[&quot;src/features/descriptor/isStructureDescriptor.ts&quot;]
@@ -1860,6 +1896,8 @@
   module_src_types_mutation_ts[&quot;src/types/mutation.ts&quot;]
   module_src_types_value_ts[&quot;src/types/value.ts&quot;]
   module_src_utils_dereferenceStructure_ts[&quot;src/utils/dereferenceStructure.ts&quot;]
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_value_createInitialValue_ts
   module_src_features_compiler_compileStructure_test_ts --&gt; module_src_features_compiler_compileStructure_ts
   module_src_features_compiler_compileStructure_ts --&gt; module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_compileStructure_ts --&gt; module_src_features_compiler_utils_resolveStructureType_ts
@@ -1873,6 +1911,7 @@
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts --&gt; module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_descriptor_ts
@@ -1959,12 +1998,14 @@
       <pre>graph LR
   module_src_compiler_ts[&quot;src/compiler.ts&quot;]
   module_src_constants_limits_ts[&quot;src/constants/limits.ts&quot;]
+  module_src_features_compiler_compileStructure_boolean_test_ts[&quot;src/features/compiler/compileStructure.boolean.test.ts&quot;]
   module_src_features_compiler_compileStructure_test_ts[&quot;src/features/compiler/compileStructure.test.ts&quot;]
   module_src_features_compiler_compileStructure_ts[&quot;src/features/compiler/compileStructure.ts&quot;]
   module_src_features_compiler_typescriptRuntime_test_ts[&quot;src/features/compiler/typescriptRuntime.test.ts&quot;]
   module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts[&quot;src/features/compiler/utils/resolveSemanticStructureWrapper.ts&quot;]
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts[&quot;src/features/compiler/utils/resolveStructureSymbolPackage.ts&quot;]
   module_src_features_compiler_utils_resolveStructureType_ts[&quot;src/features/compiler/utils/resolveStructureType.ts&quot;]
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts[&quot;src/features/compiler/utils/resolveUnionDiscriminator.ts&quot;]
   module_src_features_compiler_utils_typescriptRuntime_ts[&quot;src/features/compiler/utils/typescriptRuntime.ts&quot;]
   module_src_features_descriptor_isSerializableSet_ts[&quot;src/features/descriptor/isSerializableSet.ts&quot;]
   module_src_features_descriptor_isStructureDescriptor_ts[&quot;src/features/descriptor/isStructureDescriptor.ts&quot;]
@@ -1993,6 +2034,8 @@
   module_src_types_mutation_ts[&quot;src/types/mutation.ts&quot;]
   module_src_types_value_ts[&quot;src/types/value.ts&quot;]
   module_src_utils_dereferenceStructure_ts[&quot;src/utils/dereferenceStructure.ts&quot;]
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --&gt; module_src_features_value_createInitialValue_ts
   module_src_features_compiler_compileStructure_test_ts --&gt; module_src_features_compiler_compileStructure_ts
   module_src_features_compiler_compileStructure_ts --&gt; module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_compileStructure_ts --&gt; module_src_features_compiler_utils_resolveStructureType_ts
@@ -2006,6 +2049,7 @@
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts --&gt; module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --&gt; module_src_types_descriptor_ts
@@ -2094,12 +2138,14 @@
     <div class="mermaid">graph LR
   module_src_compiler_ts[&quot;src/compiler.ts&quot;]
   module_src_constants_limits_ts[&quot;src/constants/limits.ts&quot;]
+  module_src_features_compiler_compileStructure_boolean_test_ts[&quot;src/features/compiler/compileStructure.boolean.test.ts&quot;]
   module_src_features_compiler_compileStructure_test_ts[&quot;src/features/compiler/compileStructure.test.ts&quot;]
   module_src_features_compiler_compileStructure_ts[&quot;src/features/compiler/compileStructure.ts&quot;]
   module_src_features_compiler_typescriptRuntime_test_ts[&quot;src/features/compiler/typescriptRuntime.test.ts&quot;]
   module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts[&quot;src/features/compiler/utils/resolveSemanticStructureWrapper.ts&quot;]
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts[&quot;src/features/compiler/utils/resolveStructureSymbolPackage.ts&quot;]
   module_src_features_compiler_utils_resolveStructureType_ts[&quot;src/features/compiler/utils/resolveStructureType.ts&quot;]
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts[&quot;src/features/compiler/utils/resolveUnionDiscriminator.ts&quot;]
   module_src_features_compiler_utils_typescriptRuntime_ts[&quot;src/features/compiler/utils/typescriptRuntime.ts&quot;]
   module_src_features_descriptor_isSerializableSet_ts[&quot;src/features/descriptor/isSerializableSet.ts&quot;]
   module_src_features_descriptor_isStructureDescriptor_ts[&quot;src/features/descriptor/isStructureDescriptor.ts&quot;]
@@ -2253,12 +2299,14 @@
       <pre>graph LR
   module_src_compiler_ts[&quot;src/compiler.ts&quot;]
   module_src_constants_limits_ts[&quot;src/constants/limits.ts&quot;]
+  module_src_features_compiler_compileStructure_boolean_test_ts[&quot;src/features/compiler/compileStructure.boolean.test.ts&quot;]
   module_src_features_compiler_compileStructure_test_ts[&quot;src/features/compiler/compileStructure.test.ts&quot;]
   module_src_features_compiler_compileStructure_ts[&quot;src/features/compiler/compileStructure.ts&quot;]
   module_src_features_compiler_typescriptRuntime_test_ts[&quot;src/features/compiler/typescriptRuntime.test.ts&quot;]
   module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts[&quot;src/features/compiler/utils/resolveSemanticStructureWrapper.ts&quot;]
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts[&quot;src/features/compiler/utils/resolveStructureSymbolPackage.ts&quot;]
   module_src_features_compiler_utils_resolveStructureType_ts[&quot;src/features/compiler/utils/resolveStructureType.ts&quot;]
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts[&quot;src/features/compiler/utils/resolveUnionDiscriminator.ts&quot;]
   module_src_features_compiler_utils_typescriptRuntime_ts[&quot;src/features/compiler/utils/typescriptRuntime.ts&quot;]
   module_src_features_descriptor_isSerializableSet_ts[&quot;src/features/descriptor/isSerializableSet.ts&quot;]
   module_src_features_descriptor_isStructureDescriptor_ts[&quot;src/features/descriptor/isStructureDescriptor.ts&quot;]
@@ -2496,7 +2544,20 @@
             <p><a href="https://github.com/sponsors/ankhorage">Support @ankhorage</a></p>
           </section>
         </section>
-        <section id="view-src-features-compiler-compilestructure-test-ts" class="view" data-view="src/features/compiler/compileStructure.test.ts" hidden>
+        <section id="view-src-features-compiler-compilestructure-boolean-test-ts" class="view" data-view="src/features/compiler/compileStructure.boolean.test.ts" hidden>
+    <section class="panel">
+      <h2>src/features/compiler/compileStructure.boolean.test.ts</h2>
+      <article class="item" data-search="createRootInitialValue src/features/compiler/compileStructure.boolean.test.ts ">
+    <h3>createRootInitialValue</h3>
+    <p class="muted"><code>src/features/compiler/compileStructure.boolean.test.ts:120:1</code></p>
+    <p class="empty">No description available.</p>
+</article><article class="item" data-search="compileSourceAsync src/features/compiler/compileStructure.boolean.test.ts ">
+    <h3>compileSourceAsync</h3>
+    <p class="muted"><code>src/features/compiler/compileStructure.boolean.test.ts:130:1</code></p>
+    <p class="empty">No description available.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-compiler-compilestructure-test-ts" class="view" data-view="src/features/compiler/compileStructure.test.ts" hidden>
     <section class="panel">
       <h2>src/features/compiler/compileStructure.test.ts</h2>
       <article class="item" data-search="optionsFor src/features/compiler/compileStructure.test.ts ">
@@ -2638,96 +2699,109 @@
       <h2>src/features/compiler/utils/resolveStructureType.ts</h2>
       <article class="item" data-search="resolveStructureType src/features/compiler/utils/resolveStructureType.ts Resolve one TypeScript type into the canonical structural descriptor graph.">
     <h3>resolveStructureType</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:15:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:16:1</code></p>
     <p>Resolve one TypeScript type into the canonical structural descriptor graph.</p>
 </article><article class="item" data-search="resolveNamedType src/features/compiler/utils/resolveStructureType.ts Resolve a named local type by reference or preserve an external owner reference.">
     <h3>resolveNamedType</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:33:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:34:1</code></p>
     <p>Resolve a named local type by reference or preserve an external owner reference.</p>
 </article><article class="item" data-search="ensureStructureDefinition src/features/compiler/utils/resolveStructureType.ts Materialize one local named descriptor exactly once while supporting recursive references.">
     <h3>ensureStructureDefinition</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:47:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:48:1</code></p>
     <p>Materialize one local named descriptor exactly once while supporting recursive references.</p>
 </article><article class="item" data-search="resolveTypeBody src/features/compiler/utils/resolveStructureType.ts Resolve primitives, literals, arrays, unions, and fixed object shapes.">
     <h3>resolveTypeBody</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:67:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:68:1</code></p>
     <p>Resolve primitives, literals, arrays, unions, and fixed object shapes.</p>
 </article><article class="item" data-search="resolveOpaqueType src/features/compiler/utils/resolveStructureType.ts ">
     <h3>resolveOpaqueType</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:87:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:88:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolveConstrainedString src/features/compiler/utils/resolveStructureType.ts ">
     <h3>resolveConstrainedString</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:101:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:102:1</code></p>
     <p class="empty">No description available.</p>
 </article><article class="item" data-search="resolvePrimitive src/features/compiler/utils/resolveStructureType.ts Resolve JSON-safe scalar primitives.">
     <h3>resolvePrimitive</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:118:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:119:1</code></p>
     <p>Resolve JSON-safe scalar primitives.</p>
 </article><article class="item" data-search="isOpenStringIntersection src/features/compiler/utils/resolveStructureType.ts Recognize TypeScript&#39;s autocomplete-friendly `string &amp; {}` pattern as scalar string semantics.">
     <h3>isOpenStringIntersection</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:128:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:129:1</code></p>
     <p>Recognize TypeScript&#39;s autocomplete-friendly `string &amp; {}` pattern as scalar string semantics.</p>
 </article><article class="item" data-search="isEmptyObjectType src/features/compiler/utils/resolveStructureType.ts Accept only structurally empty object members when recognizing an open-string intersection.">
     <h3>isEmptyObjectType</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:144:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:145:1</code></p>
     <p>Accept only structurally empty object members when recognizing an open-string intersection.</p>
 </article><article class="item" data-search="resolveLiteral src/features/compiler/utils/resolveStructureType.ts Resolve one scalar literal while leaving non-literal types untouched.">
     <h3>resolveLiteral</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:156:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:157:1</code></p>
     <p>Resolve one scalar literal while leaving non-literal types untouched.</p>
 </article><article class="item" data-search="resolveUnion src/features/compiler/utils/resolveStructureType.ts Resolve finite literal unions or a deterministic general union descriptor.">
     <h3>resolveUnion</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:167:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:168:1</code></p>
     <p>Resolve finite literal unions or a deterministic general union descriptor.</p>
+</article><article class="item" data-search="resolveBooleanDomainUnion src/features/compiler/utils/resolveStructureType.ts Collapse TypeScript&#39;s expanded `true | false` members back into one boolean scalar.">
+    <h3>resolveBooleanDomainUnion</h3>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:199:1</code></p>
+    <p>Collapse TypeScript&#39;s expanded `true | false` members back into one boolean scalar.</p>
+</article><article class="item" data-search="sortVariants src/features/compiler/utils/resolveStructureType.ts Order union variants deterministically by their serialized descriptor.">
+    <h3>sortVariants</h3>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:229:1</code></p>
+    <p>Order union variants deterministically by their serialized descriptor.</p>
 </article><article class="item" data-search="isDefinedLiteral src/features/compiler/utils/resolveStructureType.ts Narrow an optional scalar literal after union projection.">
     <h3>isDefinedLiteral</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:196:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:236:1</code></p>
     <p>Narrow an optional scalar literal after union projection.</p>
 </article><article class="item" data-search="resolveArrayItem src/features/compiler/utils/resolveStructureType.ts Resolve a homogeneous Array/ReadonlyArray element type while rejecting tuples.">
     <h3>resolveArrayItem</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:203:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:243:1</code></p>
     <p>Resolve a homogeneous Array/ReadonlyArray element type while rejecting tuples.</p>
 </article><article class="item" data-search="resolveObject src/features/compiler/utils/resolveStructureType.ts Resolve a fixed object shape and reject unmarked records or executable objects.">
     <h3>resolveObject</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:218:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:258:1</code></p>
     <p>Resolve a fixed object shape and reject unmarked records or executable objects.</p>
 </article><article class="item" data-search="resolveObjectField src/features/compiler/utils/resolveStructureType.ts Resolve one object property including optionality while rejecting methods.">
     <h3>resolveObjectField</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:236:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:276:1</code></p>
     <p>Resolve one object property including optionality while rejecting methods.</p>
 </article><article class="item" data-search="resolveDeclaredPropertyType src/features/compiler/utils/resolveStructureType.ts Resolve the source-level property type so optional-property expansion cannot lose named identity.">
     <h3>resolveDeclaredPropertyType</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:265:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:305:1</code></p>
     <p>Resolve the source-level property type so optional-property expansion cannot lose named identity.</p>
 </article><article class="item" data-search="hasDeclaredTypeNode src/features/compiler/utils/resolveStructureType.ts Narrow property declarations that carry a source-level type node.">
     <h3>hasDeclaredTypeNode</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:282:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:322:1</code></p>
     <p>Narrow property declarations that carry a source-level type node.</p>
-</article><article class="item" data-search="resolveUnionDiscriminator src/features/compiler/utils/resolveStructureType.ts Resolve a stable discriminator shared by every object-like union variant.">
-    <h3>resolveUnionDiscriminator</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:292:1</code></p>
-    <p>Resolve a stable discriminator shared by every object-like union variant.</p>
-</article><article class="item" data-search="resolveDiscriminatorValue src/features/compiler/utils/resolveStructureType.ts Resolve one string/number literal discriminator value from an object variant.">
-    <h3>resolveDiscriminatorValue</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:312:1</code></p>
-    <p>Resolve one string/number literal discriminator value from an object variant.</p>
 </article><article class="item" data-search="resolveNamedSymbol src/features/compiler/utils/resolveStructureType.ts Return the meaningful alias/interface symbol for reference identity.">
     <h3>resolveNamedSymbol</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:328:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:332:1</code></p>
     <p>Return the meaningful alias/interface symbol for reference identity.</p>
 </article><article class="item" data-search="stableSymbolName src/features/compiler/utils/resolveStructureType.ts Require one stable source-level symbol name independent of declaration file paths.">
     <h3>stableSymbolName</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:337:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:341:1</code></p>
     <p>Require one stable source-level symbol name independent of declaration file paths.</p>
 </article><article class="item" data-search="sortLiterals src/features/compiler/utils/resolveStructureType.ts Sort finite scalar values deterministically without changing scalar identity.">
     <h3>sortLiterals</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:344:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:348:1</code></p>
     <p>Sort finite scalar values deterministically without changing scalar identity.</p>
 </article><article class="item" data-search="unsupportedType src/features/compiler/utils/resolveStructureType.ts Create one actionable unsupported-type error without exposing source paths.">
     <h3>unsupportedType</h3>
-    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:351:1</code></p>
+    <p class="muted"><code>src/features/compiler/utils/resolveStructureType.ts:355:1</code></p>
     <p>Create one actionable unsupported-type error without exposing source paths.</p>
+</article>
+    </section>
+  </section><section id="view-src-features-compiler-utils-resolveuniondiscriminator-ts" class="view" data-view="src/features/compiler/utils/resolveUnionDiscriminator.ts" hidden>
+    <section class="panel">
+      <h2>src/features/compiler/utils/resolveUnionDiscriminator.ts</h2>
+      <article class="item" data-search="resolveUnionDiscriminator src/features/compiler/utils/resolveUnionDiscriminator.ts Resolve a stable discriminator shared by every object-like union variant.">
+    <h3>resolveUnionDiscriminator</h3>
+    <p class="muted"><code>src/features/compiler/utils/resolveUnionDiscriminator.ts:4:1</code></p>
+    <p>Resolve a stable discriminator shared by every object-like union variant.</p>
+</article><article class="item" data-search="resolveDiscriminatorValue src/features/compiler/utils/resolveUnionDiscriminator.ts Resolve one string/number literal discriminator value from an object variant.">
+    <h3>resolveDiscriminatorValue</h3>
+    <p class="muted"><code>src/features/compiler/utils/resolveUnionDiscriminator.ts:24:1</code></p>
+    <p>Resolve one string/number literal discriminator value from an object variant.</p>
 </article>
     </section>
   </section><section id="view-src-features-compiler-utils-typescriptruntime-ts" class="view" data-view="src/features/compiler/utils/typescriptRuntime.ts" hidden>

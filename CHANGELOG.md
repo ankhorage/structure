@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.1
+
+### Patch Changes
+
+- e6c6abe: Compile a complete `boolean` domain inside unions as one boolean scalar instead of separate `true` and `false` enum variants.
+
 ## 0.5.0
 
 ### Minor Changes

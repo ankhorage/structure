@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.5.0",
+      "value": "v0.5.1",
       "color": "cb3837"
     },
     {
@@ -97,6 +97,15 @@
       ]
     },
     {
+      "path": "src/features/compiler/compileStructure.boolean.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/compiler/compileStructure.ts",
+        "src/features/value/createInitialValue.ts"
+      ],
+      "exports": []
+    },
+    {
       "path": "src/features/compiler/compileStructure.test.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -153,12 +162,21 @@
       "dependencies": [
         "src/features/compiler/utils/resolveSemanticStructureWrapper.ts",
         "src/features/compiler/utils/resolveStructureSymbolPackage.ts",
+        "src/features/compiler/utils/resolveUnionDiscriminator.ts",
         "src/features/compiler/utils/typescriptRuntime.ts",
         "src/types/compiler.ts",
         "src/types/descriptor.ts"
       ],
       "exports": [
         "resolveStructureType"
+      ]
+    },
+    {
+      "path": "src/features/compiler/utils/resolveUnionDiscriminator.ts",
+      "isEntrypoint": false,
+      "dependencies": [],
+      "exports": [
+        "resolveUnionDiscriminator"
       ]
     },
     {
@@ -2031,6 +2049,28 @@
   "components": [],
   "sourceFunctions": [
     {
+      "name": "createRootInitialValue",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.boolean.test.ts",
+        "line": 120,
+        "column": 1
+      }
+    },
+    {
+      "name": "compileSourceAsync",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/compileStructure.boolean.test.ts",
+        "line": 130,
+        "column": 1
+      }
+    },
+    {
       "name": "optionsFor",
       "description": null,
       "see": [],
@@ -2345,7 +2385,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 15,
+        "line": 16,
         "column": 1
       }
     },
@@ -2356,7 +2396,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 33,
+        "line": 34,
         "column": 1
       }
     },
@@ -2367,7 +2407,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 47,
+        "line": 48,
         "column": 1
       }
     },
@@ -2378,7 +2418,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 67,
+        "line": 68,
         "column": 1
       }
     },
@@ -2389,7 +2429,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 87,
+        "line": 88,
         "column": 1
       }
     },
@@ -2400,7 +2440,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 101,
+        "line": 102,
         "column": 1
       }
     },
@@ -2411,7 +2451,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 118,
+        "line": 119,
         "column": 1
       }
     },
@@ -2422,7 +2462,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 128,
+        "line": 129,
         "column": 1
       }
     },
@@ -2433,7 +2473,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 144,
+        "line": 145,
         "column": 1
       }
     },
@@ -2444,7 +2484,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 156,
+        "line": 157,
         "column": 1
       }
     },
@@ -2455,7 +2495,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 167,
+        "line": 168,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveBooleanDomainUnion",
+      "description": "Collapse TypeScript's expanded `true | false` members back into one boolean scalar.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 199,
+        "column": 1
+      }
+    },
+    {
+      "name": "sortVariants",
+      "description": "Order union variants deterministically by their serialized descriptor.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
+        "line": 229,
         "column": 1
       }
     },
@@ -2466,7 +2528,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 196,
+        "line": 236,
         "column": 1
       }
     },
@@ -2477,7 +2539,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 203,
+        "line": 243,
         "column": 1
       }
     },
@@ -2488,7 +2550,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 218,
+        "line": 258,
         "column": 1
       }
     },
@@ -2499,7 +2561,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 236,
+        "line": 276,
         "column": 1
       }
     },
@@ -2510,7 +2572,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 265,
+        "line": 305,
         "column": 1
       }
     },
@@ -2521,29 +2583,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 282,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveUnionDiscriminator",
-      "description": "Resolve a stable discriminator shared by every object-like union variant.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 292,
-        "column": 1
-      }
-    },
-    {
-      "name": "resolveDiscriminatorValue",
-      "description": "Resolve one string/number literal discriminator value from an object variant.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 312,
+        "line": 322,
         "column": 1
       }
     },
@@ -2554,7 +2594,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 328,
+        "line": 332,
         "column": 1
       }
     },
@@ -2565,7 +2605,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 337,
+        "line": 341,
         "column": 1
       }
     },
@@ -2576,7 +2616,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 344,
+        "line": 348,
         "column": 1
       }
     },
@@ -2587,7 +2627,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/compiler/utils/resolveStructureType.ts",
-        "line": 351,
+        "line": 355,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveUnionDiscriminator",
+      "description": "Resolve a stable discriminator shared by every object-like union variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveUnionDiscriminator.ts",
+        "line": 4,
+        "column": 1
+      }
+    },
+    {
+      "name": "resolveDiscriminatorValue",
+      "description": "Resolve one string/number literal discriminator value from an object variant.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/compiler/utils/resolveUnionDiscriminator.ts",
+        "line": 24,
         "column": 1
       }
     },
@@ -3772,6 +3834,16 @@
         "sourcePath": "src/utils/dereferenceStructure.ts"
       },
       {
+        "fromPath": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toPath": "src/features/value/createInitialValue.ts",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toPath": "src/features/compiler/compileStructure.ts",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
         "fromPath": "src/features/compiler/compileStructure.test.ts",
         "toPath": "src/features/compiler/compileStructure.ts",
         "sourcePath": "src/features/compiler/compileStructure.test.ts"
@@ -4158,6 +4230,11 @@
       },
       {
         "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
+        "toPath": "src/features/compiler/utils/resolveUnionDiscriminator.ts",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
         "toPath": "src/features/compiler/utils/typescriptRuntime.ts",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
       },
@@ -4267,6 +4344,84 @@
         "toSymbol": "dereferenceStructure",
         "callExpression": "dereferenceStructure",
         "sourcePath": "src/utils/dereferenceStructure.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toSymbol": "afterEach",
+        "callExpression": "afterEach",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toSymbol": "rm",
+        "callExpression": "rm",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toSymbol": "compileSourceAsync",
+        "callExpression": "compileSourceAsync",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/compiler/compileStructure.boolean.test.ts",
+        "toSymbol": "createRootInitialValue",
+        "callExpression": "createRootInitialValue",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "createRootInitialValue",
+        "toSymbol": "createInitialValue",
+        "callExpression": "createInitialValue",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "compileSourceAsync",
+        "toSymbol": "mkdtemp",
+        "callExpression": "mkdtemp",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "compileSourceAsync",
+        "toSymbol": "join",
+        "callExpression": "join",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "compileSourceAsync",
+        "toSymbol": "tmpdir",
+        "callExpression": "tmpdir",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "compileSourceAsync",
+        "toSymbol": "mkdir",
+        "callExpression": "mkdir",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "compileSourceAsync",
+        "toSymbol": "writeFile",
+        "callExpression": "writeFile",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
+      },
+      {
+        "fromSymbol": "compileSourceAsync",
+        "toSymbol": "compileStructure",
+        "callExpression": "compileStructure",
+        "sourcePath": "src/features/compiler/compileStructure.boolean.test.ts"
       },
       {
         "fromSymbol": "src/features/compiler/compileStructure.test.ts",
@@ -6046,6 +6201,12 @@
       },
       {
         "fromSymbol": "resolveUnion",
+        "toSymbol": "resolveBooleanDomainUnion",
+        "callExpression": "resolveBooleanDomainUnion",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveUnion",
         "toSymbol": "sortLiterals",
         "callExpression": "sortLiterals",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
@@ -6058,8 +6219,32 @@
       },
       {
         "fromSymbol": "resolveUnion",
+        "toSymbol": "sortVariants",
+        "callExpression": "sortVariants",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveUnion",
         "toSymbol": "resolveUnionDiscriminator",
         "callExpression": "resolveUnionDiscriminator",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveBooleanDomainUnion",
+        "toSymbol": "sortLiterals",
+        "callExpression": "sortLiterals",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveBooleanDomainUnion",
+        "toSymbol": "resolveStructureType",
+        "callExpression": "resolveStructureType",
+        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromSymbol": "resolveBooleanDomainUnion",
+        "toSymbol": "sortVariants",
+        "callExpression": "sortVariants",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
       },
       {
@@ -6105,10 +6290,10 @@
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
       },
       {
-        "fromSymbol": "src/features/compiler/utils/resolveStructureType.ts",
+        "fromSymbol": "src/features/compiler/utils/resolveUnionDiscriminator.ts",
         "toSymbol": "resolveDiscriminatorValue",
         "callExpression": "resolveDiscriminatorValue",
-        "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+        "sourcePath": "src/features/compiler/utils/resolveUnionDiscriminator.ts"
       },
       {
         "fromSymbol": "src/features/compiler/utils/typescriptRuntime.ts",

@@ -6,6 +6,10 @@ graph TD
   package__ankhorage_structure -.-> module_src_compiler_ts
   module_src_constants_limits_ts["src/constants/limits.ts"]
   package__ankhorage_structure -.-> module_src_constants_limits_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts["src/features/compiler/compileStructure.boolean.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_compileStructure_boolean_test_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --> module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --> module_src_features_value_createInitialValue_ts
   module_src_features_compiler_compileStructure_test_ts["src/features/compiler/compileStructure.test.ts"]
   package__ankhorage_structure -.-> module_src_features_compiler_compileStructure_test_ts
   module_src_features_compiler_compileStructure_test_ts --> module_src_features_compiler_compileStructure_ts
@@ -31,9 +35,12 @@ graph TD
   package__ankhorage_structure -.-> module_src_features_compiler_utils_resolveStructureType_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_types_descriptor_ts
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts["src/features/compiler/utils/resolveUnionDiscriminator.ts"]
+  package__ankhorage_structure -.-> module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_typescriptRuntime_ts["src/features/compiler/utils/typescriptRuntime.ts"]
   package__ankhorage_structure -.-> module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_descriptor_isSerializableSet_ts["src/features/descriptor/isSerializableSet.ts"]

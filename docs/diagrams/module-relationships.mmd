@@ -1,12 +1,14 @@
 graph LR
   module_src_compiler_ts["src/compiler.ts"]
   module_src_constants_limits_ts["src/constants/limits.ts"]
+  module_src_features_compiler_compileStructure_boolean_test_ts["src/features/compiler/compileStructure.boolean.test.ts"]
   module_src_features_compiler_compileStructure_test_ts["src/features/compiler/compileStructure.test.ts"]
   module_src_features_compiler_compileStructure_ts["src/features/compiler/compileStructure.ts"]
   module_src_features_compiler_typescriptRuntime_test_ts["src/features/compiler/typescriptRuntime.test.ts"]
   module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts["src/features/compiler/utils/resolveSemanticStructureWrapper.ts"]
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts["src/features/compiler/utils/resolveStructureSymbolPackage.ts"]
   module_src_features_compiler_utils_resolveStructureType_ts["src/features/compiler/utils/resolveStructureType.ts"]
+  module_src_features_compiler_utils_resolveUnionDiscriminator_ts["src/features/compiler/utils/resolveUnionDiscriminator.ts"]
   module_src_features_compiler_utils_typescriptRuntime_ts["src/features/compiler/utils/typescriptRuntime.ts"]
   module_src_features_descriptor_isSerializableSet_ts["src/features/descriptor/isSerializableSet.ts"]
   module_src_features_descriptor_isStructureDescriptor_ts["src/features/descriptor/isStructureDescriptor.ts"]
@@ -35,6 +37,8 @@ graph LR
   module_src_types_mutation_ts["src/types/mutation.ts"]
   module_src_types_value_ts["src/types/value.ts"]
   module_src_utils_dereferenceStructure_ts["src/utils/dereferenceStructure.ts"]
+  module_src_features_compiler_compileStructure_boolean_test_ts --> module_src_features_compiler_compileStructure_ts
+  module_src_features_compiler_compileStructure_boolean_test_ts --> module_src_features_value_createInitialValue_ts
   module_src_features_compiler_compileStructure_test_ts --> module_src_features_compiler_compileStructure_ts
   module_src_features_compiler_compileStructure_ts --> module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_compileStructure_ts --> module_src_features_compiler_utils_resolveStructureType_ts
@@ -48,6 +52,7 @@ graph LR
   module_src_features_compiler_utils_resolveStructureSymbolPackage_ts --> module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveSemanticStructureWrapper_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveStructureSymbolPackage_ts
+  module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_resolveUnionDiscriminator_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_features_compiler_utils_typescriptRuntime_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_types_compiler_ts
   module_src_features_compiler_utils_resolveStructureType_ts --> module_src_types_descriptor_ts
