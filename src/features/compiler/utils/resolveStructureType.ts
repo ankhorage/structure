@@ -206,13 +206,23 @@ function resolveBooleanDomainUnion(
   );
   if (others.length === 0) return boolean;
 
-  // Purely literal companions stay one finite enum rather than splitting into singletons.
+  // The finite enum this replaces started at `false`, so boolean stays first.
   const literals = others.map((entry) => resolveLiteral(entry, context.checker));
-  const variants: readonly StructureDescriptor[] =
-    others.length > 1 && literals.every(isDefinedLiteral)
-      ? [{ kind: 'enum', values: sortLiterals(literals) }]
-      : others.map((entry) => resolveStructureType(entry, context));
-  return { kind: 'union', variants: sortVariants([...variants, boolean]) };
+  if (literals.every(isDefinedLiteral)) {
+    const companion: StructureDescriptor =
+      others.length > 1
+        ? { kind: 'enum', values: sortLiterals(literals) }
+        : resolveStructureType(others[0], context);
+    return { kind: 'union', variants: [boolean, companion] };
+  }
+
+  // Boolean takes the sort position of `false`, preserving which variant comes first.
+  const placeholder: StructureDescriptor = { kind: 'enum', values: [false] };
+  const companions = others.map((entry) => resolveStructureType(entry, context));
+  const variants = sortVariants([placeholder, ...companions]).map((variant) =>
+    variant === placeholder ? boolean : variant,
+  );
+  return { kind: 'union', variants };
 }
 
 /*** Order union variants deterministically by their serialized descriptor. */

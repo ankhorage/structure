@@ -3,6 +3,8 @@ import { mkdir, mkdtemp, rm, writeFile } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 
+import { createInitialValue } from '../value/createInitialValue.js';
+
 import { compileStructure } from './compileStructure.js';
 
 const created: string[] = [];
@@ -20,8 +22,8 @@ test('collapses a complete boolean domain into one scalar variant in heterogeneo
   expect(compiled.document.descriptors.Value.descriptor).toEqual({
     kind: 'union',
     variants: [
-      { kind: 'ordered-list', item: { id: 'Value', kind: 'ref' } },
       { kind: 'scalar', type: 'boolean' },
+      { kind: 'ordered-list', item: { id: 'Value', kind: 'ref' } },
       { kind: 'scalar', type: 'null' },
       { kind: 'scalar', type: 'number' },
       { kind: 'scalar', type: 'string' },
@@ -46,9 +48,42 @@ test('keeps the boolean scalar alongside undefined, null and literal members', a
         value: { kind: 'union', variants: [boolean, { kind: 'scalar', type: 'null' }] },
       },
       mode: {
-        value: { kind: 'union', variants: [{ kind: 'enum', values: ['auto', 'manual'] }, boolean] },
+        value: { kind: 'union', variants: [boolean, { kind: 'enum', values: ['auto', 'manual'] }] },
       },
     },
+  });
+});
+
+test('keeps false as the initial value of collapsed boolean unions', async () => {
+  const compiled = await compileSourceAsync(
+    'export type Value = null | boolean | number | string | readonly Value[];\n' +
+      'export interface AppRoot {\n' +
+      '  readonly value: Value;\n' +
+      "  readonly mode: 'auto' | 'manual' | boolean;\n" +
+      "  readonly single: 'auto' | boolean;\n" +
+      '  readonly count: 1 | 2 | boolean;\n' +
+      '  readonly nullable: boolean | null;\n' +
+      '}\n',
+  );
+
+  expect(createRootInitialValue(compiled)).toEqual({
+    ok: true,
+    value: { count: false, mode: false, nullable: false, single: false, value: false },
+  });
+});
+
+test('keeps the initial value of a variant that sorts before the boolean domain', async () => {
+  const compiled = await compileSourceAsync(
+    'export interface Named { readonly name: string; }\n' +
+      'export interface AppRoot {\n' +
+      "  readonly literal: 'auto' | boolean | readonly string[];\n" +
+      '  readonly reference: Named | boolean;\n' +
+      '}\n',
+  );
+
+  expect(createRootInitialValue(compiled)).toEqual({
+    ok: true,
+    value: { literal: 'auto', reference: false },
   });
 });
 
@@ -81,6 +116,16 @@ test('preserves singleton boolean literals', async () => {
     },
   });
 });
+
+function createRootInitialValue(
+  compiled: ReturnType<typeof compileStructure>,
+): ReturnType<typeof createInitialValue> {
+  const { descriptors } = compiled.document;
+  const definitions = new Map(Object.entries(descriptors));
+  return createInitialValue(descriptors.AppRoot.descriptor, {
+    resolveReference: ({ id }) => definitions.get(id)?.descriptor,
+  });
+}
 
 async function compileSourceAsync(source: string): Promise<ReturnType<typeof compileStructure>> {
   const directory = await mkdtemp(join(tmpdir(), 'structure-compiler-boolean-'));
