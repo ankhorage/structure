@@ -9,6 +9,7 @@ import type {
 
 import { resolveSemanticStructureWrapper } from './resolveSemanticStructureWrapper.js';
 import { resolveStructureSymbolPackage } from './resolveStructureSymbolPackage.js';
+import { resolveUnionDiscriminator } from './resolveUnionDiscriminator.js';
 import { tsRuntime } from './typescriptRuntime.js';
 
 /*** Resolve one TypeScript type into the canonical structural descriptor graph. */
@@ -173,6 +174,9 @@ function resolveUnion(type: ts.UnionType, context: StructureCompilerContext): St
   if (effective.length === 1) return resolveStructureType(effective[0], context);
 
   const literals = effective.map((entry) => resolveLiteral(entry, context.checker));
+  if (literals.includes(true) && literals.includes(false)) {
+    return resolveBooleanDomainUnion(effective, context);
+  }
   if (literals.every(isDefinedLiteral)) {
     return { kind: 'enum', values: sortLiterals(literals) };
   }
@@ -186,10 +190,46 @@ function resolveUnion(type: ts.UnionType, context: StructureCompilerContext): St
     return { kind: 'scalar', type: 'string' };
   }
 
-  const variants = effective.map((entry) => resolveStructureType(entry, context));
-  variants.sort((left, right) => JSON.stringify(left).localeCompare(JSON.stringify(right)));
+  const variants = sortVariants(effective.map((entry) => resolveStructureType(entry, context)));
   const discriminator = resolveUnionDiscriminator(effective, context.checker);
   return { kind: 'union', variants, ...(discriminator ? { discriminator } : {}) };
+}
+
+/*** Collapse TypeScript's expanded `true | false` members back into one boolean scalar. */
+function resolveBooleanDomainUnion(
+  members: readonly ts.Type[],
+  context: StructureCompilerContext,
+): StructureDescriptor {
+  const boolean: StructureDescriptor = { kind: 'scalar', type: 'boolean' };
+  const others = members.filter(
+    (entry) => (entry.flags & tsRuntime.TypeFlags.BooleanLiteral) === 0,
+  );
+  if (others.length === 0) return boolean;
+
+  // The finite enum this replaces started at `false`, so boolean stays first.
+  const literals = others.map((entry) => resolveLiteral(entry, context.checker));
+  if (literals.every(isDefinedLiteral)) {
+    const companion: StructureDescriptor =
+      others.length > 1
+        ? { kind: 'enum', values: sortLiterals(literals) }
+        : resolveStructureType(others[0], context);
+    return { kind: 'union', variants: [boolean, companion] };
+  }
+
+  // Boolean takes the sort position of `false`, preserving which variant comes first.
+  const placeholder: StructureDescriptor = { kind: 'enum', values: [false] };
+  const companions = others.map((entry) => resolveStructureType(entry, context));
+  const variants = sortVariants([placeholder, ...companions]).map((variant) =>
+    variant === placeholder ? boolean : variant,
+  );
+  return { kind: 'union', variants };
+}
+
+/*** Order union variants deterministically by their serialized descriptor. */
+function sortVariants(variants: readonly StructureDescriptor[]): readonly StructureDescriptor[] {
+  return [...variants].sort((left, right) =>
+    JSON.stringify(left).localeCompare(JSON.stringify(right)),
+  );
 }
 
 /*** Narrow an optional scalar literal after union projection. */
@@ -286,42 +326,6 @@ function hasDeclaredTypeNode(
     (tsRuntime.isPropertyDeclaration(declaration) || tsRuntime.isPropertySignature(declaration)) &&
     declaration.type !== undefined
   );
-}
-
-/*** Resolve a stable discriminator shared by every object-like union variant. */
-function resolveUnionDiscriminator(
-  variants: readonly ts.Type[],
-  checker: ts.TypeChecker,
-): null | string {
-  const [first] = variants;
-  const candidates = first
-    .getProperties()
-    .map((property) => property.getName())
-    .sort();
-
-  for (const name of candidates) {
-    const values = variants.map((variant) => resolveDiscriminatorValue(variant, name, checker));
-    if (values.every((value) => value !== null) && new Set(values).size === values.length) {
-      return name;
-    }
-  }
-  return null;
-}
-
-/*** Resolve one string/number literal discriminator value from an object variant. */
-function resolveDiscriminatorValue(
-  type: ts.Type,
-  name: string,
-  checker: ts.TypeChecker,
-): null | number | string {
-  const property = type.getProperty(name);
-  if (!property) return null;
-  const declaration = property.valueDeclaration ?? property.declarations?.at(0);
-  if (!declaration) return null;
-
-  const value = checker.getTypeOfSymbolAtLocation(property, declaration);
-  if (value.isStringLiteral() || value.isNumberLiteral()) return value.value;
-  return null;
 }
 
 /*** Return the meaningful alias/interface symbol for reference identity. */
