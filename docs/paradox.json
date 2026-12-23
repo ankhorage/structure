@@ -18,7 +18,7 @@
     {
       "id": "npm",
       "label": "npm",
-      "value": "v0.4.3",
+      "value": "v0.5.0",
       "color": "cb3837"
     },
     {
@@ -260,16 +260,28 @@
       "isEntrypoint": false,
       "dependencies": [
         "src/constants/limits.ts",
+        "src/features/value/utils/moveOrderedListItem.ts",
         "src/features/value/utils/resolveCollectionKey.ts",
         "src/features/value/utils/resolveDiscriminatedUnion.ts",
         "src/features/value/validateValue.ts",
         "src/types/descriptor.ts",
+        "src/types/mutation.ts",
         "src/types/value.ts",
         "src/utils/dereferenceStructure.ts"
       ],
       "exports": [
         "applyMutation"
       ]
+    },
+    {
+      "path": "src/features/value/applyMutation.union.test.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/features/value/applyMutation.ts",
+        "src/types/descriptor.ts",
+        "src/types/value.ts"
+      ],
+      "exports": []
     },
     {
       "path": "src/features/value/createInitialRegistryEntry.ts",
@@ -325,6 +337,17 @@
       ],
       "exports": [
         "createUnionVariantValue"
+      ]
+    },
+    {
+      "path": "src/features/value/utils/moveOrderedListItem.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/mutation.ts",
+        "src/types/value.ts"
+      ],
+      "exports": [
+        "moveOrderedListItem"
       ]
     },
     {
@@ -484,6 +507,16 @@
       ]
     },
     {
+      "path": "src/types/mutation.ts",
+      "isEntrypoint": false,
+      "dependencies": [
+        "src/types/value.ts"
+      ],
+      "exports": [
+        "EditResult"
+      ]
+    },
+    {
       "path": "src/types/value.ts",
       "isEntrypoint": false,
       "dependencies": [
@@ -526,7 +559,7 @@
       "modulePath": "src/features/value/applyMutation.ts",
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 28,
+        "line": 26,
         "column": 1
       },
       "exportPaths": [
@@ -2928,7 +2961,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 28,
+        "line": 26,
         "column": 1
       }
     },
@@ -2939,7 +2972,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 58,
+        "line": 56,
         "column": 1
       }
     },
@@ -2950,18 +2983,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 95,
-        "column": 1
-      }
-    },
-    {
-      "name": "moveOrderedListItem",
-      "description": "Move one current ordered-list item after checking the required structural snapshot precondition.",
-      "see": [],
-      "security": [],
-      "sourceLocation": {
-        "filePath": "src/features/value/applyMutation.ts",
-        "line": 126,
+        "line": 99,
         "column": 1
       }
     },
@@ -2972,7 +2994,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 163,
+        "line": 130,
         "column": 1
       }
     },
@@ -2983,7 +3005,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 184,
+        "line": 151,
         "column": 1
       }
     },
@@ -2994,7 +3016,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 208,
+        "line": 175,
         "column": 1
       }
     },
@@ -3005,7 +3027,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 230,
+        "line": 197,
         "column": 1
       }
     },
@@ -3016,18 +3038,29 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 255,
+        "line": 222,
         "column": 1
       }
     },
     {
       "name": "editUnionVariant",
-      "description": "Descend through the active variant of a discriminated union selected by the current value.",
+      "description": "Descend through the active union variant: selected by discriminator, or else by exclusive match.",
       "see": [],
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 283,
+        "line": 250,
+        "column": 1
+      }
+    },
+    {
+      "name": "editMatchedVariant",
+      "description": "Edit through the only variant that validates the current value; never guess between variants.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.ts",
+        "line": 275,
         "column": 1
       }
     },
@@ -3038,7 +3071,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 305,
+        "line": 295,
         "column": 1
       }
     },
@@ -3049,7 +3082,7 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 317,
+        "line": 307,
         "column": 1
       }
     },
@@ -3060,8 +3093,52 @@
       "security": [],
       "sourceLocation": {
         "filePath": "src/features/value/applyMutation.ts",
-        "line": 332,
+        "line": 322,
         "column": 1
+      }
+    },
+    {
+      "name": "union",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.union.test.ts",
+        "line": 11,
+        "column": 7
+      }
+    },
+    {
+      "name": "edit",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.union.test.ts",
+        "line": 46,
+        "column": 9
+      }
+    },
+    {
+      "name": "boxed",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.union.test.ts",
+        "line": 73,
+        "column": 9
+      }
+    },
+    {
+      "name": "resolveReference",
+      "description": null,
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/applyMutation.union.test.ts",
+        "line": 88,
+        "column": 9
       }
     },
     {
@@ -3215,6 +3292,17 @@
       "sourceLocation": {
         "filePath": "src/features/value/createUnionVariantValue.ts",
         "line": 61,
+        "column": 1
+      }
+    },
+    {
+      "name": "moveOrderedListItem",
+      "description": "Move one current ordered-list item after checking the required structural snapshot precondition.",
+      "see": [],
+      "security": [],
+      "sourceLocation": {
+        "filePath": "src/features/value/utils/moveOrderedListItem.ts",
+        "line": 7,
         "column": 1
       }
     },
@@ -3664,6 +3752,11 @@
         "sourcePath": "src/types/descriptor.ts"
       },
       {
+        "fromPath": "src/types/mutation.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/types/mutation.ts"
+      },
+      {
         "fromPath": "src/types/value.ts",
         "toPath": "src/types/descriptor.ts",
         "sourcePath": "src/types/value.ts"
@@ -3820,12 +3913,22 @@
       },
       {
         "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/types/mutation.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
         "toPath": "src/types/value.ts",
         "sourcePath": "src/features/value/applyMutation.ts"
       },
       {
         "fromPath": "src/features/value/applyMutation.ts",
         "toPath": "src/utils/dereferenceStructure.ts",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.ts",
+        "toPath": "src/features/value/utils/moveOrderedListItem.ts",
         "sourcePath": "src/features/value/applyMutation.ts"
       },
       {
@@ -3842,6 +3945,21 @@
         "fromPath": "src/features/value/applyMutation.ts",
         "toPath": "src/features/value/validateValue.ts",
         "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.union.test.ts",
+        "toPath": "src/types/descriptor.ts",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.union.test.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromPath": "src/features/value/applyMutation.union.test.ts",
+        "toPath": "src/features/value/applyMutation.ts",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
       },
       {
         "fromPath": "src/features/value/createInitialRegistryEntry.ts",
@@ -4042,6 +4160,16 @@
         "fromPath": "src/features/compiler/utils/resolveStructureType.ts",
         "toPath": "src/features/compiler/utils/typescriptRuntime.ts",
         "sourcePath": "src/features/compiler/utils/resolveStructureType.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/moveOrderedListItem.ts",
+        "toPath": "src/types/mutation.ts",
+        "sourcePath": "src/features/value/utils/moveOrderedListItem.ts"
+      },
+      {
+        "fromPath": "src/features/value/utils/moveOrderedListItem.ts",
+        "toPath": "src/types/value.ts",
+        "sourcePath": "src/features/value/utils/moveOrderedListItem.ts"
       },
       {
         "fromPath": "src/features/value/utils/resolveCollectionKey.ts",
@@ -4898,6 +5026,12 @@
       },
       {
         "fromSymbol": "edit",
+        "toSymbol": "editMatchedVariant",
+        "callExpression": "editMatchedVariant",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "edit",
         "toSymbol": "editLeaf",
         "callExpression": "editLeaf",
         "sourcePath": "src/features/value/applyMutation.ts"
@@ -4966,12 +5100,6 @@
         "fromSymbol": "editLeaf",
         "toSymbol": "renameKey",
         "callExpression": "renameKey",
-        "sourcePath": "src/features/value/applyMutation.ts"
-      },
-      {
-        "fromSymbol": "moveOrderedListItem",
-        "toSymbol": "isDeepEqual",
-        "callExpression": "isDeepEqual",
         "sourcePath": "src/features/value/applyMutation.ts"
       },
       {
@@ -5054,6 +5182,12 @@
       },
       {
         "fromSymbol": "editUnionVariant",
+        "toSymbol": "editMatchedVariant",
+        "callExpression": "editMatchedVariant",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editUnionVariant",
         "toSymbol": "resolveDiscriminatedUnion",
         "callExpression": "resolveDiscriminatedUnion",
         "sourcePath": "src/features/value/applyMutation.ts"
@@ -5071,10 +5205,70 @@
         "sourcePath": "src/features/value/applyMutation.ts"
       },
       {
+        "fromSymbol": "src/features/value/applyMutation.ts",
+        "toSymbol": "validateValue",
+        "callExpression": "validateValue",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "editMatchedVariant",
+        "toSymbol": "edit",
+        "callExpression": "edit",
+        "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
         "fromSymbol": "baseRecord",
         "toSymbol": "isRecord",
         "callExpression": "isRecord",
         "sourcePath": "src/features/value/applyMutation.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.union.test.ts",
+        "toSymbol": "union",
+        "callExpression": "union",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.union.test.ts",
+        "toSymbol": "test",
+        "callExpression": "test",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.union.test.ts",
+        "toSymbol": "applyMutation",
+        "callExpression": "applyMutation",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.union.test.ts",
+        "toSymbol": "expect",
+        "callExpression": "expect",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "applyMutation",
+        "callExpression": "applyMutation",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "edit",
+        "toSymbol": "union",
+        "callExpression": "union",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.union.test.ts",
+        "toSymbol": "edit",
+        "callExpression": "edit",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
+      },
+      {
+        "fromSymbol": "src/features/value/applyMutation.union.test.ts",
+        "toSymbol": "boxed",
+        "callExpression": "boxed",
+        "sourcePath": "src/features/value/applyMutation.union.test.ts"
       },
       {
         "fromSymbol": "createInitialRegistryEntry",
@@ -5933,6 +6127,12 @@
         "toSymbol": "loadTypeScript",
         "callExpression": "loadTypeScript",
         "sourcePath": "src/features/compiler/utils/typescriptRuntime.ts"
+      },
+      {
+        "fromSymbol": "moveOrderedListItem",
+        "toSymbol": "isDeepEqual",
+        "callExpression": "isDeepEqual",
+        "sourcePath": "src/features/value/utils/moveOrderedListItem.ts"
       },
       {
         "fromSymbol": "resolveCollectionKey",

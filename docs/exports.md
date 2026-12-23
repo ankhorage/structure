@@ -4,7 +4,7 @@
 
 Kind: `function`
 Module: `src/features/value/applyMutation.ts`
-Source: `src/features/value/applyMutation.ts:28:1`
+Source: `src/features/value/applyMutation.ts:26:1`
 
 Apply one path-safe mutation immutably, then require the whole result to be valid for the structure.
 

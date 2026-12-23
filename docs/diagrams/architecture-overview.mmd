@@ -75,12 +75,19 @@ graph TD
   module_src_features_value_applyMutation_ts["src/features/value/applyMutation.ts"]
   package__ankhorage_structure -.-> module_src_features_value_applyMutation_ts
   module_src_features_value_applyMutation_ts --> module_src_constants_limits_ts
+  module_src_features_value_applyMutation_ts --> module_src_features_value_utils_moveOrderedListItem_ts
   module_src_features_value_applyMutation_ts --> module_src_features_value_utils_resolveCollectionKey_ts
   module_src_features_value_applyMutation_ts --> module_src_features_value_utils_resolveDiscriminatedUnion_ts
   module_src_features_value_applyMutation_ts --> module_src_features_value_validateValue_ts
   module_src_features_value_applyMutation_ts --> module_src_types_descriptor_ts
+  module_src_features_value_applyMutation_ts --> module_src_types_mutation_ts
   module_src_features_value_applyMutation_ts --> module_src_types_value_ts
   module_src_features_value_applyMutation_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_applyMutation_union_test_ts["src/features/value/applyMutation.union.test.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_applyMutation_union_test_ts
+  module_src_features_value_applyMutation_union_test_ts --> module_src_features_value_applyMutation_ts
+  module_src_features_value_applyMutation_union_test_ts --> module_src_types_descriptor_ts
+  module_src_features_value_applyMutation_union_test_ts --> module_src_types_value_ts
   module_src_features_value_createInitialRegistryEntry_ts["src/features/value/createInitialRegistryEntry.ts"]
   package__ankhorage_structure -.-> module_src_features_value_createInitialRegistryEntry_ts
   module_src_features_value_createInitialRegistryEntry_ts --> module_src_features_value_createInitialValue_ts
@@ -111,6 +118,10 @@ graph TD
   module_src_features_value_createUnionVariantValue_ts --> module_src_types_descriptor_ts
   module_src_features_value_createUnionVariantValue_ts --> module_src_types_value_ts
   module_src_features_value_createUnionVariantValue_ts --> module_src_utils_dereferenceStructure_ts
+  module_src_features_value_utils_moveOrderedListItem_ts["src/features/value/utils/moveOrderedListItem.ts"]
+  package__ankhorage_structure -.-> module_src_features_value_utils_moveOrderedListItem_ts
+  module_src_features_value_utils_moveOrderedListItem_ts --> module_src_types_mutation_ts
+  module_src_features_value_utils_moveOrderedListItem_ts --> module_src_types_value_ts
   module_src_features_value_utils_resolveCollectionKey_ts["src/features/value/utils/resolveCollectionKey.ts"]
   package__ankhorage_structure -.-> module_src_features_value_utils_resolveCollectionKey_ts
   module_src_features_value_utils_resolveCollectionKey_ts --> module_src_constants_limits_ts
@@ -145,6 +156,9 @@ graph TD
   module_src_types_descriptor_ts["src/types/descriptor.ts"]
   package__ankhorage_structure -.-> module_src_types_descriptor_ts
   module_src_types_descriptor_ts --> module_src_types_collections_ts
+  module_src_types_mutation_ts["src/types/mutation.ts"]
+  package__ankhorage_structure -.-> module_src_types_mutation_ts
+  module_src_types_mutation_ts --> module_src_types_value_ts
   module_src_types_value_ts["src/types/value.ts"]
   package__ankhorage_structure -.-> module_src_types_value_ts
   module_src_types_value_ts --> module_src_types_descriptor_ts

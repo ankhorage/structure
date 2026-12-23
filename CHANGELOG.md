@@ -1,5 +1,11 @@
 # Changelog
 
+## 0.5.0
+
+### Minor Changes
+
+- 1c0b6a3: Support nested mutations in unions without a discriminator when the current value matches exactly one variant.
+
 ## 0.4.3
 
 ### Patch Changes
